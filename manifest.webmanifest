@@ -1,0 +1,18 @@
+{
+  "name": "Mordgrund: Krimi-Logikrätsel",
+  "short_name": "Mordgrund",
+  "description": "Setze die Verdächtigen auf den Grundriss und finde heraus, wer mit dem Opfer allein im Raum war. 500 Fälle, Fall des Tages, Duell.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12162a",
+  "theme_color": "#12162a",
+  "categories": ["games", "puzzle", "entertainment"],
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
