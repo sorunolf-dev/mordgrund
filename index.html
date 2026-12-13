@@ -403,7 +403,8 @@ function datenschutz(){
 <h3>2. Das Wichtigste in Kürze</h3>
 <p>Mordgrund braucht keine Anmeldung. Es gibt kein Tracking, keine Analyse-Werkzeuge, keine Werbung und keine Cookies. Dein Spielstand bleibt auf deinem Gerät. Nur wenn du das Online-Duell nutzt, werden Daten an einen Server übertragen.</p>
 <h3>3. Hosting</h3>
-<p>Die Webseite wird bei Netlify, Inc. (USA) gespeichert und ausgeliefert. Beim Aufruf verarbeitet Netlify technisch notwendige Daten, vor allem deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei und Angaben zu Browser und Betriebssystem. Das dient der Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Netlify ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung, ebenso mit Google für Firebase.</p>
+${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages von GitHub, Inc. (USA, ein Tochterunternehmen von Microsoft) gespeichert und ausgeliefert. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, vor allem deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei und Angaben zu Browser und Betriebssystem. Das dient der Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Für Übermittlungen in die USA nutzt GitHub die Standardvertragsklauseln der EU-Kommission.</p>`:`<p>Die Webseite wird bei Netlify, Inc. (USA) gespeichert und ausgeliefert. Beim Aufruf verarbeitet Netlify technisch notwendige Daten, vor allem deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei und Angaben zu Browser und Betriebssystem. Das dient der Auslieferung und Sicherheit der Seite (Art. 6 Abs. 1 lit. f DSGVO). Netlify ist nach dem EU-U.S. Data Privacy Framework zertifiziert.</p>`}
+<p>Mit Google besteht für Firebase ein Vertrag zur Auftragsverarbeitung.</p>
 <p>Wird Mordgrund über claude.ai geöffnet, stellt Anthropic die Seite bereit. Dann gelten zusätzlich die Datenschutzhinweise von Anthropic.</p>
 <h3>4. Speicherung auf deinem Gerät</h3>
 <p>Das Spiel speichert im lokalen Speicher deines Browsers: gelöste Fälle, Statistik und Serie, Einstellungen (Musik, Töne), die Zahl der heute genutzten Tipps und ob du die Anleitung gesehen hast. Damit das Spiel auch ohne Internet läuft, speichert der Browser außerdem die Spieldateien selbst zwischen. Diese Daten verlassen dein Gerät nicht und sind für die Funktionen des Spiels unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</p>
@@ -425,7 +426,7 @@ function datenschutz(){
 /* Teilen: am Handy das Teilen-Menü, sonst Kopieren */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1";
 async function shareText(txt,btn){
-  const full=WEB?`${txt}\nSpiel mit: ${location.origin}`:txt;
+  const full=WEB?`${txt}\nSpiel mit: ${location.href.split("#")[0].split("?")[0].replace(/index\.html$/,"")}`:txt;
   if(navigator.share){try{await navigator.share({text:full});btn.textContent="Geteilt";return}catch(e){if(e&&e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(full);btn.textContent="Kopiert – jetzt einfügen"}catch(e){btn.textContent="Bitte von Hand kopieren"}
 }
@@ -863,8 +864,8 @@ function tutFinish(){
 }
 $("tutb").addEventListener("click",()=>{if(!T)tutStart()});
 /* Als App installierbar und offline spielbar (nur auf der eigenen Webseite) */
-if(WEB){try{const l=document.createElement("link");l.rel="manifest";l.href="/manifest.webmanifest";document.head.appendChild(l);const a=document.createElement("link");a.rel="apple-touch-icon";a.href="/icon-192.png";document.head.appendChild(a);
-  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}catch(e){}}
+if(WEB){try{const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);const a=document.createElement("link");a.rel="apple-touch-icon";a.href="icon-192.png";document.head.appendChild(a);
+  if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}}
 let LOADED=false;
 load(0);
 (document.getElementById("cd")?Promise.resolve(JSON.parse(document.getElementById("cd").textContent)):fetch("cases.json").then(r=>{if(!r.ok)throw 0;return r.json()})).then(d=>{
