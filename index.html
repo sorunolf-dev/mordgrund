@@ -189,6 +189,7 @@ details ul{padding-left:20px;margin:8px 0 0}
 .imp h3{font-size:17px;margin:18px 0 6px;color:var(--acc);font-family:inherit}
 .imp ul{margin:0 0 12px;padding-left:20px}
 footer{max-width:1240px;margin:0 auto;padding:8px 16px 32px;color:var(--dim);font-size:13px}
+.pub{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:14px}.pub img{width:40px;height:40px;border-radius:50%;flex:none}.pub b{color:var(--ink,#fff);letter-spacing:1px}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
 <style>
@@ -207,7 +208,7 @@ body.tut .bar button,body.tut .bar2,body.tut #stats,body.tut .mode,body.tut #hin
 .chip.hl{outline:3px dashed var(--acc);outline-offset:2px}
 ol.clues li.hl{outline:3px solid var(--acc)}
 </style>
-<footer>Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. · <button id="imp" class="lnk">Impressum</button> · <button id="dsg" class="lnk">Datenschutz</button></footer>
+<footer><div class="pub"><img src="sorunolf.png" alt="Sorunolf" width="40" height="40"><span>Ein Spiel von</span> <b>Sorunolf</b></div>Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. · <button id="imp" class="lnk">Impressum</button> · <button id="dsg" class="lnk">Datenschutz</button></footer>
 
 <script>
 {
@@ -430,7 +431,7 @@ const IMP={name:"Claudia Orf",street:"Hauptstraße 8",city:"65623 Mudershausen",
 function impressum(){
   const c=$("card");c.dataset.v="imp";
   const miss=[!IMP.email&&"E-Mail-Adresse",!IMP.phone&&"Telefonnummer"].filter(Boolean);
-  c.innerHTML=`<h2>${L("Impressum")}</h2><div class="imp"><p>${L("Angaben gemäß § 5 DDG")}</p><p>${esc(IMP.name)}<br>${esc(IMP.street)}<br>${esc(IMP.city)}<br>${L("Deutschland")}</p><p><b>${L("Kontakt")}</b><br>${IMP.email?`${L("E-Mail")}: ${esc(IMP.email)}<br>`:""}${IMP.phone?`${L("Telefon")}: ${esc(IMP.phone)}`:""}</p>${miss.length?`<p style="color:var(--red)">Noch zu ergänzen: ${miss.join(" und ")}.</p>`:""}<p style="color:var(--dim);font-size:13px">${L("Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.")}</p></div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
+  c.innerHTML=`<h2>${L("Impressum")}</h2><div class="imp"><div class="pub"><img src="sorunolf.png" alt="Sorunolf" width="40" height="40"><span>${L("Ein Spiel von")}</span> <b>Sorunolf</b></div><p>${L("Angaben gemäß § 5 DDG")}</p><p>${esc(IMP.name)}<br>${esc(IMP.street)}<br>${esc(IMP.city)}<br>${L("Deutschland")}</p><p><b>${L("Kontakt")}</b><br>${IMP.email?`${L("E-Mail")}: ${esc(IMP.email)}<br>`:""}${IMP.phone?`${L("Telefon")}: ${esc(IMP.phone)}`:""}</p>${miss.length?`<p style="color:var(--red)">Noch zu ergänzen: ${miss.join(" und ")}.</p>`:""}<p style="color:var(--dim);font-size:13px">${L("Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.")}</p></div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
 }
 /* Datenschutzerklärung */
