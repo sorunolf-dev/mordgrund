@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mordgrund</title>
-<meta name="description" content="Mordgrund: Krimi-Logikrätsel. Setze die Verdächtigen auf den Grundriss und finde heraus, wer mit dem Opfer allein im Raum war. 500 Fälle, Fall des Tages, Duell.">
+<meta name="description" content="Mordgrund: Krimi-Logikrätsel. Setze die Verdächtigen auf den Grundriss und finde heraus, wer mit dem Opfer allein im Raum war. Über 500 Fälle, Fall des Tages, Duell.">
 <meta property="og:title" content="Mordgrund: Krimi-Logikrätsel">
-<meta property="og:description" content="Finde den Mörder auf dem Grundriss. 500 Fälle, jeden Tag ein neuer Fall, Duell gegen Freunde.">
+<meta property="og:description" content="Finde den Mörder auf dem Grundriss. Über 500 Fälle, jeden Tag ein neuer Fall, Duell gegen Freunde.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#12162a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312162a'/%3E%3Ccircle cx='27' cy='27' r='14' fill='none' stroke='%23ffd23f' stroke-width='6'/%3E%3Cpath d='M37 37l14 14' stroke='%23ffd23f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Ein Krimi-Logikrätsel im Browser: Verdächtige werden nach Hinweisen auf einen farbigen Grundriss gesetzt, bis klar ist, wer mit dem Opfer allein im Raum war. 500 Fälle in drei Stufen, Fall des Tages, Anleitung, Statistik, Duell und Online-Duell, Krimi-Jazz und Töne. Mit Impressum und Datenschutzerklärung. Ähnlich wie Sudoku, im Film-noir-Look.">
+<meta name="claude:search" content="Ein Krimi-Logikrätsel im Browser: Verdächtige werden nach Hinweisen auf einen farbigen Grundriss gesetzt, bis klar ist, wer mit dem Opfer allein im Raum war. Über 500 Fälle in drei Stufen, Fall des Tages, Anleitung, Statistik, Duell und Online-Duell, Krimi-Jazz und Töne. Mit Impressum und Datenschutzerklärung. Ähnlich wie Sudoku, im Film-noir-Look.">
 <style>
 :root{color-scheme:dark;--bg:#12162a;--bg2:#1b2140;--ink:#eef0f7;--dim:#a9afc8;--acc:#ffd23f;--red:#e5484d;--wall:#0b0e1c}
 *{box-sizing:border-box;min-width:0}
@@ -79,7 +79,7 @@ header p{margin:4px 0 0;color:var(--dim);font-size:14px}
 </style>
 <header><div class="hb">
   <div class="top"><h1>Mordgrund</h1><div class="snd"><button id="fx" aria-pressed="true" aria-label="Töne">Töne an</button><button id="music" aria-pressed="false" aria-label="Hintergrundmusik">♪ Musik aus</button></div></div>
-  <p>Krimi-Logikrätsel: Finde den Mörder auf dem Grundriss. 500 Fälle in drei Schwierigkeitsstufen.</p>
+  <p>Krimi-Logikrätsel: Finde den Mörder auf dem Grundriss. Über 500 Fälle in drei Schwierigkeitsstufen.</p>
   <div class="bar"><div class="cur"><b id="ctitle">Fall wird geladen …</b><small id="clevel"></small></div><button id="prev" aria-label="Vorheriger Fall">‹</button><button id="next" aria-label="Nächster Fall">›</button></div>
   <div class="bar2"><button id="pick">Alle Fälle</button><button id="daily">Fall des Tages</button><button id="stats">Statistik</button><button id="shop">Shop</button><span id="prog"></span></div>
   <div class="mode" id="mode"><button data-m="1" aria-pressed="true">1 Spieler</button><button data-m="2" aria-pressed="false">Zu zweit</button><button data-m="o" aria-pressed="false">Online-Duell</button></div>
@@ -207,7 +207,7 @@ body.tut .bar button,body.tut .bar2,body.tut #stats,body.tut .mode,body.tut #hin
 .chip.hl{outline:3px dashed var(--acc);outline-offset:2px}
 ol.clues li.hl{outline:3px solid var(--acc)}
 </style>
-<footer>Alle 500 Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. · <button id="imp" class="lnk">Impressum</button> · <button id="dsg" class="lnk">Datenschutz</button></footer>
+<footer>Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. · <button id="imp" class="lnk">Impressum</button> · <button id="dsg" class="lnk">Datenschutz</button></footer>
 
 <script>
 {
@@ -442,7 +442,7 @@ const ACH=[
  ["nase","Spürnase","10 Fälle gelöst",x=>x.solved>=10],
  ["kommissar","Ermittlungsprofi","50 Fälle gelöst",x=>x.solved>=50],
  ["chef","Meisterhirn","150 Fälle gelöst",x=>x.solved>=150],
- ["legende","Legende","Alle 500 Fälle gelöst",x=>x.solved>=500],
+ ["legende","Legende","500 Fälle gelöst",x=>x.solved>=500],
  ["sauber","Lückenlos","Einen Fall ohne Fehler und Tipps gelöst",x=>x.clean>=1],
  ["perfekt","Perfektion","25 Fälle ohne Fehler und Tipps",x=>x.clean>=25],
  ["blitz","Blitzschnell","Einen Fall in unter einer Minute gelöst",x=>x.fast],
