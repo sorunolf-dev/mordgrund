@@ -29,12 +29,12 @@ header{background:repeating-linear-gradient(-45deg,var(--acc) 0 18px,#111 18px 3
 header h1{margin:0;font-size:clamp(32px,7vw,48px);line-height:1.05;color:var(--acc)}
 header p{margin:4px 0 0;color:var(--dim);font-size:14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#music,#fx{background:var(--bg2);color:var(--ink);white-space:nowrap}
+#music,#fx,#lang{background:var(--bg2);color:var(--ink);white-space:nowrap}
 .snd{display:flex;gap:8px}
 #fx[aria-pressed=false]{opacity:.6}
 @media(max-width:600px){header p{display:none}.hb{padding:10px 12px 8px}header h1{font-size:30px}.top{flex-wrap:nowrap}.snd button{min-height:38px;padding:0 10px;font-size:13px}
 .bar{margin-top:8px}.cur{min-height:46px;padding:5px 12px}.bar2{margin-top:6px;gap:6px}.bar2 button{min-height:40px;padding:0 8px;font-size:13.5px}.bar2 span{width:100%;text-align:left;margin:0}
-.mode{margin-top:6px;gap:6px}.mode button{min-height:40px;font-size:14px}}
+.mode{margin-top:6px;gap:6px}.mode button{min-height:40px;font-size:14px}.snd{gap:4px}.snd button{padding:0 8px;font-size:12px}header h1{font-size:26px}}
 #music[aria-pressed=true]{background:var(--acc);color:#111}
 .bar{display:flex;gap:8px;align-items:stretch;margin-top:12px}
 .cur{flex:1;background:var(--acc);color:#111;border-radius:10px;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;line-height:1.25;min-height:52px}
@@ -78,7 +78,7 @@ header p{margin:4px 0 0;color:var(--dim);font-size:14px}
 .res small{color:var(--dim);display:block}
 </style>
 <header><div class="hb">
-  <div class="top"><h1>Mordgrund</h1><div class="snd"><button id="fx" aria-pressed="true" aria-label="Töne">Töne an</button><button id="music" aria-pressed="false" aria-label="Hintergrundmusik">♪ Musik aus</button></div></div>
+  <div class="top"><h1>Mordgrund</h1><div class="snd"><button id="lang" aria-label="Sprache">🌐</button><button id="fx" aria-pressed="true" aria-label="Töne">Töne an</button><button id="music" aria-pressed="false" aria-label="Hintergrundmusik">♪ Musik aus</button></div></div>
   <p>Krimi-Logikrätsel: Finde den Mörder auf dem Grundriss. Über 500 Fälle in drei Schwierigkeitsstufen.</p>
   <div class="bar"><div class="cur"><b id="ctitle">Fall wird geladen …</b><small id="clevel"></small></div><button id="prev" aria-label="Vorheriger Fall">‹</button><button id="next" aria-label="Nächster Fall">›</button></div>
   <div class="bar2"><button id="pick">Alle Fälle</button><button id="daily">Fall des Tages</button><button id="stats">Statistik</button><button id="shop">Shop</button><span id="prog"></span></div>
@@ -240,8 +240,8 @@ function floors(cs){
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const a=cs.rooms[r][c];nb[a]=nb[a]||new Set();
     if(r+1<N&&cs.rooms[r+1][c]!==a){nb[a].add(cs.rooms[r+1][c]);(nb[cs.rooms[r+1][c]]=nb[cs.rooms[r+1][c]]||new Set()).add(a)}
     if(c+1<N&&cs.rooms[r][c+1]!==a){nb[a].add(cs.rooms[r][c+1]);(nb[cs.rooms[r][c+1]]=nb[cs.rooms[r][c+1]]||new Set()).add(a)}}
-  for(const a of Object.keys(cs.roomNames).sort()){
-    const cat=FLOORS[FLOOROF[cs.roomNames[a]]]?FLOOROF[cs.roomNames[a]]:"holz";
+  for(const a of Object.keys(cs._rn||cs.roomNames).sort()){
+    const RN=cs._rn||cs.roomNames,cat=FLOORS[FLOOROF[RN[a]]]?FLOOROF[RN[a]]:"holz";
     const taken=new Set([...(nb[a]||[])].filter(x=>used[x]&&used[x][0]===cat).map(x=>used[x][1]));
     const nv=FLOORS[cat].v.length,glob=new Set(Object.values(used).filter(u=>u[0]===cat).map(u=>u[1]));
     let v=[...Array(nv).keys()].find(x=>!glob.has(x));if(v===undefined)v=[...Array(nv).keys()].find(x=>!taken.has(x))??0;used[a]=[cat,v];
@@ -266,6 +266,35 @@ regal:P+'<rect x="5" y="3" width="38" height="42" rx="1" fill="#5e3a1c"/><rect x
 kamin:P+'<rect x="4" y="8" width="40" height="37" fill="#8d8a86"/><g fill="#a8a49e" stroke="#76726d" stroke-width=".6"><rect x="4" y="10" width="10" height="6"/><rect x="14" y="10" width="10" height="6"/><rect x="24" y="10" width="10" height="6"/><rect x="34" y="10" width="10" height="6"/><rect x="4" y="16" width="6" height="6"/><rect x="38" y="16" width="6" height="6"/><rect x="4" y="22" width="7" height="6"/><rect x="37" y="22" width="7" height="6"/><rect x="4" y="28" width="6" height="6"/><rect x="38" y="28" width="6" height="6"/><rect x="4" y="34" width="7" height="6"/><rect x="37" y="34" width="7" height="6"/><rect x="4" y="40" width="6" height="5"/><rect x="38" y="40" width="6" height="5"/></g><rect x="2" y="4" width="44" height="6" rx="1" fill="#6e4322"/><path d="M11 45V24a13 9 0 0 1 26 0v21z" fill="#1d1513"/><path d="M15 44h18" stroke="#3a2a22" stroke-width="3"/><path d="M24 26c4 5 7 9 5 14-1 3-4 4-5 4s-5-1-6-4c-2-5 2-8 3-12 1 3 2 4 3 4 0-2-1-4 0-6z" fill="#f08a24"/><path d="M24 33c2 3 3 5 2 8-.5 1.5-1.5 2-2 2s-2-.5-2.5-2c-.8-2.5 1-4 1.5-6 .4 1 .8 1.5 1 1.5z" fill="#ffd34a"/></svg>'};
 
 const $=id=>document.getElementById(id);
+/* Sprachen */
+const LANGS={de:"Deutsch",en:"English",es:"Español",fr:"Français",pt:"Português",it:"Italiano",nl:"Nederlands",pl:"Polski",tr:"Türkçe",zh:"中文"};
+let LANG=(()=>{try{const v=localStorage.getItem("tr-lang");if(v&&LANGS[JSON.parse(v)])return JSON.parse(v)}catch(e){}
+  for(const l of (navigator.languages||[navigator.language||"de"])){const k=String(l).toLowerCase().slice(0,2);if(LANGS[k])return k}return "en"})();
+let TR={};
+const LOC=()=>(TR.locale||"de-DE");
+const L=(s,...a)=>{const t=(LANG!=="de"&&TR.ui&&TR.ui[s])||s;return a.length?t.replace(/\{(\d)\}/g,(m,i)=>a[i]??m):t};
+const G=(s,f,pf)=>s.replace(/\{g:([^|}]*)\|([^}]*)\}/g,(m,a,b)=>f?b:a).replace(/\{pp:([^|}]*)\|([^}]*)\}/g,(m,a,b)=>pf?b:a);
+function trPerson(p){const w=p.split(" "),nm=w.pop(),r=w.join(" ");const t=TR.roles&&TR.roles[r];return (t||r)+" "+nm}
+function trStory(c,v,f){const S=TR.story;if(!S||!c.s)return null;const[th,o,fo,t,ca,su]=c.s,T=S.themes[th];if(!T)return null;
+  const n=S.num[c.people.length-1];
+  let fd=G(S.found[fo].replace("{v}",v).replace("{t}",S.time[t]),f);
+  let s1=S.sent.replace("{o}",T.occ[o]).replace("{f}",fd);s1=s1.charAt(0).toUpperCase()+s1.slice(1);
+  let su2=S.susp[su].replace("{n}",n).replace("{p}",T.place);su2=su2.charAt(0).toUpperCase()+su2.slice(1);
+  return s1+(S.sp??" ")+S.cause[ca]+(S.sp??" ")+su2}
+function trTitle(c,v){const S=TR.story;if(!S||!c.h||!c.s)return null;const T=S.themes[c.s[0]];if(!T)return null;
+  if(c.h[0]===2)return S.caseof.replace("{v}",v);
+  const h=c.h[0]===0?T.titles[c.h[1]]:S.general[c.h[1]];let t=S.title.replace("{h}",h).replace("{s}",T.setting);
+  if(c.h[2])t+=" ("+c.h[2]+")";return t.charAt(0).toUpperCase()+t.slice(1)}
+function trCase(c){
+  if(LANG==="de"||!TR.roles||c._de)return c;
+  const x=Object.assign({},c);x._de=c.people;x._rn=c.roomNames;
+  x.people=c.people.map(trPerson);
+  x.roomNames={};for(const k in c.roomNames){const r=TR.rooms[c.roomNames[k]];x.roomNames[k]=r?r[0]:c.roomNames[k];if(r)ROOMIN[x.roomNames[k]]=r[1]}
+  const sp=TR.special&&TR.special[c.id];
+  if(sp){x.title=sp.title;x.story=sp.story}
+  else{const f=fem(c.people[0]);x.title=trTitle(c,x.people[0])||c.title;x.story=trStory(c,x.people[0],f)||c.story}
+  return x}
+const femP=(cs,k)=>fem((cs._de||cs.people)[k]);
 const short=n=>n.split(" ").pop();
 const FEMR=new Set(["Zimmermädchen","Zofe","Nichte","Witwe","Diva","Magd","Stewardess","Tochter","Reisende"]);
 const fem=n=>{const r=n.split(" ").slice(0,-1).join(" ");return FEMR.has(r)||/(in|frau)$/.test(r)||(["Star","Wache"].includes(r)&&/a$|e$/.test(short(n)))};
@@ -280,9 +309,9 @@ let daily=-1;
 const LVS=["Leicht","Mittel","Schwer"];
 const listOf=lv=>CASES.map((c,k)=>c.level===lv?k:-1).filter(k=>k>=0);
 const posIn=i=>listOf(CASES[i].level).indexOf(i);
-const WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const WDN=t=>t.toLocaleDateString(LOC(),{weekday:"long"});
 let dailyDate=null;
-const label=i=>i===daily?(dailyDate&&dstr(dailyDate)!==today()?`Fall des Tages vom ${dailyDate.toLocaleDateString("de-DE")} · ${CASES[i].level}`:`Fall des Tages · ${WD[new Date().getDay()]} · ${CASES[i].level}`):`${CASES[i].level} · Fall ${posIn(i)+1}`;
+const label=i=>i===daily?(dailyDate&&dstr(dailyDate)!==today()?L("Fall des Tages vom {0} · {1}",dailyDate.toLocaleDateString(LOC()),L(CASES[i].level)):L("Fall des Tages · {0} · {1}",WDN(new Date()),L(CASES[i].level))):L("{0} · Fall {1}",L(CASES[i].level),posIn(i)+1);
 const stepIdx=(i,d)=>{const L=listOf(CASES[i].level),p=L.indexOf(i)+d;return p>=0&&p<L.length?L[p]:null};
 const nextIdx=i=>stepIdx(i,1);
 const DAILYLV=["Schwer","Leicht","Leicht","Mittel","Mittel","Schwer","Schwer"];
@@ -290,9 +319,20 @@ function dayIdx(t){const day=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.
 function todayIdx(){return dayIdx(new Date())}
 function renderBar(i){const cs=CASES[i];$("ctitle").textContent=cs.title+(done[cid(i)]?" ✓":"");$("clevel").textContent=label(i);
   $("prev").disabled=stepIdx(i,-1)===null;$("next").disabled=nextIdx(i)===null;
-  $("prog").textContent=`${Math.min(Object.keys(done).length,CASES.length)} von ${CASES.length} gelöst${streak()?` · 🔥 ${streak()} ${streak()===1?"Tag":"Tage"}`:""}`;hintLabel()}
+  $("prog").textContent=L("{0} von {1} gelöst",Math.min(Object.keys(done).length,CASES.length),CASES.length)+(streak()?" · 🔥 "+(streak()===1?L("1 Tag"):L("{0} Tage",streak())):"");hintLabel()}
 
+function clueTr(c,cs){const[t,p,x]=c,K=TR.clue,o=k=>cs.people[k];
+  let s=K[t];if(!s)return"";
+  s=s.replace("{n}",cs.people[p]+(p===0?" ("+L("Opfer")+")":""));
+  if(t==="room"||t==="notroom")s=s.replace("{r}",ROOMIN[cs.roomNames[x]]||cs.roomNames[x]);
+  else if(t==="on")s=s.replace("{i}",TR.on[x]||x);
+  else if(t==="next"||t==="notnext")s=s.replace("{i}",TR.next[x]||x);
+  else if(t==="row"||t==="col")s=s.replace("{k}",x+1);
+  else s=s.replace("{o}",o(x));
+  const pf=(t==="same"||t==="diff")&&femP(cs,p)&&femP(cs,x);
+  s=G(s,femP(cs,p),pf);return s.charAt(0).toUpperCase()+s.slice(1)}
 function clueText(c,cs){
+  if(LANG!=="de"&&TR.clue)return clueTr(c,cs);
   const [t,p,x]=c,n=cs.people[p],nm=k=>cs.people[k];
   const name=p===0?n+" (Opfer)":n;
   switch(t){
@@ -313,12 +353,12 @@ function clueText(c,cs){
 const D={on:false,names:["Spieler 1","Spieler 2"],turn:0,res:[]};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 function showTurn(){const t=$("turn");t.hidden=!D.on&&!O.on;
-  if(D.on)t.textContent=`Am Zug: ${D.names[D.turn]} (Spieler ${D.turn+1} von 2)`;
+  if(D.on)t.textContent=L("Am Zug: {0} (Spieler {1} von 2)",D.names[D.turn],D.turn+1);
   if(O.on)t.textContent=oppLine();
   const m=O.on?"o":D.on?"2":"1";for(const b of $("mode").children)b.setAttribute("aria-pressed",String(b.dataset.m===m))}
 /* Einnahmen: Werbung und Käufe. In der Android-App stellt window.TatortNative die echten Funktionen bereit (AdMob, Google Play). */
 const FREE_HINTS=3,AD_EVERY=3,PRICE="6,99 €";
-const PACKS=[{id:"tipps10",n:10,p:"0,99 €"},{id:"tipps30",n:30,p:"1,99 €",tag:"beliebt"},{id:"tipps100",n:100,p:"4,99 €",tag:"bester Preis"}];
+const PACKS=[{id:"tipps10",n:10,p:"0,99 €"},{id:"tipps30",n:30,p:"1,99 €",tag:"beliebt"},{id:"tipps100",n:100,p:"4,99 €",tag:"bester Preis"}];const PR=p=>L(p);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const dstr=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 const today=()=>dstr(new Date()),yesterday=()=>{const t=new Date();t.setDate(t.getDate()-1);return dstr(t)};
@@ -337,24 +377,24 @@ const MON={
 };
 function demoAd(rew){return new Promise(res=>{
   const c=$("card"),prev=c.innerHTML,prevV=c.dataset.v,wasOn=$("ov").classList.contains("on");c.dataset.v="ad";let n=rew?5:3;
-  const draw=()=>{c.innerHTML=`<h2>Kurz warten</h2><div class="adbox">Dein Extra-Tipp wird vorbereitet …</div><div class="row">${n>0?`<button class="g" disabled>${rew?"Tipp in":"Weiter in"} ${n} s</button>`:`<button id="adok">${rew?"Tipp holen":"Weiter"}</button>`}</div>`;const b=$("adok");if(b)b.onclick=()=>{c.innerHTML=prev;c.dataset.v=prevV;if(!wasOn)$("ov").classList.remove("on");res(true)}};
+  const draw=()=>{c.innerHTML=`<h2>${L("Kurz warten")}</h2><div class="adbox">${L("Dein Extra-Tipp wird vorbereitet …")}</div><div class="row">${n>0?`<button class="g" disabled>${rew?L("Tipp in {0} s",n):L("Weiter in {0} s",n)}</button>`:`<button id="adok">${rew?L("Tipp holen"):L("Weiter")}</button>`}</div>`;const b=$("adok");if(b)b.onclick=()=>{c.innerHTML=prev;c.dataset.v=prevV;if(!wasOn)$("ov").classList.remove("on");res(true)}};
   draw();$("ov").classList.add("on");const iv=setInterval(()=>{n--;draw();if(n<=0)clearInterval(iv)},1000);
 })}
 const daysAgo=k=>{const t=new Date();t.setDate(t.getDate()-k);return dstr(t)};
 function streak(){const st=ls.get("tr-streak",{last:"",n:0});if(st.last===today()||st.last===yesterday())return st.n;if(st.last===daysAgo(2)&&ls.get("tr-shield",0)>0)return st.n;return 0}
-function bumpStreak(){const st=ls.get("tr-streak",{last:"",n:0});if(st.last===today())return;let n=1;if(st.last===yesterday())n=st.n+1;else if(st.last===daysAgo(2)&&ls.get("tr-shield",0)>0){ls.set("tr-shield",ls.get("tr-shield",0)-1);n=st.n+1;toast("🛡 Serien-Schutz eingesetzt: Deine Serie bleibt erhalten!")}if(n%7===0&&ls.get("tr-shield",0)<2){ls.set("tr-shield",ls.get("tr-shield",0)+1);setTimeout(()=>toast("🛡 Neuer Serien-Schutz verdient!"),2600)}ls.set("tr-streak",{last:today(),n});if(n>ls.get("tr-beststreak",0))ls.set("tr-beststreak",n)}
+function bumpStreak(){const st=ls.get("tr-streak",{last:"",n:0});if(st.last===today())return;let n=1;if(st.last===yesterday())n=st.n+1;else if(st.last===daysAgo(2)&&ls.get("tr-shield",0)>0){ls.set("tr-shield",ls.get("tr-shield",0)-1);n=st.n+1;toast(L("🛡 Serien-Schutz eingesetzt: Deine Serie bleibt erhalten!"))}if(n%7===0&&ls.get("tr-shield",0)<2){ls.set("tr-shield",ls.get("tr-shield",0)+1);setTimeout(()=>toast(L("🛡 Neuer Serien-Schutz verdient!")),2600)}ls.set("tr-streak",{last:today(),n});if(n>ls.get("tr-beststreak",0))ls.set("tr-beststreak",n)}
 let solvedCount=0;
-function hintLabel(){const n=MON.hintsLeft();$("hint").textContent=n===Infinity?"Tipp":n>0?`Tipp (${n} übrig)`:"Tipp ▶ Video";$("shop").textContent=MON.adfree()?"Werbefrei ✓":"Shop"}
+function hintLabel(){const n=MON.hintsLeft();$("hint").textContent=n===Infinity?L("Tipp"):n>0?L("Tipp ({0} übrig)",n):L("Tipp ▶ Video");$("shop").textContent=MON.adfree()?L("Werbefrei ✓"):L("Shop")}
 function shop(){
   const c=$("card");c.dataset.v="shop";
-  c.innerHTML=MON.adfree()?`<h2>Werbefrei aktiv</h2><p>Danke für deine Unterstützung! Du siehst keine Werbung und hast unbegrenzt Tipps.</p><div class="row"><button class="g" id="cl">Schließen</button></div>`
-  :`<h2>Shop</h2><p>Du hast heute noch ${MON.freeLeft()} Gratis-Tipps${MON.bank()?` und ${MON.bank()} gekaufte Tipps`:""}.</p>
-  <h3 class="type">Tipp-Pakete</h3><div class="res">${PACKS.map(k=>`<div><span><b>${k.n} Tipps</b><small>${k.tag||"&nbsp;"}</small></span><button class="pk" data-pk="${k.id}">${k.p}</button></div>`).join("")}</div>
-  <h3 class="type">Werbefrei</h3><div class="price">${PRICE}</div><p>Einmal zahlen, für immer:</p><ul class="perks"><li>Keine Werbung mehr</li><li>Unbegrenzt Tipps, ohne Video</li><li>Du unterstützt neue Fälle</li></ul><div class="row"><button id="buy">Werbefrei für ${PRICE}</button><button class="g" id="rs">Kauf wiederherstellen</button><button class="g" id="cl">Schließen</button></div><p id="bm" role="status"></p>`;
+  c.innerHTML=MON.adfree()?`<h2>${L("Werbefrei aktiv")}</h2><p>${L("Danke für deine Unterstützung! Du siehst keine Werbung und hast unbegrenzt Tipps.")}</p><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`
+  :`<h2>${L("Shop")}</h2><p>${MON.bank()?L("Du hast heute noch {0} Gratis-Tipps und {1} gekaufte Tipps.",MON.freeLeft(),MON.bank()):L("Du hast heute noch {0} Gratis-Tipps.",MON.freeLeft())}</p>
+  <h3 class="type">${L("Tipp-Pakete")}</h3><div class="res">${PACKS.map(k=>`<div><span><b>${L("{0} Tipps",k.n)}</b><small>${k.tag?L(k.tag):"&nbsp;"}</small></span><button class="pk" data-pk="${k.id}">${PR(k.p)}</button></div>`).join("")}</div>
+  <h3 class="type">${L("Werbefrei")}</h3><div class="price">${PR(PRICE)}</div><p>${L("Einmal zahlen, für immer:")}</p><ul class="perks"><li>${L("Keine Werbung mehr")}</li><li>${L("Unbegrenzt Tipps, ohne Video")}</li><li>${L("Du unterstützt neue Fälle")}</li></ul><div class="row"><button id="buy">${L("Werbefrei für {0}",PR(PRICE))}</button><button class="g" id="rs">${L("Kauf wiederherstellen")}</button><button class="g" id="cl">${L("Schließen")}</button></div><p id="bm" role="status"></p>`;
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
-  const bu=$("buy");if(bu)bu.onclick=async()=>{const r=await MON.buy();if(r===null)$("bm").textContent="Kaufen geht bald in der Android-App aus dem Play Store.";else if(r){hintLabel();shop()}else $("bm").textContent="Der Kauf wurde abgebrochen."};
-  for(const b of c.querySelectorAll(".pk"))b.onclick=async()=>{const r=await MON.buyPack(b.dataset.pk);if(r===null)$("bm").textContent="Tipp-Pakete gibt es bald in der Android-App aus dem Play Store.";else if(r){hintLabel();shop()}else $("bm").textContent="Der Kauf wurde abgebrochen."};
-  const rs=$("rs");if(rs)rs.onclick=async()=>{const r=await MON.restore();if(r===null)$("bm").textContent="Wiederherstellen geht in der Android-App.";else if(r){hintLabel();shop()}else $("bm").textContent="Kein Kauf gefunden."};
+  const bu=$("buy");if(bu)bu.onclick=async()=>{const r=await MON.buy();if(r===null)$("bm").textContent=L("Kaufen geht bald in der Android-App aus dem Play Store.");else if(r){hintLabel();shop()}else $("bm").textContent=L("Der Kauf wurde abgebrochen.")};
+  for(const b of c.querySelectorAll(".pk"))b.onclick=async()=>{const r=await MON.buyPack(b.dataset.pk);if(r===null)$("bm").textContent=L("Tipp-Pakete gibt es bald in der Android-App aus dem Play Store.");else if(r){hintLabel();shop()}else $("bm").textContent=L("Der Kauf wurde abgebrochen.")};
+  const rs=$("rs");if(rs)rs.onclick=async()=>{const r=await MON.restore();if(r===null)$("bm").textContent=L("Wiederherstellen geht in der Android-App.");else if(r){hintLabel();shop()}else $("bm").textContent=L("Kein Kauf gefunden.")};
 }
 function afterSolve(then){solvedCount++;if(solvedCount%AD_EVERY===0&&!MON.adfree())MON.interstitial().then(then);else then()}
 /* Töne, Vibration, Statistik */
@@ -374,15 +414,15 @@ function fx(kind){
     else if(kind==="solve"){[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.35+i*.05,"triangle",.16))}
   }catch(e){}
 }
-function fxUi(){$("fx").setAttribute("aria-pressed",String(FX.on));$("fx").textContent=FX.on?"Töne an":"Töne aus"}
+function fxUi(){$("fx").setAttribute("aria-pressed",String(FX.on));$("fx").textContent=FX.on?"🔊":"🔇";$("fx").setAttribute("aria-label",FX.on?L("Töne an"):L("Töne aus"));$("fx").title=$("fx").getAttribute("aria-label")}
 function recordStat(lv,s,e,h){const st=ls.get("tr-stats",{});const x=st[lv]||{n:0,best:null,sum:0,clean:0};x.n++;x.sum+=s;if(x.best===null||s<x.best)x.best=s;if(!e&&!h)x.clean++;st[lv]=x;ls.set("tr-stats",st)}
 function statsCard(){
   const st=ls.get("tr-stats",{}),c=$("card");c.dataset.v="stats";
-  const rows=LVS.map(lv=>{const x=st[lv];return`<div><span><b>${lv}</b><small>${x?`${x.n} gelöst · ${x.clean} ohne Fehler und Tipps`:"noch keiner gelöst"}</small></span><span style="text-align:right">${x?`Bestzeit ${fmt(x.best)}<small>Ø ${fmt(Math.round(x.sum/x.n))}</small>`:"–"}</span></div>`}).join("");
+  const rows=LVS.map(lv=>{const x=st[lv];return`<div><span><b>${L(lv)}</b><small>${x?L("{0} gelöst · {1} ohne Fehler und Tipps",x.n,x.clean):L("noch keiner gelöst")}</small></span><span style="text-align:right">${x?`${L("Bestzeit {0}",fmt(x.best))}<small>Ø ${fmt(Math.round(x.sum/x.n))}</small>`:"–"}</span></div>`}).join("");
   const sk=ls.get("tr-streak",{last:"",n:0}),best=Math.max(ls.get("tr-beststreak",0),streak());
-  c.innerHTML=`<h2>Statistik</h2><div class="res">${rows}</div><div class="res"><div><span><b>Serie beim Fall des Tages</b><small>längste: ${best} ${best===1?"Tag":"Tage"}</small></span><b>${streak()} 🔥</b></div><div><span><b>Gelöste Fälle</b><small>von ${CASES.length}</small></span><b>${Math.min(Object.keys(done).length,CASES.length)}</b></div></div><div class="res"><div><span><b>Sterne</b><small>bis zu 3 pro Fall</small></span><b>${achState().stars} ★</b></div><div><span><b>Serien-Schutz</b><small>rettet deine Serie, wenn du einen Tag verpasst. Alle 7 Tage gibt es einen neuen.</small></span><b>${ls.get("tr-shield",0)} 🛡</b></div></div>
-<h3 style="margin:16px 0 6px;color:var(--acc);font-size:20px">Erfolge</h3><div class="ach">${(()=>{const got=ls.get("tr-ach",{});return ACH.map(([k,n,d])=>`<div class="${got[k]?"on":""}"><b>${got[k]?"🏆":"🔒"} ${n}</b><small>${d}</small></div>`).join("")})()}</div>
-<p style="color:var(--dim);font-size:13px">Gezählt werden Fälle im Einzelspiel auf diesem Gerät.</p><div class="row"><button class="g" id="cl">Schließen</button></div>`;
+  c.innerHTML=`<h2>${L("Statistik")}</h2><div class="res">${rows}</div><div class="res"><div><span><b>${L("Serie beim Fall des Tages")}</b><small>${best===1?L("längste: 1 Tag"):L("längste: {0} Tage",best)}</small></span><b>${streak()} 🔥</b></div><div><span><b>${L("Gelöste Fälle")}</b><small>${L("von {0}",CASES.length)}</small></span><b>${Math.min(Object.keys(done).length,CASES.length)}</b></div></div><div class="res"><div><span><b>${L("Sterne")}</b><small>${L("bis zu 3 pro Fall")}</small></span><b>${achState().stars} ★</b></div><div><span><b>${L("Serien-Schutz")}</b><small>${L("rettet deine Serie, wenn du einen Tag verpasst. Alle 7 Tage gibt es einen neuen.")}</small></span><b>${ls.get("tr-shield",0)} 🛡</b></div></div>
+<h3 style="margin:16px 0 6px;color:var(--acc);font-size:20px">${L("Erfolge")}</h3><div class="ach">${(()=>{const got=ls.get("tr-ach",{});return ACH.map(([k,n,d])=>`<div class="${got[k]?"on":""}"><b>${got[k]?"🏆":"🔒"} ${L(n)}</b><small>${L(d)}</small></div>`).join("")})()}</div>
+<p style="color:var(--dim);font-size:13px">${L("Gezählt werden Fälle im Einzelspiel auf diesem Gerät.")}</p><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
 }
 /* Impressum */
@@ -390,12 +430,14 @@ const IMP={name:"Claudia Orf",street:"Hauptstraße 8",city:"65623 Mudershausen",
 function impressum(){
   const c=$("card");c.dataset.v="imp";
   const miss=[!IMP.email&&"E-Mail-Adresse",!IMP.phone&&"Telefonnummer"].filter(Boolean);
-  c.innerHTML=`<h2>Impressum</h2><div class="imp"><p>Angaben gemäß § 5 DDG</p><p>${esc(IMP.name)}<br>${esc(IMP.street)}<br>${esc(IMP.city)}<br>Deutschland</p><p><b>Kontakt</b><br>${IMP.email?`E-Mail: ${esc(IMP.email)}<br>`:""}${IMP.phone?`Telefon: ${esc(IMP.phone)}`:""}</p>${miss.length?`<p style="color:var(--red)">Noch zu ergänzen: ${miss.join(" und ")}.</p>`:""}<p style="color:var(--dim);font-size:13px">Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.</p></div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
+  c.innerHTML=`<h2>${L("Impressum")}</h2><div class="imp"><p>${L("Angaben gemäß § 5 DDG")}</p><p>${esc(IMP.name)}<br>${esc(IMP.street)}<br>${esc(IMP.city)}<br>${L("Deutschland")}</p><p><b>${L("Kontakt")}</b><br>${IMP.email?`${L("E-Mail")}: ${esc(IMP.email)}<br>`:""}${IMP.phone?`${L("Telefon")}: ${esc(IMP.phone)}`:""}</p>${miss.length?`<p style="color:var(--red)">Noch zu ergänzen: ${miss.join(" und ")}.</p>`:""}<p style="color:var(--dim);font-size:13px">${L("Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.")}</p></div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
 }
 /* Datenschutzerklärung */
 function datenschutz(){
   const c=$("card");c.dataset.v="dsg";
+  if(LANG!=="de"&&TR.dsg){const gh=/github\.io$/.test(location.hostname);c.innerHTML=`<h2>${L("Datenschutz")}</h2><div class="imp">${TR.dsg.replace(/\{name\}/g,esc(IMP.name)).replace(/\{addr\}/g,esc(IMP.street+", "+IMP.city)).replace(/\{email\}/g,esc(IMP.email)).replace(/\{phone\}/g,esc(IMP.phone)).replace("{host}",gh?TR.dsgHost.gh:TR.dsgHost.nf)}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
+    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");c.scrollTop=0;return}
   c.innerHTML=`<h2>Datenschutz</h2><div class="imp">
 <p>Stand: Dezember 2026</p>
 <h3>1. Verantwortliche</h3>
@@ -408,7 +450,7 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 <p>Wird Mordgrund über claude.ai geöffnet, stellt Anthropic die Seite bereit. Dann gelten zusätzlich die Datenschutzhinweise von Anthropic.</p>
 <p>Die Android-App „Mordgrund“ aus Google Play zeigt genau diese Webseite an und speichert alles so, wie es oben und unten beschrieben ist. Sie fordert keine besonderen Berechtigungen an, nur den Internetzugang. Für Download und Updates über Google Play gelten die Datenschutzhinweise von Google.</p>
 <h3>4. Speicherung auf deinem Gerät</h3>
-<p>Das Spiel speichert im lokalen Speicher deines Browsers: gelöste Fälle, Statistik und Serie, Einstellungen (Musik, Töne), die Zahl der heute genutzten Tipps und ob du die Anleitung gesehen hast. Damit das Spiel auch ohne Internet läuft, speichert der Browser außerdem die Spieldateien selbst zwischen. Diese Daten verlassen dein Gerät nicht und sind für die Funktionen des Spiels unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</p>
+<p>Das Spiel speichert im lokalen Speicher deines Browsers: gelöste Fälle, Statistik und Serie, Einstellungen (Musik, Töne, Sprache), die Zahl der heute genutzten Tipps und ob du die Anleitung gesehen hast. Damit das Spiel auch ohne Internet läuft, speichert der Browser außerdem die Spieldateien selbst zwischen. Diese Daten verlassen dein Gerät nicht und sind für die Funktionen des Spiels unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</p>
 <h3>5. Online-Duell (Google Firebase)</h3>
 <p>Nur wenn du ein Online-Duell startest oder ihm beitrittst, nutze ich Firebase von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden verarbeitet:</p>
 <ul><li>deine IP-Adresse (technisch notwendig für die Verbindung)</li><li>eine zufällige, anonyme Nutzerkennung (Firebase Authentication, ohne E-Mail oder Passwort)</li><li>der Spielname, den du eingibst, und der Spielcode</li><li>dein Spielstand im Duell: gesetzte Personen, Fehler, Tipps, Zeit und Punkte</li></ul>
@@ -427,9 +469,9 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 /* Teilen: am Handy das Teilen-Menü, sonst Kopieren */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1";
 async function shareText(txt,btn){
-  const full=WEB?`${txt}\nSpiel mit: ${location.href.split("#")[0].split("?")[0].replace(/index\.html$/,"")}`:txt;
-  if(navigator.share){try{await navigator.share({text:full});btn.textContent="Geteilt";return}catch(e){if(e&&e.name==="AbortError")return}}
-  try{await navigator.clipboard.writeText(full);btn.textContent="Kopiert – jetzt einfügen"}catch(e){btn.textContent="Bitte von Hand kopieren"}
+  const full=WEB?`${txt}\n${L("Spiel mit:")} ${location.href.split("#")[0].split("?")[0].replace(/index\.html$/,"")}`:txt;
+  if(navigator.share){try{await navigator.share({text:full});btn.textContent=L("Geteilt");return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(full);btn.textContent=L("Kopiert – jetzt einfügen")}catch(e){btn.textContent=L("Bitte von Hand kopieren")}
 }
 /* Sterne, Erfolge, Speichern */
 function starsFor(e,h){return e===0&&h===0?3:e+h<=2?2:1}
@@ -453,7 +495,7 @@ const ACH=[
  ["sterne","Sternenhimmel","100 Sterne gesammelt",x=>x.stars>=100]];
 function achState(){const st=ls.get("tr-stats",{}),sum=k=>LVS.reduce((a,l)=>a+((st[l]||{})[k]||0),0);
   return{tut:ls.get("tr-tut",false),solved:Object.keys(done).length,clean:sum("clean"),fast:LVS.some(l=>st[l]&&st[l].best!==null&&st[l].best<60),hard:(st.Schwer||{}).n||0,best:Math.max(ls.get("tr-beststreak",0),streak()),duel:ls.get("tr-duel",false),stars:Object.values(ls.get("tr-stars",{})).reduce((a,b)=>a+b,0)}}
-function checkAch(){const got=ls.get("tr-ach",{}),x=achState();let d=0;for(const[k,n,,f]of ACH)if(!got[k]&&f(x)){got[k]=today();setTimeout(()=>toast("🏆 Erfolg: "+n),400+d*3000);d++}ls.set("tr-ach",got)}
+function checkAch(){const got=ls.get("tr-ach",{}),x=achState();let d=0;for(const[k,n,,f]of ACH)if(!got[k]&&f(x)){got[k]=today();setTimeout(()=>toast(L("🏆 Erfolg: {0}",L(n))),400+d*3000);d++}ls.set("tr-ach",got)}
 function saveGame(){
   if(T||O.on||D.on||!S||S.solved||!CASES[ci])return;
   const id=cid(ci),all=ls.get("tr-save",{});
@@ -477,11 +519,11 @@ function load(i,keep){
     if(r===0||cs.rooms[r-1][c]!==R)cl+=" bt";if(r===N-1||cs.rooms[r+1][c]!==R)cl+=" bb";
     if(c===0||cs.rooms[r][c-1]!==R)cl+=" bl";if(c===N-1||cs.rooms[r][c+1]!==R)cl+=" br";
     if(it&&!STAND.has(it))cl+=" block";
-    const lab=seen.has(R)?"":`<span class="rl">${cs.roomNames[R]}</span>`;seen.add(R);
-    h+=`<button class="${cl}" data-r="${r}" data-c="${c}" style="background:${FL[R]}" aria-label="Reihe ${r+1}, Spalte ${c+1}, ${cs.roomNames[R]}${it?", "+it:""}">${lab}${it?ICON[it]:""}<span class="slot"></span></button>`;
+    const lab=seen.has(R)?"":`<span class="rl">${esc(cs.roomNames[R])}</span>`;seen.add(R);
+    h+=`<button class="${cl}" data-r="${r}" data-c="${c}" style="background:${FL[R]}" aria-label="${L("Reihe {0}, Spalte {1}",r+1,c+1)}, ${esc(cs.roomNames[R])}">${lab}${it?ICON[it]:""}<span class="slot"></span></button>`;
   }
   b.innerHTML=h;
-  $("clues").innerHTML=cs.clues.map((c,j)=>`<li data-i="${j}"><span class="ct">${clueText(c,cs)}</span><button class="ck" aria-label="Hinweis abhaken">✓</button></li>`).join("");hiJ=-1;
+  $("clues").innerHTML=cs.clues.map((c,j)=>`<li data-i="${j}"><span class="ct">${clueText(c,cs)}</span><button class="ck" aria-label="${L("Hinweis abhaken")}">✓</button></li>`).join("");hiJ=-1;
   if(!T&&!O.on&&!D.on){const sv=ls.get("tr-save",{})[cid(i)];if(sv&&Array.isArray(sv.p)&&sv.p.length===N){S.pos=sv.p.map(p=>Array.isArray(p)&&p.length===2?[p[0]|0,p[1]|0]:null);S.marks=new Set(sv.m||[]);S.errs=sv.e|0;S.hints=sv.h|0;S.t0=Date.now()-(sv.s|0)*1000;for(const j of sv.o||[]){const li=$("clues").children[j];if(li)li.classList.add("off")}sel=S.pos.findIndex(p=>!p)}}
   renderBar(i);
   render();
@@ -493,7 +535,7 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
 function render(){
   const cs=CASES[ci],N=cs.rooms.length;
-  $("tray").innerHTML=cs.people.map((n,k)=>`<button class="chip ${S.pos[k]?"placed":""}" aria-pressed="${sel===k}" data-p="${k}"><i style="background:${PCOL[k]}">${ini(n)}</i>${k===0?n+" (Opfer)":n}</button>`).join("");
+  $("tray").innerHTML=cs.people.map((n,k)=>`<button class="chip ${S.pos[k]?"placed":""}" aria-pressed="${sel===k}" data-p="${k}"><i style="background:${PCOL[k]}">${ini(n)}</i>${k===0?n+" ("+L("Opfer")+")":n}</button>`).join("");
   const rows={},cols={};
   S.pos.forEach(p=>{if(p){rows[p[0]]=(rows[p[0]]||0)+1;cols[p[1]]=(cols[p[1]]||0)+1}});
   for(const el of $("board").children){
@@ -556,15 +598,15 @@ $("next").addEventListener("click",()=>{if(O.on){lobby();return}const k=nextIdx(
 function dailyCard(){
   const c=$("card");c.dataset.v="daily";const rows=[];
   for(let k=0;k<14;k++){const t=new Date();t.setDate(t.getDate()-k);const i=dayIdx(t);rows.push({t,i,k})}
-  c.innerHTML=`<h2>Fall des Tages</h2><p>Jeden Tag ein neuer Fall für alle: montags leicht, zur Wochenmitte mittel, am Wochenende schwer. Nur der heutige Fall zählt für deine Serie.</p><div class="res">${rows.map(r=>`<div><span><b>${r.k===0?"Heute":r.k===1?"Gestern":WD[r.t.getDay()]+", "+r.t.toLocaleDateString("de-DE")}</b><small>${esc(CASES[r.i].level)} · ${esc(CASES[r.i].title)}</small></span><button class="pk dd" data-k="${r.k}">${starStr(cid(r.i))||(done[cid(r.i)]?"✓":"Spielen")}</button></div>`).join("")}</div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
+  c.innerHTML=`<h2>${L("Fall des Tages")}</h2><p>${L("Jeden Tag ein neuer Fall für alle: montags leicht, zur Wochenmitte mittel, am Wochenende schwer. Nur der heutige Fall zählt für deine Serie.")}</p><div class="res">${rows.map(r=>`<div><span><b>${r.k===0?L("Heute"):r.k===1?L("Gestern"):WDN(r.t)+", "+r.t.toLocaleDateString(LOC())}</b><small>${esc(L(CASES[r.i].level))} · ${esc(CASES[r.i].title)}</small></span><button class="pk dd" data-k="${r.k}">${starStr(cid(r.i))||(done[cid(r.i)]?"✓":L("Spielen"))}</button></div>`).join("")}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
   for(const b of c.querySelectorAll(".dd"))b.onclick=()=>{const t=new Date();t.setDate(t.getDate()-(+b.dataset.k));dailyDate=t;daily=dayIdx(t);$("ov").classList.remove("on");load(daily)};
 }
 $("daily").addEventListener("click",()=>{if(O.on){lobby();return}if(!LOADED)return;dailyCard()});
 let pickLv=null;
 function picker(){
-  const lv=pickLv||CASES[ci].level,L=listOf(lv),c=$("card");c.dataset.v="pick";
-  c.innerHTML=`<h2>Alle Fälle</h2><p>${LOADED?"Grün heißt gelöst, darunter deine Sterne.":"Die Fälle werden noch geladen …"}</p><div class="lv">${LVS.map(x=>`<button data-lv="${x}" aria-pressed="${x===lv}">${x} (${listOf(x).length})</button>`).join("")}</div><div class="grid">${L.map((k,j)=>`<button data-k="${k}" class="${done[cid(k)]?"d":""} ${k===ci?"c":""}" aria-label="${lv} Fall ${j+1}${done[cid(k)]?", gelöst":""}">${j+1}${starStr(cid(k))?`<small class="st">${starStr(cid(k))}</small>`:""}</button>`).join("")}</div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
+  const lv=pickLv||CASES[ci].level,LL=listOf(lv),c=$("card");c.dataset.v="pick";
+  c.innerHTML=`<h2>${L("Alle Fälle")}</h2><p>${LOADED?L("Grün heißt gelöst, darunter deine Sterne."):L("Die Fälle werden noch geladen …")}</p><div class="lv">${LVS.map(x=>`<button data-lv="${x}" aria-pressed="${x===lv}">${L(x)} (${listOf(x).length})</button>`).join("")}</div><div class="grid">${LL.map((k,j)=>`<button data-k="${k}" class="${done[cid(k)]?"d":""} ${k===ci?"c":""}" aria-label="${L("{0} · Fall {1}",L(lv),j+1)}${done[cid(k)]?" ✓":""}">${j+1}${starStr(cid(k))?`<small class="st">${starStr(cid(k))}</small>`:""}</button>`).join("")}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("ov").classList.add("on");$("cl").onclick=()=>{pickLv=null;$("ov").classList.remove("on")};
   const cur=c.querySelector(".grid .c");if(cur)cur.scrollIntoView({block:"center"});
 }
@@ -581,9 +623,9 @@ $("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   if(b.dataset.m==="o"){if(O.on)lobby();else onlineStart();return}
   if(O.on)onlineLeave();
   if(b.dataset.m==="1"){D.on=false;load(ci);return}
-  $("card").innerHTML=`<h2>2 Spieler</h2><p>Ihr löst nacheinander denselben Fall. Wer weniger Punkte hat, gewinnt.</p><label for="n1">Spieler 1</label><input id="n1" maxlength="16" value="${esc(D.names[0])}"><label for="n2">Spieler 2</label><input id="n2" maxlength="16" value="${esc(D.names[1])}"><div class="row"><button id="go">Los geht's</button><button class="g" id="cl">Abbrechen</button></div>`;
+  $("card").innerHTML=`<h2>${L("2 Spieler")}</h2><p>${L("Ihr löst nacheinander denselben Fall. Wer weniger Punkte hat, gewinnt.")}</p><label for="n1">${L("Spieler 1")}</label><input id="n1" maxlength="16" value="${esc(D.names[0])}"><label for="n2">${L("Spieler 2")}</label><input id="n2" maxlength="16" value="${esc(D.names[1])}"><div class="row"><button id="go">${L("Los geht's")}</button><button class="g" id="cl">${L("Abbrechen")}</button></div>`;
   $("ov").classList.add("on");$("n1").focus();
-  $("go").onclick=()=>{D.names=[$("n1").value.trim()||"Spieler 1",$("n2").value.trim()||"Spieler 2"];D.on=true;$("ov").classList.remove("on");load(ci)};
+  $("go").onclick=()=>{D.names=[$("n1").value.trim()||L("Spieler 1"),$("n2").value.trim()||L("Spieler 2")];D.on=true;$("ov").classList.remove("on");load(ci)};
   $("cl").onclick=()=>$("ov").classList.remove("on");
 });
 $("undo").addEventListener("click",undo);
@@ -592,7 +634,7 @@ $("hint").addEventListener("click",async()=>{
   if(S.solved)return;const cs=CASES[ci];
   if(!cs.people.some((_,j)=>!S.pos[j]||S.pos[j][0]!==cs.sol[j][0]||S.pos[j][1]!==cs.sol[j][1]))return;
   if(MON.hintsLeft()<=0){
-    const ok=await new Promise(res=>{const c=$("card");c.dataset.v="hintask";c.innerHTML=`<h2>Keine Gratis-Tipps mehr</h2><p>Deine ${FREE_HINTS} Gratis-Tipps für heute sind verbraucht. Morgen gibt es neue, oder du holst dir ein Tipp-Paket ab 0,99 €.</p><div class="row"><button id="vid">${NAT?"Video ansehen für 1 Tipp":"Kurz warten für 1 Tipp"}</button><button class="g" id="sp">Tipp-Pakete &amp; Werbefrei</button><button class="g" id="cl">Abbrechen</button></div>`;$("ov").classList.add("on");
+    const ok=await new Promise(res=>{const c=$("card");c.dataset.v="hintask";c.innerHTML=`<h2>${L("Keine Gratis-Tipps mehr")}</h2><p>${L("Deine {0} Gratis-Tipps für heute sind verbraucht. Morgen gibt es neue, oder du holst dir ein Tipp-Paket ab {1}.",FREE_HINTS,PR("0,99 €"))}</p><div class="row"><button id="vid">${NAT?L("Video ansehen für 1 Tipp"):L("Kurz warten für 1 Tipp")}</button><button class="g" id="sp">${L("Tipp-Pakete & Werbefrei")}</button><button class="g" id="cl">${L("Abbrechen")}</button></div>`;$("ov").classList.add("on");
       $("vid").onclick=async()=>{$("ov").classList.remove("on");res(await MON.rewarded())};$("sp").onclick=()=>{res(false);shop()};$("cl").onclick=()=>{$("ov").classList.remove("on");res(false)}});
     if(!ok||S.solved)return;
   }else MON.useHint();
@@ -605,7 +647,7 @@ $("hint").addEventListener("click",async()=>{
 
 function accuse(){
   const cs=CASES[ci];clearInterval(timer);
-  $("card").innerHTML=`<h2>Alle stehen richtig</h2><p>Jetzt die letzte Frage: Wer war als einzige Person mit ${cs.people[0]} im selben Raum?</p><div class="opts">${cs.people.slice(1).map((n,k)=>`<button data-a="${k+1}">${n}</button>`).join("")}</div><p id="aw" role="status"></p>`;
+  $("card").innerHTML=`<h2>${L("Alle stehen richtig")}</h2><p>${L("Jetzt die letzte Frage: Wer war als einzige Person mit {0} im selben Raum?",cs.people[0])}</p><div class="opts">${cs.people.slice(1).map((n,k)=>`<button data-a="${k+1}">${n}</button>`).join("")}</div><p id="aw" role="status"></p>`;
   $("ov").classList.add("on");$("card").querySelector("button").focus();
 }
 $("card").addEventListener("click",e=>{
@@ -613,14 +655,15 @@ $("card").addEventListener("click",e=>{
   if(b.dataset.lv){pickLv=b.dataset.lv;picker();return}
   if(b.dataset.k!==undefined&&$("card").dataset.v==="pick"){pickLv=null;$("ov").classList.remove("on");daily=-1;dailyDate=null;load(+b.dataset.k);return}
   if(b.dataset.a){
-    if(+b.dataset.a!==cs.murderer){S.errs++;fx("error");$("aw").textContent="Nein. Schau, wer mit dem Opfer im selben Raum steht.";return}
+    if(+b.dataset.a!==cs.murderer){S.errs++;fx("error");$("aw").textContent=L("Nein. Schau, wer mit dem Opfer im selben Raum steht.");return}
     fx("solve");
     if(T){tutFinish();return}
     const s=Math.floor((Date.now()-S.t0)/1000);done[cid(ci)]=1;
     if(O.on){onlineFinish(s);return}if(D.on){duel(s);return}
     const isDaily=ci===daily,isToday=isDaily&&(!dailyDate||dstr(dailyDate)===today());if(isToday)bumpStreak();recordStat(cs.level,s,S.errs,S.hints);const stars=starsFor(S.errs,S.hints);giveStars(cid(ci),stars);clearSave();saveDone();renderBar(ci);checkAch();
-    const txt=`Mordgrund · ${isDaily?"Fall des Tages "+(dailyDate||new Date()).toLocaleDateString("de-DE"):label(ci)}\n${"⭐".repeat(stars)}${"▫️".repeat(3-stars)} ⏱ ${fmt(s)} · ${S.errs} Fehler · ${S.hints} Tipps${isToday&&streak()>1?`\n🔥 ${streak()} Tage Serie`:""}`;
-    $("card").innerHTML=`<h2>${short(cs.people[cs.murderer])} war es!</h2><div class="stars" aria-label="${stars} von 3 Sternen">${"★".repeat(stars)}<span>${"★".repeat(3-stars)}</span></div><p style="color:var(--dim);font-size:13px;text-align:center;margin-top:0">${stars===3?"Perfekt: ohne Fehler und Tipps!":stars===2?"Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne.":"Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne."}</p><p>${cs.people[cs.murderer]} war als ${fem(cs.people[cs.murderer])?"Einzige":"Einziger"} mit ${cs.people[0]} ${ROOMIN[cs.roomNames[cs.rooms[cs.sol[0][0]][cs.sol[0][1]]]]}. Fall gelöst.</p><div class="share" id="sh"></div><div class="row"><button id="cp">Ergebnis teilen</button>${nextIdx(ci)!==null?'<button id="nx">Nächster Fall</button>':""}<button class="g" id="cl">Schließen</button></div>`;
+    const txt=`Mordgrund · ${isDaily?L("Fall des Tages")+" "+(dailyDate||new Date()).toLocaleDateString(LOC()):label(ci)}\n${"⭐".repeat(stars)}${"▫️".repeat(3-stars)} ⏱ ${fmt(s)} · ${L("{0} Fehler",S.errs)} · ${L("{0} Tipps",S.hints)}${isToday&&streak()>1?"\n🔥 "+L("{0} Tage Serie",streak()):""}`;
+    const mrd=cs.people[cs.murderer],rin=ROOMIN[cs.roomNames[cs.rooms[cs.sol[0][0]][cs.sol[0][1]]]];
+    $("card").innerHTML=`<h2>${L("{0} war es!",short(mrd))}</h2><div class="stars" aria-label="${L("{0} von 3 Sternen",stars)}">${"★".repeat(stars)}<span>${"★".repeat(3-stars)}</span></div><p style="color:var(--dim);font-size:13px;text-align:center;margin-top:0">${stars===3?L("Perfekt: ohne Fehler und Tipps!"):stars===2?L("Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne."):L("Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne.")}</p><p>${femP(cs,cs.murderer)?L("{0} war als Einzige mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin):L("{0} war als Einziger mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin)}</p><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}<button class="g" id="cl">${L("Schließen")}</button></div>`;
     $("sh").textContent=txt;
     $("cp").onclick=()=>shareText(txt,$("cp"));
     const go=f=>()=>{if(isDaily){f();return}afterSolve(f)};
@@ -633,16 +676,16 @@ function duel(s){ls.set("tr-duel",D.turn===1||ls.get("tr-duel",false));if(D.turn
   const cs=CASES[ci],me=D.names[D.turn],sc=s+20*S.errs+45*S.hints;
   D.res[D.turn]={s,e:S.errs,h:S.hints,sc};
   saveDone();renderBar(ci);
-  const line=r=>`${fmt(r.s)} · ${r.e} Fehler · ${r.h} ${r.h===1?"Tipp":"Tipps"}`;
+  const line=r=>`${fmt(r.s)} · ${L("{0} Fehler",r.e)} · ${r.h===1?L("1 Tipp"):L("{0} Tipps",r.h)}`;
   if(D.turn===0){
-    $("card").innerHTML=`<h2>${esc(me)} ist fertig</h2><p>${esc(line(D.res[0]))}<br>Punkte: <b>${sc}</b></p><p>Gib das Handy jetzt an <b>${esc(D.names[1])}</b>. Das Spielfeld wird zurückgesetzt, die Lösung bleibt geheim.</p><div class="row"><button id="go">${esc(D.names[1])} startet</button></div>`;
+    $("card").innerHTML=`<h2>${L("{0} ist fertig",esc(me))}</h2><p>${esc(line(D.res[0]))}<br>${L("Punkte")}: <b>${sc}</b></p><p>${L("Gib das Handy jetzt an {0}. Das Spielfeld wird zurückgesetzt, die Lösung bleibt geheim.","<b>"+esc(D.names[1])+"</b>")}</p><div class="row"><button id="go">${L("{0} startet",esc(D.names[1]))}</button></div>`;
     $("go").onclick=()=>{D.turn=1;$("ov").classList.remove("on");load(ci,true)};
     return;
   }
   const [a,b]=D.res,w=a.sc===b.sc?-1:(a.sc<b.sc?0:1);
-  const head=w<0?"Unentschieden!":`${esc(D.names[w])} gewinnt!`;
-  const txt=`Mordgrund · Duell · ${label(ci)} „${cs.title}“\n${D.names[0]}: ${a.sc} Punkte (${line(a)})\n${D.names[1]}: ${b.sc} Punkte (${line(b)})\n🔍 ${w<0?"Unentschieden":D.names[w]+" gewinnt"}`;
-  $("card").innerHTML=`<h2>${head}</h2><p>Der Täter war ${esc(cs.people[cs.murderer])}.</p><div class="res">${D.res.map((r,k)=>`<div class="${k===w?"win":""}"><span><b>${esc(D.names[k])}</b><small>${esc(line(r))}</small></span><b>${r.sc}</b></div>`).join("")}</div><div class="share" id="sh"></div><div class="row"><button id="cp">Ergebnis teilen</button><button id="rv">Revanche</button>${nextIdx(ci)!==null?'<button id="nx">Nächster Fall</button>':""}<button class="g" id="cl">Schließen</button></div>`;
+  const head=w<0?L("Unentschieden!"):L("{0} gewinnt!",esc(D.names[w]));
+  const txt=`Mordgrund · ${L("Duell")} · ${label(ci)} „${cs.title}“\n${D.names[0]}: ${L("{0} Punkte",a.sc)} (${line(a)})\n${D.names[1]}: ${L("{0} Punkte",b.sc)} (${line(b)})\n🔍 ${w<0?L("Unentschieden"):L("{0} gewinnt",D.names[w])}`;
+  $("card").innerHTML=`<h2>${head}</h2><p>${L("Der Täter war {0}.",esc(cs.people[cs.murderer]))}</p><div class="res">${D.res.map((r,k)=>`<div class="${k===w?"win":""}"><span><b>${esc(D.names[k])}</b><small>${esc(line(r))}</small></span><b>${r.sc}</b></div>`).join("")}</div><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button><button id="rv">${L("Revanche")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}<button class="g" id="cl">${L("Schließen")}</button></div>`;
   $("sh").textContent=txt;
   $("cp").onclick=()=>shareText(txt,$("cp"));
   $("rv").onclick=()=>{$("ov").classList.remove("on");load(ci)};
@@ -675,26 +718,26 @@ const O={on:false,room:null,code:"",role:"",rd:0,me:{},opp:null,fin:null,shown:-
 const num=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:null;
 function oppInfo(){const p=O.opp&&O.opp.presence;if(!p)return null;
   const f=p.fin&&typeof p.fin==="object"?{s:num(p.fin.s,0,1e6),e:num(p.fin.e,0,999),h:num(p.fin.h,0,99),sc:num(p.fin.sc,0,1e7)}:null;
-  return{nm:(typeof p.nm==="string"?p.nm:"Gegner").slice(0,16)||"Gegner",role:p.role,rd:num(p.rd,0,1e6)??0,cs:num(p.cs,0,CASES.length-1),pl:num(p.pl,0,6)??0,e:num(p.e,0,999)??0,fin:f&&f.sc!==null&&f.s!==null?f:null}}
-function oppLine(){const o=oppInfo();if(!o)return`Online-Duell · Code ${O.code.toUpperCase()} · warte auf Gegner …`;
-  if(o.rd!==O.rd)return`Online gegen ${o.nm}`;
-  return o.fin?`Online gegen ${o.nm} · ${o.nm} ist fertig!`:`Online gegen ${o.nm} · ${o.nm}: ${o.pl}/${CASES[ci].people.length} gesetzt, ${o.e} Fehler`}
+  return{nm:(typeof p.nm==="string"?p.nm:L("Gegner")).slice(0,16)||L("Gegner"),role:p.role,rd:num(p.rd,0,1e6)??0,cs:num(p.cs,0,CASES.length-1),pl:num(p.pl,0,6)??0,e:num(p.e,0,999)??0,fin:f&&f.sc!==null&&f.s!==null?f:null}}
+function oppLine(){const o=oppInfo();if(!o)return L("Online-Duell · Code {0} · warte auf Gegner …",O.code.toUpperCase());
+  if(o.rd!==O.rd)return L("Online gegen {0}",o.nm);
+  return o.fin?L("Online gegen {0}",o.nm)+" · "+L("{0} ist fertig!",o.nm):L("Online gegen {0}",o.nm)+" · "+L("{0}: {1}/{2} gesetzt, {3} Fehler",o.nm,o.pl,CASES[ci].people.length,o.e)}
 function setMe(p){Object.assign(O.me,p);if(O.room)O.room.presence(p).catch(()=>{})}
 let lastProg="";
 function pushProg(){const pl=S.pos.filter(Boolean).length,k=pl+"/"+S.errs+"/"+S.hints;if(k!==lastProg){lastProg=k;setMe({pl,e:S.errs,h:S.hints})}}
 function onlineStart(){
-  if(!LOADED){$("turn").hidden=false;$("turn").textContent="Die Fälle werden noch geladen, versuch es gleich noch einmal.";return}
-  if(!RM){$("card").innerHTML=`<h2>Online-Duell</h2><p>Der Online-Modus ist hier gerade nicht erreichbar. Auf claude.ai müssen beide angemeldet sein und dein Gegner braucht eine Einladung zu diesem Spiel.</p><div class="row"><button class="g" id="cl">Schließen</button></div>`;
+  if(!LOADED){$("turn").hidden=false;$("turn").textContent=L("Die Fälle werden noch geladen, versuch es gleich noch einmal.");return}
+  if(!RM){$("card").innerHTML=`<h2>${L("Online-Duell")}</h2><p>${L("Der Online-Modus ist hier gerade nicht erreichbar. Auf claude.ai müssen beide angemeldet sein und dein Gegner braucht eine Einladung zu diesem Spiel.")}</p><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
     $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");return}
-  $("card").innerHTML=`<h2>Online-Duell</h2><p>Erstelle ein Spiel und schick deinem Gegner den Code, oder tritt mit seinem Code bei.</p><p style="color:var(--dim);font-size:13px">Für das Online-Duell wird eine Verbindung zu Google Firebase aufgebaut. Dabei werden dein Spielname und dein Spielstand übertragen. Mehr dazu in der <button class="lnk" id="dsg2">Datenschutzerklärung</button>.</p><label for="on">Dein Name</label><input id="on" maxlength="16" value="${esc(O.name||D.names[0])}"><div class="row"><button id="mk">Spiel erstellen</button></div><label for="oc">Code vom Gegner</label><input id="oc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="z. B. K7QF"><div class="row"><button id="jn">Beitreten</button><button class="g" id="cl">Abbrechen</button></div><p id="om" role="status"></p>`;
+  $("card").innerHTML=`<h2>${L("Online-Duell")}</h2><p>${L("Erstelle ein Spiel und schick deinem Gegner den Code, oder tritt mit seinem Code bei.")}</p><p style="color:var(--dim);font-size:13px">${L("Für das Online-Duell wird eine Verbindung zu Google Firebase aufgebaut. Dabei werden dein Spielname und dein Spielstand übertragen.")} <button class="lnk" id="dsg2">${L("Datenschutzerklärung")}</button></p><label for="on">${L("Dein Name")}</label><input id="on" maxlength="16" value="${esc(O.name||D.names[0])}"><div class="row"><button id="mk">${L("Spiel erstellen")}</button></div><label for="oc">${L("Code vom Gegner")}</label><input id="oc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="${L("z. B. K7QF")}"><div class="row"><button id="jn">${L("Beitreten")}</button><button class="g" id="cl">${L("Abbrechen")}</button></div><p id="om" role="status"></p>`;
   $("ov").classList.add("on");$("on").focus();
   $("cl").onclick=()=>$("ov").classList.remove("on");$("dsg2").onclick=datenschutz;
   $("mk").onclick=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";let c="";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];onlineJoin(c,"h")};
-  $("jn").onclick=()=>{const c=$("oc").value.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){$("om").textContent="Der Code hat 4 Zeichen.";return}onlineJoin(c,"g")};
+  $("jn").onclick=()=>{const c=$("oc").value.trim().toLowerCase();if(!/^[a-z0-9]{4}$/.test(c)){$("om").textContent=L("Der Code hat 4 Zeichen.");return}onlineJoin(c,"g")};
 }
 async function onlineJoin(code,role){
-  O.name=$("on").value.trim()||(role==="h"?"Spieler 1":"Spieler 2");$("om").textContent="Verbinde …";
-  try{O.room=await RM.join("duel-"+code)}catch(e){$("om").textContent="Verbindung fehlgeschlagen. Versuch es gleich noch einmal.";return}
+  O.name=$("on").value.trim()||(role==="h"?L("Spieler 1"):L("Spieler 2"));$("om").textContent=L("Verbinde …");
+  try{O.room=await RM.join("duel-"+code)}catch(e){$("om").textContent=L("Verbindung fehlgeschlagen. Versuch es gleich noch einmal.");return}
   D.on=false;Object.assign(O,{on:true,code,role,rd:0,me:{},opp:null,fin:null,shown:-1});lastProg="";
   setMe({nm:O.name,role,rd:0,cs:ci,pl:0,e:0,h:0,fin:null});
   O.offPeers=O.room.onPeers(ch=>onPeers(ch.peers),()=>{});
@@ -709,14 +752,14 @@ function onPeers(peers){
   if($("ov").classList.contains("on")&&card.dataset.v==="lobby")lobby();
   if(O.fin&&o&&o.fin&&o.rd===O.rd&&O.shown!==O.rd)result();
   else if(O.fin&&card.dataset.v==="wait")waitCard();
-  if(had&&!O.opp&&O.on)$("turn").textContent="Dein Gegner hat das Spiel verlassen.";
+  if(had&&!O.opp&&O.on)$("turn").textContent=L("Dein Gegner hat das Spiel verlassen.");
 }
 function lobby(){
   const o=oppInfo(),c=$("card"),prev=c.dataset.v==="lobby"&&$("oc2")?$("oc2").value:"cur";c.dataset.v="lobby";
-  const players=`<div class="res"><div><span><b>${esc(O.name)}</b><small>du${O.role==="h"?" · Gastgeber":""}</small></span></div>${o?`<div><span><b>${esc(o.nm)}</b><small>Gegner</small></span></div>`:`<div><span><small>Warte auf Gegner …</small></span></div>`}</div>`;
-  const ctrl=O.role==="h"?`<label for="oc2">Fall</label><select id="oc2"><option value="cur" ${prev==="cur"?"selected":""}>Aktueller Fall: ${esc(label(ci))}</option>${LVS.map(x=>`<option value="${x}" ${prev===x?"selected":""}>Zufälliger Fall: ${x}</option>`).join("")}</select><div class="row"><button id="st" ${o?"":"disabled"}>${o?"Duell starten":"Warte auf Gegner"}</button><button class="g" id="lv">Verlassen</button><button class="g" id="cl">Schließen</button></div>`
-    :`<p>Der Gastgeber wählt den Fall und startet das Duell.</p><div class="row"><button class="g" id="lv">Verlassen</button><button class="g" id="cl">Schließen</button></div>`;
-  c.innerHTML=`<h2>Online-Duell</h2>${O.role==="h"?`<p>Schick deinem Gegner diesen Code:</p><div class="code">${O.code.toUpperCase()}</div>`:`<p>Code ${O.code.toUpperCase()}</p>`}${players}${ctrl}`;
+  const players=`<div class="res"><div><span><b>${esc(O.name)}</b><small>${L("du")}${O.role==="h"?" · "+L("Gastgeber"):""}</small></span></div>${o?`<div><span><b>${esc(o.nm)}</b><small>${L("Gegner")}</small></span></div>`:`<div><span><small>${L("Warte auf Gegner …")}</small></span></div>`}</div>`;
+  const ctrl=O.role==="h"?`<label for="oc2">${L("Fall")}</label><select id="oc2"><option value="cur" ${prev==="cur"?"selected":""}>${L("Aktueller Fall: {0}",esc(label(ci)))}</option>${LVS.map(x=>`<option value="${x}" ${prev===x?"selected":""}>${L("Zufälliger Fall: {0}",L(x))}</option>`).join("")}</select><div class="row"><button id="st" ${o?"":"disabled"}>${o?L("Duell starten"):L("Warte auf Gegner")}</button><button class="g" id="lv">${L("Verlassen")}</button><button class="g" id="cl">${L("Schließen")}</button></div>`
+    :`<p>${L("Der Gastgeber wählt den Fall und startet das Duell.")}</p><div class="row"><button class="g" id="lv">${L("Verlassen")}</button><button class="g" id="cl">${L("Schließen")}</button></div>`;
+  c.innerHTML=`<h2>${L("Online-Duell")}</h2>${O.role==="h"?`<p>${L("Schick deinem Gegner diesen Code:")}</p><div class="code">${O.code.toUpperCase()}</div>`:`<p>Code ${O.code.toUpperCase()}</p>`}${players}${ctrl}`;
   $("ov").classList.add("on");
   $("lv").onclick=()=>{onlineLeave();$("ov").classList.remove("on");load(ci)};
   $("cl").onclick=()=>$("ov").classList.remove("on");
@@ -727,7 +770,7 @@ function startRound(k,rd){
   setMe({rd,cs:k,pl:0,e:0,h:0,fin:null});
   load(k,true);S.solved=true;clearInterval(timer);$("time").textContent="0:00";showTurn();
   const c=$("card");c.dataset.v="count";let n=3;
-  const draw=()=>{c.innerHTML=`<h2>${esc(CASES[k].title)}</h2><p>Gleich geht's los. Wer zuerst den Mörder findet, liegt vorn.</p><div class="big">${n}</div>`};
+  const draw=()=>{c.innerHTML=`<h2>${esc(CASES[k].title)}</h2><p>${L("Gleich geht's los. Wer zuerst den Mörder findet, liegt vorn.")}</p><div class="big">${n}</div>`};
   draw();$("ov").classList.add("on");
   const iv=setInterval(()=>{n--;if(n>0){draw();return}clearInterval(iv);if(O.rd!==rd)return;$("ov").classList.remove("on");c.dataset.v="";S.solved=false;S.t0=Date.now();timer=setInterval(tick,1000);tick()},1000);
 }
@@ -739,16 +782,16 @@ function onlineFinish(s){
 }
 function waitCard(){
   const o=oppInfo(),c=$("card");c.dataset.v="wait";
-  c.innerHTML=`<h2>Gelöst!</h2><p>Du hast ${fmt(O.fin.s)} gebraucht, mit ${O.fin.e} Fehlern. Punkte: <b>${O.fin.sc}</b>.</p><p>${o?`Warte auf ${esc(o.nm)} … (${o.pl}/${CASES[ci].people.length} gesetzt)`:"Dein Gegner ist nicht mehr da."}</p><div class="row"><button class="g" id="lv">Duell verlassen</button></div>`;
+  c.innerHTML=`<h2>${L("Gelöst!")}</h2><p>${L("Du hast {0} gebraucht, mit {1} Fehlern.",fmt(O.fin.s),O.fin.e)} ${L("Punkte")}: <b>${O.fin.sc}</b>.</p><p>${o?L("Warte auf {0} … ({1}/{2} gesetzt)",esc(o.nm),o.pl,CASES[ci].people.length):L("Dein Gegner ist nicht mehr da.")}</p><div class="row"><button class="g" id="lv">${L("Duell verlassen")}</button></div>`;
   $("ov").classList.add("on");$("lv").onclick=()=>{onlineLeave();$("ov").classList.remove("on");load(ci)};
 }
 function result(){ls.set("tr-duel",true);setTimeout(checkAch,500);
   O.shown=O.rd;const o=oppInfo(),cs=CASES[ci],a=O.fin,b=o.fin,c=$("card");c.dataset.v="result";
   const w=a.sc===b.sc?-1:(a.sc<b.sc?0:1),names=[O.name,o.nm];
-  const line=r=>`${fmt(r.s)} · ${r.e} Fehler · ${r.h} ${r.h===1?"Tipp":"Tipps"}`;
-  const head=w<0?"Unentschieden!":w===0?"Du gewinnst!":`${esc(o.nm)} gewinnt!`;
-  const txt=`Mordgrund · Online-Duell · ${label(ci)} „${cs.title}“\n${names[0]}: ${a.sc} Punkte (${line(a)})\n${names[1]}: ${b.sc} Punkte (${line(b)})\n🔍 ${w<0?"Unentschieden":names[w]+" gewinnt"}`;
-  c.innerHTML=`<h2>${head}</h2><p>Der Täter war ${esc(cs.people[cs.murderer])}.</p><div class="res">${[a,b].map((r,k)=>`<div class="${k===w?"win":""}"><span><b>${esc(names[k])}</b><small>${esc(line(r))}</small></span><b>${r.sc}</b></div>`).join("")}</div><div class="share" id="sh"></div><div class="row"><button id="cp">Ergebnis teilen</button>${O.role==="h"?`<button id="rv">Revanche</button>${nextIdx(ci)!==null?'<button id="nx">Nächster Fall</button>':""}`:""}<button class="g" id="lv">Verlassen</button></div>${O.role==="g"?"<p>Der Gastgeber kann eine Revanche starten.</p>":""}`;
+  const line=r=>`${fmt(r.s)} · ${L("{0} Fehler",r.e)} · ${r.h===1?L("1 Tipp"):L("{0} Tipps",r.h)}`;
+  const head=w<0?L("Unentschieden!"):w===0?L("Du gewinnst!"):L("{0} gewinnt!",esc(o.nm));
+  const txt=`Mordgrund · ${L("Online-Duell")} · ${label(ci)} „${cs.title}“\n${names[0]}: ${L("{0} Punkte",a.sc)} (${line(a)})\n${names[1]}: ${L("{0} Punkte",b.sc)} (${line(b)})\n🔍 ${w<0?L("Unentschieden"):L("{0} gewinnt",names[w])}`;
+  c.innerHTML=`<h2>${head}</h2><p>${L("Der Täter war {0}.",esc(cs.people[cs.murderer]))}</p><div class="res">${[a,b].map((r,k)=>`<div class="${k===w?"win":""}"><span><b>${esc(names[k])}</b><small>${esc(line(r))}</small></span><b>${r.sc}</b></div>`).join("")}</div><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button>${O.role==="h"?`<button id="rv">${L("Revanche")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}`:""}<button class="g" id="lv">${L("Verlassen")}</button></div>${O.role==="g"?`<p>${L("Der Gastgeber kann eine Revanche starten.")}</p>`:""}`;
   $("sh").textContent=txt;$("ov").classList.add("on");
   $("cp").onclick=()=>shareText(txt,$("cp"));
   const rv=$("rv");if(rv)rv.onclick=()=>startRound(ci,O.rd+1);
@@ -815,15 +858,15 @@ function musicOff(){
   M.out.gain.cancelScheduledValues(t);M.out.gain.setValueAtTime(M.out.gain.value,t);M.out.gain.linearRampToValueAtTime(0,t+.6);
   setTimeout(()=>{if(!M.on){clearInterval(M.timer);M.ac.suspend()}},700);
 }
-function ui(on){$("music").setAttribute("aria-pressed",String(on));$("music").textContent=on?"♪ Musik an":"♪ Musik aus";try{localStorage.setItem("tr-music",on?"1":"0")}catch(e){}}
-$("music").addEventListener("click",e=>{e.stopPropagation();try{M.on?musicOff():musicOn()}catch(err){$("music").textContent="Musik nicht verfügbar"}});
+function ui(on){$("music").setAttribute("aria-pressed",String(on));$("music").textContent=on?L("♪ Musik an"):L("♪ Musik aus");try{localStorage.setItem("tr-music",on?"1":"0")}catch(e){}}
+$("music").addEventListener("click",e=>{e.stopPropagation();try{M.on?musicOff():musicOn()}catch(err){$("music").textContent=L("Musik nicht verfügbar")}});
 let want=false;try{want=localStorage.getItem("tr-music")==="1"}catch(e){}
 if(want)document.addEventListener("click",()=>{if(!M.on)try{musicOn()}catch(e){}},{once:true});
 document.addEventListener("visibilitychange",()=>{if(M.ac&&M.on){document.hidden?M.ac.suspend():M.ac.resume()}});
 let hidAt=0;document.addEventListener("visibilitychange",()=>{if(!S||S.solved||O.on)return;if(document.hidden){hidAt=Date.now();saveGame()}else if(hidAt){S.t0+=Date.now()-hidAt;hidAt=0;tick()}});
 
 /* Anleitung: geführter Übungsfall */
-const TUT={"title": "Übungsfall: Die Teestunde", "level": "Leicht", "story": "Graf Otto wird nach der Teestunde tot im Garten gefunden. Drei Menschen waren bei ihm.", "rooms": ["KKSS", "KKSS", "GGGB", "GGGB"], "roomNames": {"K": "Küche", "S": "Salon", "G": "Garten", "B": "Schuppen"}, "items": {"0,0": "tisch", "0,3": "sofa", "1,3": "kamin", "2,1": "pflanze", "3,3": "kiste"}, "people": ["Graf Otto", "Köchin Anna", "Butler Ben", "Nichte Clara"], "sol": [[2, 2], [0, 3], [1, 0], [3, 1]], "clues": [["on", 1, "sofa"], ["next", 2, "tisch"], ["above", 0, 3]], "murderer": 3};
+const TUT={"id":"tut","title": "Übungsfall: Die Teestunde", "level": "Leicht", "story": "Graf Otto wird nach der Teestunde tot im Garten gefunden. Drei Menschen waren bei ihm.", "rooms": ["KKSS", "KKSS", "GGGB", "GGGB"], "roomNames": {"K": "Küche", "S": "Salon", "G": "Garten", "B": "Schuppen"}, "items": {"0,0": "tisch", "0,3": "sofa", "1,3": "kamin", "2,1": "pflanze", "3,3": "kiste"}, "people": ["Graf Otto", "Köchin Anna", "Butler Ben", "Nichte Clara"], "sol": [[2, 2], [0, 3], [1, 0], [3, 1]], "clues": [["on", 1, "sofa"], ["next", 2, "tisch"], ["above", 0, 3]], "murderer": 3};
 let T=null;
 const TSTEPS=[
  {t:"Willkommen bei Mordgrund! Auf dem Grundriss liegt ein Opfer, und um es herum standen die Verdächtigen. Setzt du alle an den richtigen Platz, weißt du, wer der Mörder ist.",next:true},
@@ -836,7 +879,7 @@ const TSTEPS=[
 ];
 function tutStart(){
   if(O.on)onlineLeave();D.on=false;daily=-1;$("ov").classList.remove("on");
-  T={step:0,real:CASES,ci};CASES=[TUT];document.body.classList.add("tut");load(0);tutDraw();
+  T={step:0,real:CASES,ci};CASES=[trCase(TUT)];document.body.classList.add("tut");load(0);tutDraw();
   window.scrollTo({top:0});
 }
 function tutDraw(msg){
@@ -845,22 +888,22 @@ function tutDraw(msg){
   if(st.cell){const c=$("board").querySelector(`[data-r="${st.cell[0]}"][data-c="${st.cell[1]}"]`);if(c&&!(S.pos[st.p]&&S.pos[st.p][0]===st.cell[0]&&S.pos[st.p][1]===st.cell[1]))c.classList.add("hl")}
   if(st.p!==undefined){const ch=$("tray").querySelector(`.chip[data-p="${st.p}"]`);if(ch&&sel!==st.p)ch.classList.add("hl")}
   if(st.clue!==undefined){const li=$("clues").children[st.clue];if(li)li.classList.add("hl")}
-  $("coach").innerHTML=`<b class="k">Anleitung · Schritt ${T.step+1} von ${TSTEPS.length}</b><p>${st.t}</p>${msg?`<p class="cm">${msg}</p>`:""}<div class="row"><button class="g" id="tsk">Überspringen</button>${st.next?'<button id="tnx">Weiter</button>':""}</div>`;
+  $("coach").innerHTML=`<b class="k">${L("Anleitung · Schritt {0} von {1}",T.step+1,TSTEPS.length)}</b><p>${(LANG!=="de"&&TR.tut&&TR.tut[T.step])||st.t}</p>${msg?`<p class="cm">${msg}</p>`:""}<div class="row"><button class="g" id="tsk">${L("Überspringen")}</button>${st.next?`<button id="tnx">${L("Weiter")}</button>`:""}</div>`;
   $("tsk").onclick=tutSkip;const nx=$("tnx");if(nx)nx.onclick=()=>{T.step++;tutDraw()};
 }
 function tutCheck(){
   const st=TSTEPS[T.step];
   const wrong=S.pos.findIndex((p,k)=>p&&(p[0]!==TUT.sol[k][0]||p[1]!==TUT.sol[k][1]));
   if(st.p!==undefined&&S.pos[st.p]&&S.pos[st.p][0]===st.cell[0]&&S.pos[st.p][1]===st.cell[1]&&wrong<0){T.step++;tutDraw();return}
-  if(wrong>=0)tutDraw("Hoppla, da steht jemand am falschen Platz. Tippe die Figur an, um sie wieder aufzunehmen.");
-  else tutDraw(st.p!==undefined&&sel>=0&&sel!==st.p?`Tippe zuerst unten auf ${TUT.people[st.p]}.`:"");
+  if(wrong>=0)tutDraw(L("Hoppla, da steht jemand am falschen Platz. Tippe die Figur an, um sie wieder aufzunehmen."));
+  else tutDraw(st.p!==undefined&&sel>=0&&sel!==st.p?L("Tippe zuerst unten auf {0}.",CASES[0].people[st.p]):"");
 }
 function tutRestore(){CASES=T.real;const k=T.ci;T=null;document.body.classList.remove("tut");$("coach").innerHTML="";ls.set("tr-tut",true);return k}
 function tutSkip(){const k=tutRestore();load(Math.min(k,CASES.length-1))}
 function tutFinish(){
   tutRestore();setTimeout(checkAch,600);
   const c=$("card");c.dataset.v="tutdone";
-  c.innerHTML=`<h2>Geschafft!</h2><p>Clara war es. Sie war als Einzige mit Graf Otto im Garten. Jetzt kennst du alles, was du brauchst.</p><ul class="perks"><li><b>✕ Markieren:</b> Schließ Felder aus, auf denen niemand stehen kann.</li><li><b>Hinweise antippen:</b> Passende Felder und Personen leuchten auf. Mit ✓ hakst du einen Hinweis ab.</li><li><b>↶ Rückgängig:</b> nimmt den letzten Zug zurück.</li><li><b>Tipp:</b> setzt eine Person richtig, wenn du feststeckst.</li></ul><div class="row"><button id="go1">Zum ersten Fall</button></div>`;
+  c.innerHTML=`<h2>${L("Geschafft!")}</h2><p>${L("Clara war es. Sie war als Einzige mit Graf Otto im Garten. Jetzt kennst du alles, was du brauchst.")}</p><ul class="perks"><li><b>${L("✕ Markieren:")}</b> ${L("Schließ Felder aus, auf denen niemand stehen kann.")}</li><li><b>${L("Hinweise antippen:")}</b> ${L("Passende Felder und Personen leuchten auf. Mit ✓ hakst du einen Hinweis ab.")}</li><li><b>${L("↶ Rückgängig:")}</b> ${L("nimmt den letzten Zug zurück.")}</li><li><b>${L("Tipp:")}</b> ${L("setzt eine Person richtig, wenn du feststeckst.")}</li></ul><div class="row"><button id="go1">${L("Zum ersten Fall")}</button></div>`;
   $("ov").classList.add("on");$("go1").onclick=()=>{$("ov").classList.remove("on");daily=-1;load(0)};
 }
 $("tutb").addEventListener("click",()=>{if(!T)tutStart()});
@@ -868,13 +911,31 @@ $("tutb").addEventListener("click",()=>{if(!T)tutStart()});
 if(WEB){try{const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l);const a=document.createElement("link");a.rel="apple-touch-icon";a.href="icon-192.png";document.head.appendChild(a);
   if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}}
 let LOADED=false;
+function langCard(){const c=$("card");c.dataset.v="lang";
+  c.innerHTML=`<h2>🌐 ${L("Sprache")}</h2><div class="opts">${Object.entries(LANGS).map(([k,n])=>`<button data-lg="${k}" ${k===LANG?'style="outline:3px solid var(--acc)"':""}>${n}</button>`).join("")}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
+  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
+  for(const b of c.querySelectorAll("[data-lg]"))b.onclick=()=>{ls.set("tr-lang",b.dataset.lg);location.reload()}}
+$("lang").addEventListener("click",langCard);
+function trStatic(){
+  document.documentElement.lang=LANG;$("lang").textContent="🌐 "+LANG.toUpperCase();
+  if(LANG==="de"||!TR.ui)return;
+  const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});
+  const nodes=[];while(W.nextNode())nodes.push(W.currentNode);
+  for(const n of nodes){const t=n.nodeValue.trim();if(t&&TR.ui[t])n.nodeValue=n.nodeValue.replace(t,TR.ui[t])}
+  for(const el of document.querySelectorAll("[aria-label],[placeholder]"))for(const a of["aria-label","placeholder"]){const v=el.getAttribute(a);if(v&&TR.ui[v])el.setAttribute(a,TR.ui[v])}
+  if(TR.ui["Krimi-Logikrätsel"])document.title="Mordgrund – "+TR.ui["Krimi-Logikrätsel"];
+}
+function boot(){
+trStatic();fxUi();if(LANG!=="de")CASES=CASES.map(trCase);
 load(0);
 (document.getElementById("cd")?Promise.resolve(JSON.parse(document.getElementById("cd").textContent)):fetch("cases.json").then(r=>{if(!r.ok)throw 0;return r.json()})).then(d=>{
-  Object.assign(ROOMIN,d.roomIn);const want=cid(ci);
+  if(LANG==="de")Object.assign(ROOMIN,d.roomIn);const want=cid(ci);d.cases=d.cases.map(trCase);
   if(T&&d.cases.length>=500){T.real=d.cases;T.ci=0;LOADED=true;return}
   if(d.cases.length>=500){const keep=ci;CASES=d.cases;LOADED=true;const fresh=!O.on&&!D.on&&!S.pos.some(Boolean);let start=0;if(fresh){const sv=ls.get("tr-save",{});const last=Object.keys(sv).sort((x,y)=>sv[y].at-sv[x].at)[0];if(last!==undefined){const k=CASES.findIndex(c=>String(c.id)===last);if(k>=0)start=k}}ci=fresh?start:Math.max(0,CASES.findIndex(c=>c.id===want));if(fresh)load(ci);else renderBar(ci)}
-}).catch(()=>{$("prog").textContent="Offline: nur 3 Fälle verfügbar"});
+}).catch(()=>{$("prog").textContent=L("Offline: nur 3 Fälle verfügbar")});
 if(!ls.get("tr-tut",false))tutStart();
+}
+(LANG==="de"?Promise.resolve():fetch("lang-"+LANG+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TR=j}).catch(()=>{LANG="de"})).then(boot);
 }
 </script>
 </body>

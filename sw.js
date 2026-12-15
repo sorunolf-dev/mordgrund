@@ -1,5 +1,5 @@
 // Mordgrund Offline-Modus: Spiel und Fälle werden zwischengespeichert.
-const CACHE = "mordgrund-v2";
+const CACHE = "mordgrund-v3";
 const FILES = ["./", "index.html", "cases.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
