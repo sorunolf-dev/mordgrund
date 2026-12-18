@@ -22,6 +22,7 @@ test('duel access and validation',async()=>{
  await assertFails(set(slot(x,'g'),entry('outsider','g')));
  await assertFails(remove(slot(g,'h')));
  await assertFails(set(slot(h,'h'),entry('host','h',{nm:'12345678901234567'})));
+ await assertFails(set(slot(h,'h'),entry('host','h',{nm:''})));
  await assertFails(set(slot(h,'h'),entry('host','h',{unknown:1})));
  await assertFails(set(slot(h,'h'),entry('host','h',{fin:{s:10,e:1,h:0,sc:1}})));
  await assertSucceeds(set(slot(h,'h'),entry('host','h',{fin:{s:10,e:1,h:0,sc:30}})));
