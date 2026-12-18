@@ -48,3 +48,13 @@ test('concurrent admission and room isolation',async()=>{
  await assertSucceeds(winner.ref(path+'/g').remove());
  await assertSucceeds(h.ref(path+'/h').remove());
 });
+
+test('invalid room identifiers rejected at server',async()=>{
+ const db=env.authenticatedContext('code-host').database();
+ const entry={uid:'code-host',presence:{nm:'Host',role:'h'}};
+ for(const code of ['abcd','ABCDEFGHI','ABCD1234','abc-1234','abcdefghi']){
+  await assertFails(db.ref('duels_v2/'+code+'/h').set(entry));
+ }
+ await assertSucceeds(db.ref('duels_v2/code1234/h').set(entry));
+ await assertSucceeds(db.ref('duels_v2/code1234/h').remove());
+});
