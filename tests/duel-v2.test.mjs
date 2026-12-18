@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const source = await readFile(new URL('../duel-v2.js',import.meta.url),'utf8');
+const {joinDuelV2} = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+function fake(){
+ const writes=[]; let value; const ref={
+ child(){return ref}, async set(v){await Promise.resolve();value=structuredClone(v);writes.push(value)},
+ async remove(){value=null;writes.push(null)},onDisconnect(){return {async remove(){},async cancel(){}}},
+ on(event,cb){return cb},off(){}
+ };return {db:{ref(){return ref}},writes,get value(){return value}};
+}
+test('invalid admission rejected before database access',async()=>{
+ await assert.rejects(joinDuelV2(null,'uid','bad','h',{}),/Invalid admission/);
+});
+test('parallel presence patches preserve both changes',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host'});
+ await Promise.all([r.presence({e:2}),r.presence({h:3})]);
+ assert.deepEqual(f.value.presence,{nm:'Host',role:'h',e:2,h:3});
+});
+test('null patch removes field and role remains fixed',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host',fin:{s:1}});
+ await r.presence({fin:null,role:'g'});
+ assert.equal(f.value.presence.role,'h');assert.equal('fin' in f.value.presence,false);
+});
+test('leave drains writes and rejects later patches',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','g',{nm:'Guest'});
+ const p=r.presence({e:1});const settled=Promise.allSettled([p]);
+ await r.leave();await settled;
+ assert.equal(f.value,null);await assert.rejects(r.presence({e:2}),/Room closed/);
+});
