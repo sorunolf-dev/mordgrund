@@ -1,0 +1,36 @@
+name: Playable preview
+on:
+  push:
+    branches: [privacy-security-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit --no-fund playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir preview
+          cp index.html cases.json lang-*.json manifest.webmanifest icon-*.png sorunolf.png datenschutz.html datenloeschung.html rechtliches.html preview/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('preview/index.html')
+          s=p.read_text()
+          s=s.replace('async function initFB(){','async function initFB(){throw new Error("Online disabled in isolated preview");')
+          s=s.replace('serviceWorker.register("sw.js")','Promise.resolve()')
+          p.write_text(s)
+          PY
+          python -m http.server 8765 --bind 127.0.0.1 --directory preview > /tmp/preview.log 2>&1 &
+          node tests/browser-preview.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mordgrund-playable-preview
+          path: preview/
+          retention-days: 7
