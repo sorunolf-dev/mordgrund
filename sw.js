@@ -1,6 +1,6 @@
 // Mordgrund: cache only known public game assets.
-const CACHE = "mordgrund-v6";
-const FILES = ["./","index.html","cases.json","manifest.webmanifest","icon-192.png","icon-512.png","sorunolf.png","datenschutz.html","datenloeschung.html",...["en","es","fr","it","nl","pl","pt","tr","zh"].map(l=>"lang-"+l+".json")];
+const CACHE = "mordgrund-v7";
+const FILES = ["./","index.html","cases.json","manifest.webmanifest","icon-192.png","icon-512.png","sorunolf.png","datenschutz.html","datenloeschung.html","rechtliches.html",...["en","es","fr","it","nl","pl","pt","tr","zh"].map(l=>"lang-"+l+".json")];
 const allowed = new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("mordgrund-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
