@@ -17,7 +17,7 @@
       "$code": {
         ".read": "auth != null && (data.child('h/uid').val() === auth.uid || data.child('g/uid').val() === auth.uid)",
         "h": {
-          ".write": "auth != null && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.child('uid').val() === auth.uid && (!data.exists() || data.child('uid').val() === auth.uid)))",
+          ".write": "auth != null && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.child('uid').val() === auth.uid && root.child('duels_v2').child($code).child('g').child('uid').val() !== auth.uid && (!data.exists() || data.child('uid').val() === auth.uid)))",
           ".validate": "newData.hasChildren(['uid','presence'])",
           "uid": {
             ".validate": "newData.isString() && newData.val() === auth.uid"
@@ -72,7 +72,7 @@
           }
         },
         "g": {
-          ".write": "auth != null && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.child('uid').val() === auth.uid && (!data.exists() || data.child('uid').val() === auth.uid) && root.child('duels_v2').child($code).child('h').exists()))",
+          ".write": "auth != null && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.child('uid').val() === auth.uid && root.child('duels_v2').child($code).child('h').child('uid').val() !== auth.uid && (!data.exists() || data.child('uid').val() === auth.uid) && root.child('duels_v2').child($code).child('h').exists()))",
           ".validate": "newData.hasChildren(['uid','presence'])",
           "uid": {
             ".validate": "newData.isString() && newData.val() === auth.uid"
