@@ -1,0 +1,44 @@
+/* Experimental adapter. Not loaded by the production game.
+ * Requires database.rules.v2.candidate.json in an isolated test project.
+ */
+export async function joinDuelV2(db, uid, code, role, initial) {
+  if (!uid || !/^[a-z0-9]{8}$/.test(code) || !["h","g"].includes(role)) throw new Error("Invalid admission");
+  const room = db.ref("duels_v2/" + code);
+  const slot = room.child(role);
+  let closed = false, listener = null, presence = {...initial, role};
+  // Rules enforce ownership atomically on the server. No pre-admission read.
+  await slot.set({uid, presence});
+  try {
+    await slot.onDisconnect().remove();
+  } catch (error) {
+    await slot.remove().catch(()=>{});
+    throw error;
+  }
+  return {
+    async presence(patch) {
+      if (closed) throw new Error("Room closed");
+      const next = {...presence,...patch,role};
+      for (const key of Object.keys(next)) if (next[key] === null) delete next[key];
+      await slot.set({uid,presence:next});
+      presence = next;
+    },
+    onPeers(callback, onError) {
+      if (listener) room.off("value",listener);
+      listener = room.on("value", snapshot => {
+        if (closed) return;
+        const value = snapshot.val() || {};
+        callback({peers:["h","g"].filter(k=>value[k]).map(k=>({
+          peer:value[k].uid,isMe:value[k].uid===uid,kind:"viewer",presence:value[k].presence
+        }))});
+      },onError);
+      return ()=>{if(listener)room.off("value",listener);listener=null};
+    },
+    async leave() {
+      closed=true;
+      if(listener)room.off("value",listener);
+      listener=null;
+      await slot.remove();
+      await slot.onDisconnect().cancel();
+    }
+  };
+}
