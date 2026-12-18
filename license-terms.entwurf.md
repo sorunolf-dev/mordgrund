@@ -1,0 +1,4 @@
+# Mordgrund – Endbenutzer-Nutzungsrechte (Entwurf)
+Zur Integration in die AGB, nicht als zusätzlicher widersprüchlicher Vertrag.
+Spieler erhalten ein einfaches, nicht ausschließliches Recht zur bestimmungsgemäßen Nutzung der bereitgestellten Spielversion. Gesetzliche Rechte, insbesondere zulässige Handlungen nach §§ 69d und 69e UrhG, bleiben unberührt. Drittanbieterkomponenten unterliegen ihren jeweiligen Lizenzbedingungen; diese werden durch die Spielbedingungen nicht eingeschränkt. Keine Übertragung von Eigentum an Marken oder urheberrechtlich geschützten Inhalten allein durch Nutzung des Spiels. Gesetzliche Ansprüche, Aktualisierungspflichten und Rechte bei Vertragsbeendigung bleiben bestehen.
+Freigabe: Rechtekette und Drittanbieterhinweise prüfen, tatsächliche Vertriebsbedingungen des Android-Wrappers berücksichtigen. Keine pauschale Unwiderruflichkeit oder jederzeitige willkürliche Lizenzentziehung festlegen.
