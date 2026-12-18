@@ -494,10 +494,33 @@ function addPrivacyReset(c){
     }catch(e){status.textContent=t[2]}
   };
 }
+let deletingOnlineIdentity=false;
+function addOnlineIdentityReset(c){
+  if(window.claude&&window.claude.use)return;
+  const de=LANG==="de",button=document.createElement("button"),status=document.createElement("p");
+  button.className="g";button.textContent=de?"Firebase-Online-Identität löschen":"Delete Firebase online identity";
+  status.setAttribute("role","status");c.querySelector(".row").prepend(button);c.append(status);
+  button.onclick=async()=>{
+    if(deletingOnlineIdentity||joiningOnline)return;
+    if(!confirm(de?"Firebase-Online-Identität löschen? Dein lokaler Spielfortschritt bleibt erhalten. Ältere Duelleinträge können eine separate Löschanfrage erfordern.":"Delete your Firebase online identity? Local progress is retained. Older duel records may require a separate deletion request."))return;
+    deletingOnlineIdentity=true;button.disabled=true;
+    try{
+      await initFB();
+      const auth=firebase.auth();
+      const user=await new Promise((resolve,reject)=>{let off=()=>{};off=auth.onAuthStateChanged(u=>{off();resolve(u)},e=>{off();reject(e)})});
+      if(!user){status.textContent=de?"Keine lokale Firebase-Identität gefunden.":"No local Firebase identity found.";return}
+      if(!user.isAnonymous)throw Error("Unexpected account type");
+      if(O.room){await O.room.leave();if(O.offPeers)O.offPeers();Object.assign(O,{on:false,room:null,opp:null,fin:null,offPeers:null});showTurn()}
+      await user.delete();
+      status.textContent=de?"Firebase-Identität gelöscht. Lokale Spielstände bleiben erhalten.":"Firebase identity deleted. Local game progress is retained.";
+    }catch(e){status.textContent=de?"Löschung nicht bestätigt. Bitte erneut versuchen oder den Datenschutzkontakt nutzen.":"Deletion not confirmed. Please retry or contact the privacy contact."}
+    finally{deletingOnlineIdentity=false;button.disabled=false}
+  };
+}
 function datenschutz(){
   const c=$("card");c.dataset.v="dsg";
   if(LANG!=="de"&&TR.dsg){const gh=/github\.io$/.test(location.hostname);c.innerHTML=`<h2>${L("Datenschutz")}</h2><div class="imp">${TR.dsg.replace(/\{name\}/g,esc(IMP.name)).replace(/\{addr\}/g,esc(IMP.street+", "+IMP.city)).replace(/\{email\}/g,esc(IMP.email)).replace(/\{phone\}/g,esc(IMP.phone)).replace("{host}",gh?TR.dsgHost.gh:TR.dsgHost.nf)}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
-    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);c.scrollTop=0;return}
+    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);c.scrollTop=0;return}
   c.innerHTML=`<h2>Datenschutz</h2><div class="imp">
 <p>Stand: Dezember 2026</p>
 <h3>1. Verantwortliche</h3>
@@ -524,7 +547,7 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 <h3>9. Sonstiges</h3>
 <p>Du bist nicht verpflichtet, Daten bereitzustellen; ohne Online-Duell werden keine Spieldaten übertragen. Es findet keine automatisierte Entscheidungsfindung oder Profilbildung statt. Werbung und Käufe sind auf dieser Webseite nicht aktiv; kommen sie in einer App hinzu, wird diese Erklärung ergänzt.</p>
 </div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
-  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);c.scrollTop=0;
+  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);c.scrollTop=0;
 }
 /* Teilen: am Handy das Teilen-Menü, sonst Kopieren */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1";
@@ -758,9 +781,12 @@ let RM=null;
 const FB_CONF={apiKey:"AIzaSyC3HFunh9nx7oqfw5O3t2oG8AFbMnuPmkg",authDomain:"tatort-raster.firebaseapp.com",databaseURL:"https://tatort-raster-default-rtdb.europe-west1.firebasedatabase.app",projectId:"tatort-raster",appId:"1:327736873268:web:61cb584144539397935561"};
 const FB_V="10.12.2";
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-async function loadFB(){
+async function initFB(){
   if(!(window.firebase&&firebase.database)){for(const m of["app","auth","database"])await loadScript(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-${m}-compat.js`)}
   if(!firebase.apps.length)firebase.initializeApp(FB_CONF);
+}
+async function loadFB(){
+  await initFB();
   const u=firebase.auth().currentUser||(await firebase.auth().signInAnonymously()).user;
   return u.uid;
 }
@@ -799,7 +825,7 @@ function onlineStart(){
 }
 let joiningOnline=false;
 async function onlineJoin(code,role){
-  if(joiningOnline)return;
+  if(joiningOnline||deletingOnlineIdentity)return;
   joiningOnline=true;
   const name=$("on").value.trim()||(role==="h"?L("Spieler 1"):L("Spieler 2")), status=$("om"), buttons=[$("mk"),$("jn"),$("cl"),$("dsg2")];
   buttons.forEach(b=>{if(b)b.disabled=true});status.textContent=L("Verbinde …");
