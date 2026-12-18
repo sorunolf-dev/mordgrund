@@ -706,12 +706,14 @@ async function loadFB(){
   return u.uid;
 }
 const fbRoom={join:async name=>{
-  const uid=await loadFB(),ref=firebase.database().ref("duels/"+name+"/players"),meRef=ref.child(uid);let me={},cb=null;
+  const uid=await loadFB(),ref=firebase.database().ref("duels/"+name+"/players"),meRef=ref.child(uid);let me={},cb=null,latest=null,closed=false;
   await meRef.onDisconnect().remove();
-  const h=ref.on("value",snap=>{const v=snap.val()||{};const peers=Object.keys(v).map(k=>({peer:k,isMe:k===uid,kind:"viewer",presence:v[k]||{}}));if(cb)cb({peers})});
-  return{presence:async p=>{for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}await meRef.set(me)},
-    onPeers:f=>{cb=f;return()=>{cb=null}},
-    leave:async()=>{ref.off("value",h);await meRef.remove()}};
+  const h=ref.on("value",snap=>{const v=snap.val()||{};latest={peers:Object.keys(v).map(k=>({peer:k,isMe:k===uid,kind:"viewer",presence:v[k]||{}}))};if(cb&&!closed)cb(latest)});
+  const conn=firebase.database().ref(".info/connected");
+  const ch=conn.on("value",async snap=>{if(!snap.val()||closed)return;try{await meRef.onDisconnect().remove();if(!closed&&Object.keys(me).length)await meRef.set(me)}catch(e){console.warn("Duel reconnect failed",e)}});
+  return{presence:async p=>{if(closed)return;for(const k in p){if(p[k]===null)delete me[k];else me[k]=p[k]}await meRef.set(me)},
+    onPeers:f=>{cb=f;if(latest)queueMicrotask(()=>{if(cb===f&&!closed)f(latest)});return()=>{cb=null}},
+    leave:async()=>{closed=true;cb=null;conn.off("value",ch);ref.off("value",h);await meRef.remove();await meRef.onDisconnect().cancel()}};
 }};
 if(window.claude&&window.claude.use){try{window.claude.use("room").then(r=>{RM=r}).catch(()=>{})}catch(e){}}
 else RM=fbRoom;
