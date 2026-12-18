@@ -1,1 +1,1102 @@
-{"locale":"en-GB","ui":{"Fall des Tages vom {0} · {1}":"Case of the Day from {0} · {1}","Fall des Tages · {0} · {1}":"Case of the Day · {0} · {1}","{0} · Fall {1}":"{0} · Case {1}","{0} von {1} gelöst":"{0} of {1} solved","1 Tag":"1 day","{0} Tage":"{0} days","Opfer":"victim","Am Zug: {0} (Spieler {1} von 2)":"Your turn: {0} (player {1} of 2)","Kurz warten":"Just a moment","Dein Extra-Tipp wird vorbereitet …":"Your extra hint is being prepared …","Tipp in {0} s":"Hint in {0} s","Weiter in {0} s":"Continue in {0} s","Tipp holen":"Get hint","Weiter":"Continue","🛡 Serien-Schutz eingesetzt: Deine Serie bleibt erhalten!":"🛡 Streak shield used: your streak is safe!","🛡 Neuer Serien-Schutz verdient!":"🛡 New streak shield earned!","Tipp":"Hint","Tipp ({0} übrig)":"Hint ({0} left)","Tipp ▶ Video":"Hint ▶ Video","Werbefrei ✓":"Ad-free ✓","Shop":"Shop","Werbefrei aktiv":"Ad-free active","Danke für deine Unterstützung! Du siehst keine Werbung und hast unbegrenzt Tipps.":"Thank you for your support! You see no ads and have unlimited hints.","Schließen":"Close","Du hast heute noch {0} Gratis-Tipps und {1} gekaufte Tipps.":"You have {0} free hints left today and {1} purchased hints.","Du hast heute noch {0} Gratis-Tipps.":"You have {0} free hints left today.","Tipp-Pakete":"Hint packs","{0} Tipps":"{0} hints","Werbefrei":"Ad-free","Einmal zahlen, für immer:":"Pay once, keep forever:","Keine Werbung mehr":"No more ads","Unbegrenzt Tipps, ohne Video":"Unlimited hints, no videos","Du unterstützt neue Fälle":"You support new cases","Werbefrei für {0}":"Ad-free for {0}","Kauf wiederherstellen":"Restore purchase","Kaufen geht bald in der Android-App aus dem Play Store.":"Purchases will soon be available in the Android app from the Play Store.","Der Kauf wurde abgebrochen.":"The purchase was cancelled.","Tipp-Pakete gibt es bald in der Android-App aus dem Play Store.":"Hint packs will soon be available in the Android app from the Play Store.","Wiederherstellen geht in der Android-App.":"Restoring works in the Android app.","Kein Kauf gefunden.":"No purchase found.","Töne an":"Sound on","Töne aus":"Sound off","{0} gelöst · {1} ohne Fehler und Tipps":"{0} solved · {1} without mistakes or hints","noch keiner gelöst":"none solved yet","Bestzeit {0}":"Best time {0}","Statistik":"Statistics","Serie beim Fall des Tages":"Case of the Day streak","längste: 1 Tag":"longest: 1 day","längste: {0} Tage":"longest: {0} days","Gelöste Fälle":"Cases solved","von {0}":"of {0}","Sterne":"Stars","bis zu 3 pro Fall":"up to 3 per case","Serien-Schutz":"Streak shield","rettet deine Serie, wenn du einen Tag verpasst. Alle 7 Tage gibt es einen neuen.":"saves your streak if you miss a day. You get a new one every 7 days.","Erfolge":"Achievements","Gezählt werden Fälle im Einzelspiel auf diesem Gerät.":"Only single-player cases on this device are counted.","Impressum":"Legal notice","Angaben gemäß § 5 DDG":"Information according to § 5 DDG (German law)","Deutschland":"Germany","Kontakt":"Contact","E-Mail":"Email","Telefon":"Phone","Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.":"All cases, characters and stories in Mordgrund are fictitious. Any resemblance to real persons is coincidental.","Datenschutz":"Privacy","Spiel mit:":"Play here:","Geteilt":"Shared","Kopiert – jetzt einfügen":"Copied – now paste it","Bitte von Hand kopieren":"Please copy it manually","🏆 Erfolg: {0}":"🏆 Achievement: {0}","Reihe {0}, Spalte {1}":"Row {0}, column {1}","Hinweis abhaken":"Tick off clue","Fall des Tages":"Case of the Day","Jeden Tag ein neuer Fall für alle: montags leicht, zur Wochenmitte mittel, am Wochenende schwer. Nur der heutige Fall zählt für deine Serie.":"A new case for everyone every day: easy on Mondays, medium mid-week, hard at the weekend. Only today's case counts for your streak.","Heute":"Today","Gestern":"Yesterday","Spielen":"Play","Alle Fälle":"All cases","Grün heißt gelöst, darunter deine Sterne.":"Green means solved, with your stars below.","Die Fälle werden noch geladen …":"The cases are still loading …","2 Spieler":"2 players","Ihr löst nacheinander denselben Fall. Wer weniger Punkte hat, gewinnt.":"You solve the same case one after the other. Whoever has fewer points wins.","Spieler 1":"Player 1","Spieler 2":"Player 2","Los geht's":"Let's go","Abbrechen":"Cancel","Keine Gratis-Tipps mehr":"No free hints left","Deine {0} Gratis-Tipps für heute sind verbraucht. Morgen gibt es neue, oder du holst dir ein Tipp-Paket ab {1}.":"Your {0} free hints for today are used up. You get new ones tomorrow, or get a hint pack from {1}.","Video ansehen für 1 Tipp":"Watch a video for 1 hint","Kurz warten für 1 Tipp":"Wait briefly for 1 hint","Tipp-Pakete & Werbefrei":"Hint packs & ad-free","Alle stehen richtig":"Everyone is in place","Jetzt die letzte Frage: Wer war als einzige Person mit {0} im selben Raum?":"Now the final question: who was the only person in the same room as {0}?","Nein. Schau, wer mit dem Opfer im selben Raum steht.":"No. Look at who is in the same room as the victim.","{0} Fehler":"{0} mistakes","{0} Tage Serie":"{0}-day streak","{0} war es!":"It was {0}!","{0} von 3 Sternen":"{0} of 3 stars","Perfekt: ohne Fehler und Tipps!":"Perfect: no mistakes, no hints!","Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne.":"Very good! Without mistakes and hints you get 3 stars.","Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne.":"Solved! Fewer mistakes and hints earn more stars.","{0} war als Einzige mit {1} {2}. Fall gelöst.":"{0} was the only one with {1} {2}. Case solved.","{0} war als Einziger mit {1} {2}. Fall gelöst.":"{0} was the only one with {1} {2}. Case solved.","Ergebnis teilen":"Share result","Nächster Fall":"Next case","1 Tipp":"1 hint","{0} ist fertig":"{0} has finished","Punkte":"Points","Gib das Handy jetzt an {0}. Das Spielfeld wird zurückgesetzt, die Lösung bleibt geheim.":"Now hand the phone to {0}. The board will be reset, the solution stays secret.","{0} startet":"{0} starts","Unentschieden!":"It's a draw!","{0} gewinnt!":"{0} wins!","Duell":"Duel","{0} Punkte":"{0} points","Unentschieden":"Draw","{0} gewinnt":"{0} wins","Der Täter war {0}.":"The murderer was {0}.","Revanche":"Rematch","Gegner":"Opponent","Online-Duell · Code {0} · warte auf Gegner …":"Online duel · Code {0} · waiting for opponent …","Online gegen {0}":"Online vs {0}","{0} ist fertig!":"{0} has finished!","{0}: {1}/{2} gesetzt, {3} Fehler":"{0}: {1}/{2} placed, {3} mistakes","Die Fälle werden noch geladen, versuch es gleich noch einmal.":"The cases are still loading, please try again in a moment.","Online-Duell":"Online duel","Der Online-Modus ist hier gerade nicht erreichbar. Auf claude.ai müssen beide angemeldet sein und dein Gegner braucht eine Einladung zu diesem Spiel.":"Online mode is not available here right now. On claude.ai both players must be signed in and your opponent needs an invitation to this game.","Erstelle ein Spiel und schick deinem Gegner den Code, oder tritt mit seinem Code bei.":"Create a game and send your opponent the code, or join with their code.","Für das Online-Duell wird eine Verbindung zu Google Firebase aufgebaut. Dabei werden dein Spielname und dein Spielstand übertragen.":"The online duel connects to Google Firebase. Your player name and your game progress are transmitted.","Datenschutzerklärung":"Privacy policy","Dein Name":"Your name","Spiel erstellen":"Create game","Code vom Gegner":"Opponent's code","z. B. K7QF":"e.g. K7QF","Beitreten":"Join","Der Code hat 4 Zeichen.":"The code has 4 characters.","Verbinde …":"Connecting …","Verbindung fehlgeschlagen. Versuch es gleich noch einmal.":"Connection failed. Please try again in a moment.","Dein Gegner hat das Spiel verlassen.":"Your opponent has left the game.","du":"you","Gastgeber":"host","Warte auf Gegner …":"Waiting for opponent …","Fall":"Case","Aktueller Fall: {0}":"Current case: {0}","Zufälliger Fall: {0}":"Random case: {0}","Duell starten":"Start duel","Warte auf Gegner":"Waiting for opponent","Verlassen":"Leave","Der Gastgeber wählt den Fall und startet das Duell.":"The host chooses the case and starts the duel.","Schick deinem Gegner diesen Code:":"Send your opponent this code:","Gleich geht's los. Wer zuerst den Mörder findet, liegt vorn.":"Get ready. Whoever finds the murderer first takes the lead.","Gelöst!":"Solved!","Du hast {0} gebraucht, mit {1} Fehlern.":"You took {0}, with {1} mistakes.","Warte auf {0} … ({1}/{2} gesetzt)":"Waiting for {0} … ({1}/{2} placed)","Dein Gegner ist nicht mehr da.":"Your opponent is gone.","Duell verlassen":"Leave duel","Du gewinnst!":"You win!","Der Gastgeber kann eine Revanche starten.":"The host can start a rematch.","♪ Musik an":"♪ Music on","♪ Musik aus":"♪ Music off","Musik nicht verfügbar":"Music not available","Anleitung · Schritt {0} von {1}":"Tutorial · Step {0} of {1}","Überspringen":"Skip","Hoppla, da steht jemand am falschen Platz. Tippe die Figur an, um sie wieder aufzunehmen.":"Oops, someone is in the wrong place. Tap the piece to pick it up again.","Tippe zuerst unten auf {0}.":"First tap {0} below.","Geschafft!":"Well done!","Clara war es. Sie war als Einzige mit Graf Otto im Garten. Jetzt kennst du alles, was du brauchst.":"It was Clara. She was the only one with Count Otto in the garden. Now you know everything you need.","✕ Markieren:":"✕ Mark:","Schließ Felder aus, auf denen niemand stehen kann.":"Rule out squares where nobody can stand.","Hinweise antippen:":"Tap clues:","Passende Felder und Personen leuchten auf. Mit ✓ hakst du einen Hinweis ab.":"Matching squares and people light up. Tick a clue off with ✓.","↶ Rückgängig:":"↶ Undo:","nimmt den letzten Zug zurück.":"takes back your last move.","Tipp:":"Hint:","setzt eine Person richtig, wenn du feststeckst.":"places one person correctly when you are stuck.","Zum ersten Fall":"To the first case","Sprache":"Language","Offline: nur 3 Fälle verfügbar":"Offline: only 3 cases available","Lehrling":"Apprentice","Die Anleitung abgeschlossen":"Completed the tutorial","Erster Fall":"First case","Den ersten Fall gelöst":"Solved your first case","Spürnase":"Sleuth","10 Fälle gelöst":"10 cases solved","Ermittlungsprofi":"Investigator","50 Fälle gelöst":"50 cases solved","Meisterhirn":"Mastermind","150 Fälle gelöst":"150 cases solved","Legende":"Legend","500 Fälle gelöst":"500 cases solved","Lückenlos":"Flawless","Einen Fall ohne Fehler und Tipps gelöst":"Solved a case without mistakes or hints","Perfektion":"Perfection","25 Fälle ohne Fehler und Tipps":"25 cases without mistakes or hints","Blitzschnell":"Lightning fast","Einen Fall in unter einer Minute gelöst":"Solved a case in under a minute","Schwergewicht":"Heavyweight","10 schwere Fälle gelöst":"10 hard cases solved","Treue Seele":"Loyal soul","7 Tage Serie beim Fall des Tages":"7-day Case of the Day streak","Unermüdlich":"Tireless","30 Tage Serie beim Fall des Tages":"30-day Case of the Day streak","Duell-Ehre":"Duel honour","Ein Duell zu Ende gespielt":"Finished a duel","Sternenhimmel":"Starry sky","100 Sterne gesammelt":"Collected 100 stars","Leicht":"Easy","Mittel":"Medium","Schwer":"Hard","beliebt":"popular","bester Preis":"best value","0,99 €":"€0.99","1,99 €":"€1.99","4,99 €":"€4.99","6,99 €":"€6.99","Krimi-Logikrätsel: Finde den Mörder auf dem Grundriss. Über 500 Fälle in drei Schwierigkeitsstufen.":"Murder mystery logic puzzle: find the murderer on the floor plan. Over 500 cases in three difficulty levels.","Fall wird geladen …":"Loading case …","1 Spieler":"1 player","Zu zweit":"2 players","Zeit":"Time","Fehler":"Mistakes","Tipps":"Hints","Schrank, Tisch, Kamin und andere große Möbel sind belegt. Auf Stühlen, Sofas und Teppichen kann jemand stehen. Gestrichelt: das Opfer.":"Wardrobes, tables, fireplaces and other large furniture are blocked. People can stand on chairs, sofas and rugs. Dashed: the victim.","Verdächtige":"Suspects","↶ Rückgängig":"↶ Undo","✕ Markieren":"✕ Mark","Neu starten":"Restart","Hinweise":"Clues","Spielregeln":"Rules","In jeder Reihe und jeder Spalte steht genau eine Person, auch das Opfer.":"Every row and every column contains exactly one person, including the victim.","Auf Möbeln wie Tisch, Kamin oder Regal steht niemand. Stühle, Sofas und Teppiche sind erlaubt.":"Nobody stands on furniture like tables, fireplaces or shelves. Chairs, sofas and rugs are allowed.","„Neben“ heißt direkt angrenzend, waagerecht oder senkrecht, nicht schräg.":"\"Next to\" means directly adjacent, horizontally or vertically, not diagonally.","Der Mörder war als Einziger mit dem Opfer im selben Raum.":"The murderer was the only person in the same room as the victim.","Zu zweit: Ihr löst nacheinander denselben Fall auf einem Handy. Punkte = Zeit + 20 Sekunden pro Fehler + 45 Sekunden pro Tipp. Weniger ist besser.":"2 players: you solve the same case one after the other on one phone. Points = time + 20 seconds per mistake + 45 seconds per hint. Lower is better.","Du hast jeden Tag 3 Gratis-Tipps. Danach gibt es einen Tipp für ein kurzes Werbevideo, oder du kaufst ein Tipp-Paket im Shop. Mit „Werbefrei“ sind Tipps unbegrenzt.":"You get 3 free hints every day. After that you can get a hint for a short ad video, or buy a hint pack in the shop. With \"Ad-free\" hints are unlimited.","Löse jeden Tag den Fall des Tages, dann wächst deine Serie. Alle 7 Tage bekommst du einen Serien-Schutz, der einen verpassten Tag rettet.":"Solve the Case of the Day every day and your streak grows. Every 7 days you get a streak shield that saves one missed day.","Ohne Fehler und Tipps gibt es 3 Sterne. Dein Spielstand wird automatisch gespeichert.":"No mistakes and no hints earn 3 stars. Your progress is saved automatically.","Mit „Rückgängig“ machst du den letzten Zug zurück, auch mehrmals hintereinander.":"\"Undo\" takes back your last move, several times in a row if you like.","Person antippen, dann Feld antippen. Eine gesetzte Person nimmst du durch Antippen wieder hoch. Tippe einen Hinweis an, dann leuchten die passenden Felder und Personen auf. Mit ✓ hakst du ihn ab.":"Tap a person, then tap a square. Tap a placed person to pick them up again. Tap a clue and the matching squares and people light up. Tick it off with ✓.","Anleitung starten":"Start tutorial","Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. ·":"All cases are computer-checked: each has exactly one solution. ·","Töne":"Sounds","Hintergrundmusik":"Background music","Vorheriger Fall":"Previous case","Spielfeld":"Board","Letzte Aktion rückgängig machen":"Undo last action","Krimi-Logikrätsel":"Murder mystery logic puzzle","Ein Spiel von":"A game by"},"roles":{"Agentin":"Agent","Akrobatin":"Acrobat","Altbauer":"Old Farmer","Anwältin":"Lawyer","Assistentin":"Assistant","Barde":"Bard","Barkeeper":"Bartender","Baron":"Baron","Baronin":"Baroness","Beleuchter":"Lighting Tech","Bergführerin":"Mountain Guide","Bergsteiger":"Climber","Bootsmann":"Boatswain","Botschafter":"Ambassador","Buchhalter":"Accountant","Burgherrin":"Lady of the Castle","Butler":"Butler","Bäuerin":"Farmer","Bühnenbildner":"Set Designer","Chauffeur":"Chauffeur","Chef":"Boss","Clown":"Clown","Detektiv":"Detective","Diplomatin":"Diplomat","Direktor":"Director","Dirigent":"Conductor","Diva":"Diva","Doktor":"Doctor","Dompteurin":"Lion Tamer","Erbin":"Heiress","Fabrikant":"Industrialist","Feuerspucker":"Fire Breather","Finanzchef":"CFO","Fotograf":"Photographer","Fotografin":"Photographer","Funker":"Radio Operator","Förster":"Forester","Führerin":"Guide","Fürst":"Prince","Fürstin":"Princess","Geschäftsführerin":"Managing Director","Graf":"Count","Großbauer":"Big Farmer","Gräfin":"Countess","Gründerin":"Founder","Gärtner":"Gardener","Hausherr":"Master of the House","Hausmeister":"Caretaker","Hofnarr":"Court Jester","Hotelbesitzer":"Hotel Owner","Hüttenwirt":"Hut Keeper","Imkerin":"Beekeeper","Ingenieur":"Engineer","Intendantin":"Theatre Manager","Jongleur":"Juggler","Juwelier":"Jeweller","Jägerin":"Huntress","Kapitän":"Captain","Kassiererin":"Cashier","Kellner":"Waiter","Kellnerin":"Waitress","Knappe":"Squire","Knecht":"Farmhand","Koch":"Cook","Kraftmensch":"Strongman","Kritikerin":"Critic","Kräuterfrau":"Herbalist","Kunsthändler":"Art Dealer","Kunstsammler":"Art Collector","Kuratorin":"Curator","Köchin":"Cook","Lokführer":"Train Driver","Lord":"Lord","Magd":"Maid","Managerin":"Manager","Maskenbildnerin":"Make-up Artist","Matrose":"Sailor","Messerwerfer":"Knife Thrower","Millionärin":"Millionaire","Mäzen":"Patron","Mönch":"Monk","Nachbar":"Neighbour","Neffe":"Nephew","Nichte":"Niece","Notar":"Notary","Pagin":"Bellgirl","Passagierin":"Passenger","Pfarrer":"Priest","Pianist":"Pianist","Platzanweiserin":"Usher","Portier":"Porter","Postbote":"Postman","Praktikant":"Intern","Professor":"Professor","Programmierer":"Programmer","Putzfrau":"Cleaner","Putzmann":"Cleaner","Pächter":"Tenant Farmer","Reederin":"Shipowner","Regisseur":"Director","Reisende":"Traveller","Restauratorin":"Restorer","Ritter":"Knight","Sammlerin":"Collector","Schaffner":"Conductor","Schiffsärztin":"Ship's Doctor","Schmied":"Blacksmith","Seiltänzerin":"Tightrope Walker","Sekretärin":"Secretary","Senator":"Senator","Sennerin":"Dairymaid","Skilehrer":"Ski Instructor","Smutje":"Ship's Cook","Snowboarder":"Snowboarder","Sohn":"Son","Souffleur":"Prompter","Star":"Star","Steuerfrau":"Helmswoman","Stewardess":"Stewardess","Sängerin":"Singer","Techniker":"Technician","Tenor":"Tenor","Tierpflegerin":"Zookeeper","Tierärztin":"Vet","Tochter":"Daughter","Tänzerin":"Dancer","Unternehmerin":"Entrepreneur","Vertrieblerin":"Saleswoman","Viehhändler":"Cattle Dealer","Wache":"Guard","Wahrsagerin":"Fortune Teller","Wanderin":"Hiker","Witwe":"Widow","Wächter":"Watchman","Zauberer":"Magician","Zimmermädchen":"Chambermaid","Zirkusdirektor":"Ringmaster","Zofe":"Lady's Maid","Ärztin":"Doctor"},"rooms":{"Abteil A":["Compartment A","in compartment A"],"Abteil B":["Compartment B","in compartment B"],"Aktenraum":["File Room","in the file room"],"Arbeitszimmer":["Study","in the study"],"Archiv":["Archive","in the archive"],"Bankettsaal":["Banquet Hall","in the banquet hall"],"Bar":["Bar","at the bar"],"Barwagen":["Bar Car","in the bar car"],"Bauernküche":["Farm Kitchen","in the farm kitchen"],"Bibliothek":["Library","in the library"],"Bordsalon":["Lounge","in the ship's lounge"],"Brücke":["Bridge","on the bridge"],"Burghof":["Courtyard","in the castle courtyard"],"Bühne":["Stage","on the stage"],"Chefbüro":["Boss's Office","in the boss's office"],"Dachterrasse":["Roof Terrace","on the roof terrace"],"Deck":["Deck","on deck"],"Depot":["Storeroom","in the storeroom"],"Eingangshalle":["Entrance Hall","in the entrance hall"],"Empfang":["Reception","at reception"],"Esszimmer":["Dining Room","in the dining room"],"Flur":["Corridor","in the corridor"],"Foyer":["Foyer","in the foyer"],"Futterlager":["Feed Store","in the feed store"],"Garderobe":["Dressing Room","in the dressing room"],"Garten":["Garden","in the garden"],"Gaststube":["Taproom","in the taproom"],"Gemäldesaal":["Painting Gallery","in the painting gallery"],"Gemüsegarten":["Vegetable Garden","in the vegetable garden"],"Gepäckwagen":["Luggage Van","in the luggage van"],"Großraumbüro":["Open-plan Office","in the open-plan office"],"Halle":["Hall","in the hall"],"Heuboden":["Hayloft","in the hayloft"],"Hof":["Farmyard","in the farmyard"],"Hotelküche":["Hotel Kitchen","in the hotel kitchen"],"Hüttenküche":["Hut Kitchen","in the hut kitchen"],"Hüttenterrasse":["Hut Terrace","on the hut terrace"],"Kajüte":["Cabin","in the cabin"],"Kaminzimmer":["Fireside Room","in the fireside room"],"Kapelle":["Chapel","in the chapel"],"Kasse":["Ticket Desk","at the ticket desk"],"Kombüse":["Galley","in the galley"],"Konferenzraum":["Meeting Room","in the meeting room"],"Küche":["Kitchen","in the kitchen"],"Laderaum":["Cargo Hold","in the cargo hold"],"Lobby":["Lobby","in the lobby"],"Loge":["Box","in the box"],"Lok":["Locomotive","in the locomotive"],"Manege":["Ring","in the ring"],"Maschinenraum":["Engine Room","in the engine room"],"Maske":["Make-up","in make-up"],"Museumscafé":["Museum Café","in the museum café"],"Probenzelt":["Rehearsal Tent","in the rehearsal tent"],"Requisite":["Props","in the props room"],"Restaurant":["Restaurant","in the restaurant"],"Rittersaal":["Knights' Hall","in the knights' hall"],"Saal":["Auditorium","in the auditorium"],"Salon":["Salon","in the salon"],"Sauna":["Sauna","in the sauna"],"Scheune":["Barn","in the barn"],"Schlafsaal":["Dormitory","in the dormitory"],"Schlafwagen":["Sleeping Car","in the sleeping car"],"Schuppen":["Shed","in the shed"],"Serverraum":["Server Room","in the server room"],"Skiraum":["Ski Room","in the ski room"],"Skulpturensaal":["Sculpture Hall","in the sculpture hall"],"Speisewagen":["Dining Car","in the dining car"],"Stall":["Stable","in the stable"],"Stube":["Parlour","in the parlour"],"Suite":["Suite","in the suite"],"Teeküche":["Kitchenette","in the kitchenette"],"Terrasse":["Terrace","on the terrace"],"Thronsaal":["Throne Room","in the throne room"],"Tierzelt":["Animal Tent","in the animal tent"],"Turm":["Tower","in the tower"],"Verlies":["Dungeon","in the dungeon"],"Weinkeller":["Wine Cellar","in the wine cellar"],"Wellness":["Spa","in the spa"],"Werkstatt":["Workshop","in the workshop"],"Wintergarten":["Conservatory","in the conservatory"],"Wohnwagen":["Caravan","in the caravan"],"Wohnzimmer":["Living Room","in the living room"],"Zirkusgarderobe":["Circus Dressing Room","in the circus dressing room"]},"on":{"stuhl":"sitting on a chair","teppich":"standing on a rug","sofa":"sitting on a sofa"},"next":{"tisch":"a table","stuhl":"a chair","sofa":"a sofa","bett":"a bed","teppich":"a rug","pflanze":"a plant","kiste":"a crate","klavier":"a piano","schrank":"a wardrobe","regal":"a shelf","kamin":"a fireplace"},"clue":{"room":"{n} was {r}.","notroom":"{n} was not {r}.","on":"{n} was {i}.","next":"{n} was right next to {i}.","notnext":"{n} was not next to {i}.","leftof":"{n} was further left than {o}.","above":"{n} was further up than {o}.","same":"{n} and {o} were in the same room.","diff":"{n} and {o} were in different rooms.","row":"{n} was in row {k} from the top.","col":"{n} was in column {k} from the left."},"story":{"title":"{h} {s}","caseof":"The Case of {v}","sent":"{o}, {f}.","num":{"3":"three","4":"four","5":"five"},"themes":[{"setting":"at the Manor","titles":["The Will","The Hunting Party","The Butler Keeps Quiet","Tea at Five","The Family Silver","The Ancestral Gallery"],"occ":["At the reading of the will","After the engagement party","On the evening of the hunting party","At the family Christmas gathering","After the summer ball"],"place":"in the manor"},{"setting":"at the Theatre","titles":["Final Curtain","Applause for a Dead Man","The Understudy","Stage Fright","The Prompter Knows More","Silence on Stage"],"occ":["After the dress rehearsal","In the middle of the premiere","During the interval of the second act","After the final performance","On the evening of the awards ceremony"],"place":"in the theatre"},{"setting":"at the Grand Hotel","titles":["Vacancy","Do Not Disturb","The Night Porter","Room Service","Checking Out for Good","The Presidential Suite"],"occ":["On New Year's Eve","During the big wedding","On the evening of the charity ball","During a storm","After the gala dinner"],"place":"in the hotel"},{"setting":"on the Night Train","titles":["End of the Line","Last Journey","Compartment Seven","Next Stop: Murder","Sleeping Car","No Ticket"],"occ":["Somewhere between Vienna and Paris","When the train is stuck in the snow","Shortly before the border","During a night in the tunnels","On the long journey to Venice"],"place":"on the train"},{"setting":"at Sea","titles":["Man Overboard","No Land in Sight","The Last Voyage","Becalmed","Force Nine","The Captain's Dinner"],"occ":["In the middle of the Atlantic","In thick fog","On a stormy night","On the evening of the captain's dinner","Shortly before the next port"],"place":"on board"},{"setting":"at the Museum","titles":["Art Theft","Night at the Museum","The Last Painting","The Forgery","Alarm at Three","The Empty Frame"],"occ":["On the morning of the big exhibition","On the night before the opening","After a private tour","When the alarm system fails","On the evening of the auction"],"place":"in the museum"},{"setting":"at the Castle","titles":["Curse","The Last Feud","Black Night","The Castle Ghost","Raise the Drawbridge","The Family Crest"],"occ":["At the castle festival","On a stormy night","After the jousting tournament","When the drawbridge jams","On the evening of the midsummer festival"],"place":"in the castle"},{"setting":"on the Farm","titles":["Silent Pasture","Hay and Blood","Harvest","The Farm Dog Barks","Farmyard Whispers","Five in the Morning"],"occ":["At the harvest festival","During the morning milking","After the barn dance","On the day the farm is sold","During a hailstorm"],"place":"on the farm"},{"setting":"at the Office","titles":["Overtime","Dismissal","Closing Time","The Quarterly Figures","The Company Outing","Last Email"],"occ":["After the Christmas party","On the evening before the big merger","During the stocktaking","After the company outing","On the night before the annual accounts"],"place":"in the office"},{"setting":"at the Circus","titles":["Into the Ring","The Last Act","Drum Roll","Without a Net","The Sad Clown","Roll Up, Roll Up"],"occ":["After the evening show","On the last evening before moving on","During the dress rehearsal","On the night before the premiere","At the circus anniversary"],"place":"at the circus"},{"setting":"at the Mountain Hut","titles":["Avalanche","Summit Storm","Ice Cold","Hut Magic","No Signal","Fresh Snow"],"occ":["After an avalanche blocks the way down to the valley","During a snowstorm","After the evening at the hut","On New Year's Eve","On the first night of the ski season"],"place":"in the hut"}],"general":["Murder","Death","Poison","In Cold Blood","Silent Night","A Scream","Last Will","Foul Play","Doom","The Dark Hour","The Last Glass","A Deadly Bet","Without a Trace","Ice Cold","Betrayal","The Silent Witness","Shadows","A Shot","Midnight","The Last Guest","Bitter Truth","No Alibi","The Confession","One Toast Too Many","Red Traces","The Strange Key","Deathly Silence","A Letter Without a Sender","The False Trail","Blind Spot","Black Coffee","The Broken Glass","The Forgotten Glove","One Night Too Long","Seven Minutes","The Inheritance","Late Revenge","The Silent Partner","Double Game","A Hint of Poison","The Last Round","Without a Goodbye","The Missing Ring","Under Suspicion","A Deadly Invitation","Candlelight","The Man in the Coat","The Woman in Red","Dangerous Closeness","A Case for Two","The Silence","The Second Shot","Still Waters","Blood Is Thicker","A Cold Morning"],"time":["shortly after midnight","at dawn","at around eleven at night","at a quarter past two","shortly before breakfast","before sunrise","late in the evening"],"found":["{v} is found dead {t}","{v} is found lifeless {t}","{v} lies motionless on the floor {t}","{t}, someone discovers the body of {v}"],"cause":["The glass shows traces of poison.","A heavy candlestick is missing.","On the neck: the mark of a silk scarf.","A window is open even though it is cold.","A torn letter lies next to the victim.","The victim's watch stopped at 23:14.","On the floor: spilled red wine.","A key is missing from the bunch.","Someone smelled bitter almonds.","A cufflink lies under the table."],"susp":["{n} people were {p}, and each had a motive.","{n} suspects, and nobody wants to have seen anything.","{n} people could have done it. Each has a secret.","{n} people were {p}. One of them is lying.","Only {n} people had access. One of them is the murderer."]},"special":{"0":{"title":"Death in the Summer House","story":"Count Bertram is found dead in the summer house on Sunday morning. Three people were alone with him on the estate."},"150":{"title":"Murder at the Theatre","story":"After the dress rehearsal, Director Max lies motionless in the theatre. Four members of the company were still in the building, and each had argued with him."},"350":{"title":"The Villa by the Lake","story":"A thunderstorm traps the guests in the villa by the lake. In the morning Baroness Elise is dead, and five people had a motive."},"tut":{"title":"Practice case: Tea Time","story":"Count Otto is found dead in the garden after tea. Three people were with him."}},"tut":["Welcome to Mordgrund! There is a victim on the floor plan, and the suspects were standing around it. Put everyone in the right place and you will know who the murderer is.","The rules: every row and every column contains exactly one person. The thick lines are walls between the rooms. Nobody stands on large furniture like tables or fireplaces, but chairs, sofas and rugs are fine.","Clue 1: Anna was sitting on a sofa. There is only one sofa. Tap Anna below and then the sofa at the top right.","Clue 2: Ben was right next to the table. Two squares next to the table are free, but Anna is already in the top row. Tap Ben and put him on the other square.","Rows 3 and 4 are still empty, and so are the two middle columns. The plant blocks one square, so exactly two places remain. Clue 3: Count Otto was further up than Clara. Put the victim on the upper place.","Clara goes on the last free place.","Everyone is in place! Now the murder rule: the murderer was the only person in the same room as the victim."],"dsg":"<p>As of: December 2026. This is a translation; the German version is legally binding.</p>\n<h3>1. Controller</h3>\n<p>{name}, {addr}, Germany<br>Email: {email} · Phone: {phone}</p>\n<h3>2. The essentials</h3>\n<p>Mordgrund requires no sign-up. There is no tracking, no analytics, no advertising and no cookies. Your progress stays on your device. Data is only sent to a server if you use the online duel.</p>\n<h3>3. Hosting</h3>\n{host}\n<p>A data processing agreement with Google exists for Firebase.</p>\n<p>If Mordgrund is opened via claude.ai, Anthropic provides the page; Anthropic's privacy notice then also applies.</p>\n<p>The Android app \"Mordgrund\" from Google Play displays exactly this website and stores everything as described here. It requests no special permissions apart from internet access. Google's privacy notice applies to downloads and updates via Google Play.</p>\n<h3>4. Storage on your device</h3>\n<p>The game stores in your browser's local storage: solved cases, statistics and streak, settings (music, sounds, language), the number of hints used today and whether you have seen the tutorial. To make the game work offline, the browser also caches the game files. This data does not leave your device and is strictly necessary for the game to work (§ 25(2) no. 2 TDDDG). You can delete it at any time by clearing the site data in your browser.</p>\n<h3>5. Online duel (Google Firebase)</h3>\n<p>Only if you start or join an online duel do I use Firebase by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The following is processed:</p>\n<ul><li>your IP address (technically necessary for the connection)</li><li>a random, anonymous user ID (Firebase Authentication, without email or password)</li><li>the player name you enter and the game code</li><li>your duel progress: placed people, mistakes, hints, time and points</li></ul>\n<p>The purpose is to run the duel you requested (Art. 6(1)(b) GDPR). The game database is located in Belgium. A transfer to the USA is possible; Google LLC is certified under the EU-U.S. Data Privacy Framework. The game data is deleted automatically as soon as you leave the duel or close the page. The anonymous user ID remains stored at Firebase until it is deleted; I will delete it on request.</p>\n<h3>6. Contact</h3>\n<p>If you contact me by email or phone, I process your details to answer your request (Art. 6(1)(b) and (f) GDPR). They are deleted once the request has been dealt with and no retention obligation applies.</p>\n<h3>7. Your rights</h3>\n<p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). Just write to {email}.</p>\n<h3>8. Complaints</h3>\n<p>You can lodge a complaint with a data protection supervisory authority, for example the one responsible for me: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, Germany, www.datenschutz.rlp.de.</p>\n<h3>9. Other</h3>\n<p>You are not obliged to provide any data; without the online duel no game data is transmitted. There is no automated decision-making or profiling. Advertising and purchases are not active on this website; if they are added in an app, this policy will be updated.</p>","dsgHost":{"gh":"<p>The website is stored and delivered via GitHub Pages by GitHub, Inc. (USA, a subsidiary of Microsoft). When you visit it, GitHub processes technically necessary data, in particular your IP address, date and time, the requested file and information about your browser and operating system. This serves to deliver and secure the website (Art. 6(1)(f) GDPR). For transfers to the USA, GitHub uses the European Commission's standard contractual clauses.</p>","nf":"<p>The website is stored and delivered by Netlify, Inc. (USA). When you visit it, Netlify processes technically necessary data, in particular your IP address, date and time, the requested file and information about your browser and operating system. This serves to deliver and secure the website (Art. 6(1)(f) GDPR). Netlify is certified under the EU-U.S. Data Privacy Framework.</p>"}}
+{
+  "locale": "en-GB",
+  "ui": {
+    "Fall des Tages vom {0} · {1}": "Case of the Day from {0} · {1}",
+    "Fall des Tages · {0} · {1}": "Case of the Day · {0} · {1}",
+    "{0} · Fall {1}": "{0} · Case {1}",
+    "{0} von {1} gelöst": "{0} of {1} solved",
+    "1 Tag": "1 day",
+    "{0} Tage": "{0} days",
+    "Opfer": "victim",
+    "Am Zug: {0} (Spieler {1} von 2)": "Your turn: {0} (player {1} of 2)",
+    "Kurz warten": "Just a moment",
+    "Dein Extra-Tipp wird vorbereitet …": "Your extra hint is being prepared …",
+    "Tipp in {0} s": "Hint in {0} s",
+    "Weiter in {0} s": "Continue in {0} s",
+    "Tipp holen": "Get hint",
+    "Weiter": "Continue",
+    "🛡 Serien-Schutz eingesetzt: Deine Serie bleibt erhalten!": "🛡 Streak shield used: your streak is safe!",
+    "🛡 Neuer Serien-Schutz verdient!": "🛡 New streak shield earned!",
+    "Tipp": "Hint",
+    "Tipp ({0} übrig)": "Hint ({0} left)",
+    "Tipp ▶ Video": "Hint ▶ Video",
+    "Werbefrei ✓": "Ad-free ✓",
+    "Shop": "Shop",
+    "Werbefrei aktiv": "Ad-free active",
+    "Danke für deine Unterstützung! Du siehst keine Werbung und hast unbegrenzt Tipps.": "Thank you for your support! You see no ads and have unlimited hints.",
+    "Schließen": "Close",
+    "Du hast heute noch {0} Gratis-Tipps und {1} gekaufte Tipps.": "You have {0} free hints left today and {1} purchased hints.",
+    "Du hast heute noch {0} Gratis-Tipps.": "You have {0} free hints left today.",
+    "Tipp-Pakete": "Hint packs",
+    "{0} Tipps": "{0} hints",
+    "Werbefrei": "Ad-free",
+    "Einmal zahlen, für immer:": "Pay once, keep forever:",
+    "Keine Werbung mehr": "No more ads",
+    "Unbegrenzt Tipps, ohne Video": "Unlimited hints, no videos",
+    "Du unterstützt neue Fälle": "You support new cases",
+    "Werbefrei für {0}": "Ad-free for {0}",
+    "Kauf wiederherstellen": "Restore purchase",
+    "Kaufen geht bald in der Android-App aus dem Play Store.": "Purchases will soon be available in the Android app from the Play Store.",
+    "Der Kauf wurde abgebrochen.": "The purchase was cancelled.",
+    "Tipp-Pakete gibt es bald in der Android-App aus dem Play Store.": "Hint packs will soon be available in the Android app from the Play Store.",
+    "Wiederherstellen geht in der Android-App.": "Restoring works in the Android app.",
+    "Kein Kauf gefunden.": "No purchase found.",
+    "Töne an": "Sound on",
+    "Töne aus": "Sound off",
+    "{0} gelöst · {1} ohne Fehler und Tipps": "{0} solved · {1} without mistakes or hints",
+    "noch keiner gelöst": "none solved yet",
+    "Bestzeit {0}": "Best time {0}",
+    "Statistik": "Statistics",
+    "Serie beim Fall des Tages": "Case of the Day streak",
+    "längste: 1 Tag": "longest: 1 day",
+    "längste: {0} Tage": "longest: {0} days",
+    "Gelöste Fälle": "Cases solved",
+    "von {0}": "of {0}",
+    "Sterne": "Stars",
+    "bis zu 3 pro Fall": "up to 3 per case",
+    "Serien-Schutz": "Streak shield",
+    "rettet deine Serie, wenn du einen Tag verpasst. Alle 7 Tage gibt es einen neuen.": "saves your streak if you miss a day. You get a new one every 7 days.",
+    "Erfolge": "Achievements",
+    "Gezählt werden Fälle im Einzelspiel auf diesem Gerät.": "Only single-player cases on this device are counted.",
+    "Impressum": "Legal notice",
+    "Angaben gemäß § 5 DDG": "Information according to § 5 DDG (German law)",
+    "Deutschland": "Germany",
+    "Kontakt": "Contact",
+    "E-Mail": "Email",
+    "Telefon": "Phone",
+    "Alle Fälle, Figuren und Geschichten in Mordgrund sind frei erfunden. Ähnlichkeiten mit echten Personen sind zufällig.": "All cases, characters and stories in Mordgrund are fictitious. Any resemblance to real persons is coincidental.",
+    "Datenschutz": "Privacy",
+    "Spiel mit:": "Play here:",
+    "Geteilt": "Shared",
+    "Kopiert – jetzt einfügen": "Copied – now paste it",
+    "Bitte von Hand kopieren": "Please copy it manually",
+    "🏆 Erfolg: {0}": "🏆 Achievement: {0}",
+    "Reihe {0}, Spalte {1}": "Row {0}, column {1}",
+    "Hinweis abhaken": "Tick off clue",
+    "Fall des Tages": "Case of the Day",
+    "Jeden Tag ein neuer Fall für alle: montags leicht, zur Wochenmitte mittel, am Wochenende schwer. Nur der heutige Fall zählt für deine Serie.": "A new case for everyone every day: easy on Mondays, medium mid-week, hard at the weekend. Only today's case counts for your streak.",
+    "Heute": "Today",
+    "Gestern": "Yesterday",
+    "Spielen": "Play",
+    "Alle Fälle": "All cases",
+    "Grün heißt gelöst, darunter deine Sterne.": "Green means solved, with your stars below.",
+    "Die Fälle werden noch geladen …": "The cases are still loading …",
+    "2 Spieler": "2 players",
+    "Ihr löst nacheinander denselben Fall. Wer weniger Punkte hat, gewinnt.": "You solve the same case one after the other. Whoever has fewer points wins.",
+    "Spieler 1": "Player 1",
+    "Spieler 2": "Player 2",
+    "Los geht's": "Let's go",
+    "Abbrechen": "Cancel",
+    "Keine Gratis-Tipps mehr": "No free hints left",
+    "Deine {0} Gratis-Tipps für heute sind verbraucht. Morgen gibt es neue, oder du holst dir ein Tipp-Paket ab {1}.": "Your {0} free hints for today are used up. You get new ones tomorrow, or get a hint pack from {1}.",
+    "Video ansehen für 1 Tipp": "Watch a video for 1 hint",
+    "Kurz warten für 1 Tipp": "Wait briefly for 1 hint",
+    "Tipp-Pakete & Werbefrei": "Hint packs & ad-free",
+    "Alle stehen richtig": "Everyone is in place",
+    "Jetzt die letzte Frage: Wer war als einzige Person mit {0} im selben Raum?": "Now the final question: who was the only person in the same room as {0}?",
+    "Nein. Schau, wer mit dem Opfer im selben Raum steht.": "No. Look at who is in the same room as the victim.",
+    "{0} Fehler": "{0} mistakes",
+    "{0} Tage Serie": "{0}-day streak",
+    "{0} war es!": "It was {0}!",
+    "{0} von 3 Sternen": "{0} of 3 stars",
+    "Perfekt: ohne Fehler und Tipps!": "Perfect: no mistakes, no hints!",
+    "Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne.": "Very good! Without mistakes and hints you get 3 stars.",
+    "Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne.": "Solved! Fewer mistakes and hints earn more stars.",
+    "{0} war als Einzige mit {1} {2}. Fall gelöst.": "{0} was the only one with {1} {2}. Case solved.",
+    "{0} war als Einziger mit {1} {2}. Fall gelöst.": "{0} was the only one with {1} {2}. Case solved.",
+    "Ergebnis teilen": "Share result",
+    "Nächster Fall": "Next case",
+    "1 Tipp": "1 hint",
+    "{0} ist fertig": "{0} has finished",
+    "Punkte": "Points",
+    "Gib das Handy jetzt an {0}. Das Spielfeld wird zurückgesetzt, die Lösung bleibt geheim.": "Now hand the phone to {0}. The board will be reset, the solution stays secret.",
+    "{0} startet": "{0} starts",
+    "Unentschieden!": "It's a draw!",
+    "{0} gewinnt!": "{0} wins!",
+    "Duell": "Duel",
+    "{0} Punkte": "{0} points",
+    "Unentschieden": "Draw",
+    "{0} gewinnt": "{0} wins",
+    "Der Täter war {0}.": "The murderer was {0}.",
+    "Revanche": "Rematch",
+    "Gegner": "Opponent",
+    "Online-Duell · Code {0} · warte auf Gegner …": "Online duel · Code {0} · waiting for opponent …",
+    "Online gegen {0}": "Online vs {0}",
+    "{0} ist fertig!": "{0} has finished!",
+    "{0}: {1}/{2} gesetzt, {3} Fehler": "{0}: {1}/{2} placed, {3} mistakes",
+    "Die Fälle werden noch geladen, versuch es gleich noch einmal.": "The cases are still loading, please try again in a moment.",
+    "Online-Duell": "Online duel",
+    "Der Online-Modus ist hier gerade nicht erreichbar. Auf claude.ai müssen beide angemeldet sein und dein Gegner braucht eine Einladung zu diesem Spiel.": "Online mode is not available here right now. On claude.ai both players must be signed in and your opponent needs an invitation to this game.",
+    "Erstelle ein Spiel und schick deinem Gegner den Code, oder tritt mit seinem Code bei.": "Create a game and send your opponent the code, or join with their code.",
+    "Für das Online-Duell wird eine Verbindung zu Google Firebase aufgebaut. Dabei werden dein Spielname und dein Spielstand übertragen.": "The online duel connects to Google Firebase. Your player name and your game progress are transmitted.",
+    "Datenschutzerklärung": "Privacy policy",
+    "Dein Name": "Your name",
+    "Spiel erstellen": "Create game",
+    "Code vom Gegner": "Opponent's code",
+    "z. B. K7QF": "e.g. K7QF",
+    "Beitreten": "Join",
+    "Der Code hat 4 Zeichen.": "The code has 4 characters.",
+    "Verbinde …": "Connecting …",
+    "Verbindung fehlgeschlagen. Versuch es gleich noch einmal.": "Connection failed. Please try again in a moment.",
+    "Dein Gegner hat das Spiel verlassen.": "Your opponent has left the game.",
+    "du": "you",
+    "Gastgeber": "host",
+    "Warte auf Gegner …": "Waiting for opponent …",
+    "Fall": "Case",
+    "Aktueller Fall: {0}": "Current case: {0}",
+    "Zufälliger Fall: {0}": "Random case: {0}",
+    "Duell starten": "Start duel",
+    "Warte auf Gegner": "Waiting for opponent",
+    "Verlassen": "Leave",
+    "Der Gastgeber wählt den Fall und startet das Duell.": "The host chooses the case and starts the duel.",
+    "Schick deinem Gegner diesen Code:": "Send your opponent this code:",
+    "Gleich geht's los. Wer zuerst den Mörder findet, liegt vorn.": "Get ready. Whoever finds the murderer first takes the lead.",
+    "Gelöst!": "Solved!",
+    "Du hast {0} gebraucht, mit {1} Fehlern.": "You took {0}, with {1} mistakes.",
+    "Warte auf {0} … ({1}/{2} gesetzt)": "Waiting for {0} … ({1}/{2} placed)",
+    "Dein Gegner ist nicht mehr da.": "Your opponent is gone.",
+    "Duell verlassen": "Leave duel",
+    "Du gewinnst!": "You win!",
+    "Der Gastgeber kann eine Revanche starten.": "The host can start a rematch.",
+    "♪ Musik an": "♪ Music on",
+    "♪ Musik aus": "♪ Music off",
+    "Musik nicht verfügbar": "Music not available",
+    "Anleitung · Schritt {0} von {1}": "Tutorial · Step {0} of {1}",
+    "Überspringen": "Skip",
+    "Hoppla, da steht jemand am falschen Platz. Tippe die Figur an, um sie wieder aufzunehmen.": "Oops, someone is in the wrong place. Tap the piece to pick it up again.",
+    "Tippe zuerst unten auf {0}.": "First tap {0} below.",
+    "Geschafft!": "Well done!",
+    "Clara war es. Sie war als Einzige mit Graf Otto im Garten. Jetzt kennst du alles, was du brauchst.": "It was Clara. She was the only one with Count Otto in the garden. Now you know everything you need.",
+    "✕ Markieren:": "✕ Mark:",
+    "Schließ Felder aus, auf denen niemand stehen kann.": "Rule out squares where nobody can stand.",
+    "Hinweise antippen:": "Tap clues:",
+    "Passende Felder und Personen leuchten auf. Mit ✓ hakst du einen Hinweis ab.": "Matching squares and people light up. Tick a clue off with ✓.",
+    "↶ Rückgängig:": "↶ Undo:",
+    "nimmt den letzten Zug zurück.": "takes back your last move.",
+    "Tipp:": "Hint:",
+    "setzt eine Person richtig, wenn du feststeckst.": "places one person correctly when you are stuck.",
+    "Zum ersten Fall": "To the first case",
+    "Sprache": "Language",
+    "Offline: nur 3 Fälle verfügbar": "Offline: only 3 cases available",
+    "Lehrling": "Apprentice",
+    "Die Anleitung abgeschlossen": "Completed the tutorial",
+    "Erster Fall": "First case",
+    "Den ersten Fall gelöst": "Solved your first case",
+    "Spürnase": "Sleuth",
+    "10 Fälle gelöst": "10 cases solved",
+    "Ermittlungsprofi": "Investigator",
+    "50 Fälle gelöst": "50 cases solved",
+    "Meisterhirn": "Mastermind",
+    "150 Fälle gelöst": "150 cases solved",
+    "Legende": "Legend",
+    "500 Fälle gelöst": "500 cases solved",
+    "Lückenlos": "Flawless",
+    "Einen Fall ohne Fehler und Tipps gelöst": "Solved a case without mistakes or hints",
+    "Perfektion": "Perfection",
+    "25 Fälle ohne Fehler und Tipps": "25 cases without mistakes or hints",
+    "Blitzschnell": "Lightning fast",
+    "Einen Fall in unter einer Minute gelöst": "Solved a case in under a minute",
+    "Schwergewicht": "Heavyweight",
+    "10 schwere Fälle gelöst": "10 hard cases solved",
+    "Treue Seele": "Loyal soul",
+    "7 Tage Serie beim Fall des Tages": "7-day Case of the Day streak",
+    "Unermüdlich": "Tireless",
+    "30 Tage Serie beim Fall des Tages": "30-day Case of the Day streak",
+    "Duell-Ehre": "Duel honour",
+    "Ein Duell zu Ende gespielt": "Finished a duel",
+    "Sternenhimmel": "Starry sky",
+    "100 Sterne gesammelt": "Collected 100 stars",
+    "Leicht": "Easy",
+    "Mittel": "Medium",
+    "Schwer": "Hard",
+    "beliebt": "popular",
+    "bester Preis": "best value",
+    "0,99 €": "€0.99",
+    "1,99 €": "€1.99",
+    "4,99 €": "€4.99",
+    "6,99 €": "€6.99",
+    "Krimi-Logikrätsel: Finde den Mörder auf dem Grundriss. Über 500 Fälle in drei Schwierigkeitsstufen.": "Murder mystery logic puzzle: find the murderer on the floor plan. Over 500 cases in three difficulty levels.",
+    "Fall wird geladen …": "Loading case …",
+    "1 Spieler": "1 player",
+    "Zu zweit": "2 players",
+    "Zeit": "Time",
+    "Fehler": "Mistakes",
+    "Tipps": "Hints",
+    "Schrank, Tisch, Kamin und andere große Möbel sind belegt. Auf Stühlen, Sofas und Teppichen kann jemand stehen. Gestrichelt: das Opfer.": "Wardrobes, tables, fireplaces and other large furniture are blocked. People can stand on chairs, sofas and rugs. Dashed: the victim.",
+    "Verdächtige": "Suspects",
+    "↶ Rückgängig": "↶ Undo",
+    "✕ Markieren": "✕ Mark",
+    "Neu starten": "Restart",
+    "Hinweise": "Clues",
+    "Spielregeln": "Rules",
+    "In jeder Reihe und jeder Spalte steht genau eine Person, auch das Opfer.": "Every row and every column contains exactly one person, including the victim.",
+    "Auf Möbeln wie Tisch, Kamin oder Regal steht niemand. Stühle, Sofas und Teppiche sind erlaubt.": "Nobody stands on furniture like tables, fireplaces or shelves. Chairs, sofas and rugs are allowed.",
+    "„Neben“ heißt direkt angrenzend, waagerecht oder senkrecht, nicht schräg.": "\"Next to\" means directly adjacent, horizontally or vertically, not diagonally.",
+    "Der Mörder war als Einziger mit dem Opfer im selben Raum.": "The murderer was the only person in the same room as the victim.",
+    "Zu zweit: Ihr löst nacheinander denselben Fall auf einem Handy. Punkte = Zeit + 20 Sekunden pro Fehler + 45 Sekunden pro Tipp. Weniger ist besser.": "2 players: you solve the same case one after the other on one phone. Points = time + 20 seconds per mistake + 45 seconds per hint. Lower is better.",
+    "Du hast jeden Tag 3 Gratis-Tipps. Danach gibt es einen Tipp für ein kurzes Werbevideo, oder du kaufst ein Tipp-Paket im Shop. Mit „Werbefrei“ sind Tipps unbegrenzt.": "You get 3 free hints every day. After that you can get a hint for a short ad video, or buy a hint pack in the shop. With \"Ad-free\" hints are unlimited.",
+    "Löse jeden Tag den Fall des Tages, dann wächst deine Serie. Alle 7 Tage bekommst du einen Serien-Schutz, der einen verpassten Tag rettet.": "Solve the Case of the Day every day and your streak grows. Every 7 days you get a streak shield that saves one missed day.",
+    "Ohne Fehler und Tipps gibt es 3 Sterne. Dein Spielstand wird automatisch gespeichert.": "No mistakes and no hints earn 3 stars. Your progress is saved automatically.",
+    "Mit „Rückgängig“ machst du den letzten Zug zurück, auch mehrmals hintereinander.": "\"Undo\" takes back your last move, several times in a row if you like.",
+    "Person antippen, dann Feld antippen. Eine gesetzte Person nimmst du durch Antippen wieder hoch. Tippe einen Hinweis an, dann leuchten die passenden Felder und Personen auf. Mit ✓ hakst du ihn ab.": "Tap a person, then tap a square. Tap a placed person to pick them up again. Tap a clue and the matching squares and people light up. Tick it off with ✓.",
+    "Anleitung starten": "Start tutorial",
+    "Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. ·": "All cases are computer-checked: each has exactly one solution. ·",
+    "Töne": "Sounds",
+    "Hintergrundmusik": "Background music",
+    "Vorheriger Fall": "Previous case",
+    "Spielfeld": "Board",
+    "Letzte Aktion rückgängig machen": "Undo last action",
+    "Krimi-Logikrätsel": "Murder mystery logic puzzle",
+    "Ein Spiel von": "A game by"
+  },
+  "roles": {
+    "Agentin": "Agent",
+    "Akrobatin": "Acrobat",
+    "Altbauer": "Old Farmer",
+    "Anwältin": "Lawyer",
+    "Assistentin": "Assistant",
+    "Barde": "Bard",
+    "Barkeeper": "Bartender",
+    "Baron": "Baron",
+    "Baronin": "Baroness",
+    "Beleuchter": "Lighting Tech",
+    "Bergführerin": "Mountain Guide",
+    "Bergsteiger": "Climber",
+    "Bootsmann": "Boatswain",
+    "Botschafter": "Ambassador",
+    "Buchhalter": "Accountant",
+    "Burgherrin": "Lady of the Castle",
+    "Butler": "Butler",
+    "Bäuerin": "Farmer",
+    "Bühnenbildner": "Set Designer",
+    "Chauffeur": "Chauffeur",
+    "Chef": "Boss",
+    "Clown": "Clown",
+    "Detektiv": "Detective",
+    "Diplomatin": "Diplomat",
+    "Direktor": "Director",
+    "Dirigent": "Conductor",
+    "Diva": "Diva",
+    "Doktor": "Doctor",
+    "Dompteurin": "Lion Tamer",
+    "Erbin": "Heiress",
+    "Fabrikant": "Industrialist",
+    "Feuerspucker": "Fire Breather",
+    "Finanzchef": "CFO",
+    "Fotograf": "Photographer",
+    "Fotografin": "Photographer",
+    "Funker": "Radio Operator",
+    "Förster": "Forester",
+    "Führerin": "Guide",
+    "Fürst": "Prince",
+    "Fürstin": "Princess",
+    "Geschäftsführerin": "Managing Director",
+    "Graf": "Count",
+    "Großbauer": "Big Farmer",
+    "Gräfin": "Countess",
+    "Gründerin": "Founder",
+    "Gärtner": "Gardener",
+    "Hausherr": "Master of the House",
+    "Hausmeister": "Caretaker",
+    "Hofnarr": "Court Jester",
+    "Hotelbesitzer": "Hotel Owner",
+    "Hüttenwirt": "Hut Keeper",
+    "Imkerin": "Beekeeper",
+    "Ingenieur": "Engineer",
+    "Intendantin": "Theatre Manager",
+    "Jongleur": "Juggler",
+    "Juwelier": "Jeweller",
+    "Jägerin": "Huntress",
+    "Kapitän": "Captain",
+    "Kassiererin": "Cashier",
+    "Kellner": "Waiter",
+    "Kellnerin": "Waitress",
+    "Knappe": "Squire",
+    "Knecht": "Farmhand",
+    "Koch": "Cook",
+    "Kraftmensch": "Strongman",
+    "Kritikerin": "Critic",
+    "Kräuterfrau": "Herbalist",
+    "Kunsthändler": "Art Dealer",
+    "Kunstsammler": "Art Collector",
+    "Kuratorin": "Curator",
+    "Köchin": "Cook",
+    "Lokführer": "Train Driver",
+    "Lord": "Lord",
+    "Magd": "Maid",
+    "Managerin": "Manager",
+    "Maskenbildnerin": "Make-up Artist",
+    "Matrose": "Sailor",
+    "Messerwerfer": "Knife Thrower",
+    "Millionärin": "Millionaire",
+    "Mäzen": "Patron",
+    "Mönch": "Monk",
+    "Nachbar": "Neighbour",
+    "Neffe": "Nephew",
+    "Nichte": "Niece",
+    "Notar": "Notary",
+    "Pagin": "Bellgirl",
+    "Passagierin": "Passenger",
+    "Pfarrer": "Priest",
+    "Pianist": "Pianist",
+    "Platzanweiserin": "Usher",
+    "Portier": "Porter",
+    "Postbote": "Postman",
+    "Praktikant": "Intern",
+    "Professor": "Professor",
+    "Programmierer": "Programmer",
+    "Putzfrau": "Cleaner",
+    "Putzmann": "Cleaner",
+    "Pächter": "Tenant Farmer",
+    "Reederin": "Shipowner",
+    "Regisseur": "Director",
+    "Reisende": "Traveller",
+    "Restauratorin": "Restorer",
+    "Ritter": "Knight",
+    "Sammlerin": "Collector",
+    "Schaffner": "Conductor",
+    "Schiffsärztin": "Ship's Doctor",
+    "Schmied": "Blacksmith",
+    "Seiltänzerin": "Tightrope Walker",
+    "Sekretärin": "Secretary",
+    "Senator": "Senator",
+    "Sennerin": "Dairymaid",
+    "Skilehrer": "Ski Instructor",
+    "Smutje": "Ship's Cook",
+    "Snowboarder": "Snowboarder",
+    "Sohn": "Son",
+    "Souffleur": "Prompter",
+    "Star": "Star",
+    "Steuerfrau": "Helmswoman",
+    "Stewardess": "Stewardess",
+    "Sängerin": "Singer",
+    "Techniker": "Technician",
+    "Tenor": "Tenor",
+    "Tierpflegerin": "Zookeeper",
+    "Tierärztin": "Vet",
+    "Tochter": "Daughter",
+    "Tänzerin": "Dancer",
+    "Unternehmerin": "Entrepreneur",
+    "Vertrieblerin": "Saleswoman",
+    "Viehhändler": "Cattle Dealer",
+    "Wache": "Guard",
+    "Wahrsagerin": "Fortune Teller",
+    "Wanderin": "Hiker",
+    "Witwe": "Widow",
+    "Wächter": "Watchman",
+    "Zauberer": "Magician",
+    "Zimmermädchen": "Chambermaid",
+    "Zirkusdirektor": "Ringmaster",
+    "Zofe": "Lady's Maid",
+    "Ärztin": "Doctor"
+  },
+  "rooms": {
+    "Abteil A": [
+      "Compartment A",
+      "in compartment A"
+    ],
+    "Abteil B": [
+      "Compartment B",
+      "in compartment B"
+    ],
+    "Aktenraum": [
+      "File Room",
+      "in the file room"
+    ],
+    "Arbeitszimmer": [
+      "Study",
+      "in the study"
+    ],
+    "Archiv": [
+      "Archive",
+      "in the archive"
+    ],
+    "Bankettsaal": [
+      "Banquet Hall",
+      "in the banquet hall"
+    ],
+    "Bar": [
+      "Bar",
+      "at the bar"
+    ],
+    "Barwagen": [
+      "Bar Car",
+      "in the bar car"
+    ],
+    "Bauernküche": [
+      "Farm Kitchen",
+      "in the farm kitchen"
+    ],
+    "Bibliothek": [
+      "Library",
+      "in the library"
+    ],
+    "Bordsalon": [
+      "Lounge",
+      "in the ship's lounge"
+    ],
+    "Brücke": [
+      "Bridge",
+      "on the bridge"
+    ],
+    "Burghof": [
+      "Courtyard",
+      "in the castle courtyard"
+    ],
+    "Bühne": [
+      "Stage",
+      "on the stage"
+    ],
+    "Chefbüro": [
+      "Boss's Office",
+      "in the boss's office"
+    ],
+    "Dachterrasse": [
+      "Roof Terrace",
+      "on the roof terrace"
+    ],
+    "Deck": [
+      "Deck",
+      "on deck"
+    ],
+    "Depot": [
+      "Storeroom",
+      "in the storeroom"
+    ],
+    "Eingangshalle": [
+      "Entrance Hall",
+      "in the entrance hall"
+    ],
+    "Empfang": [
+      "Reception",
+      "at reception"
+    ],
+    "Esszimmer": [
+      "Dining Room",
+      "in the dining room"
+    ],
+    "Flur": [
+      "Corridor",
+      "in the corridor"
+    ],
+    "Foyer": [
+      "Foyer",
+      "in the foyer"
+    ],
+    "Futterlager": [
+      "Feed Store",
+      "in the feed store"
+    ],
+    "Garderobe": [
+      "Dressing Room",
+      "in the dressing room"
+    ],
+    "Garten": [
+      "Garden",
+      "in the garden"
+    ],
+    "Gaststube": [
+      "Taproom",
+      "in the taproom"
+    ],
+    "Gemäldesaal": [
+      "Painting Gallery",
+      "in the painting gallery"
+    ],
+    "Gemüsegarten": [
+      "Vegetable Garden",
+      "in the vegetable garden"
+    ],
+    "Gepäckwagen": [
+      "Luggage Van",
+      "in the luggage van"
+    ],
+    "Großraumbüro": [
+      "Open-plan Office",
+      "in the open-plan office"
+    ],
+    "Halle": [
+      "Hall",
+      "in the hall"
+    ],
+    "Heuboden": [
+      "Hayloft",
+      "in the hayloft"
+    ],
+    "Hof": [
+      "Farmyard",
+      "in the farmyard"
+    ],
+    "Hotelküche": [
+      "Hotel Kitchen",
+      "in the hotel kitchen"
+    ],
+    "Hüttenküche": [
+      "Hut Kitchen",
+      "in the hut kitchen"
+    ],
+    "Hüttenterrasse": [
+      "Hut Terrace",
+      "on the hut terrace"
+    ],
+    "Kajüte": [
+      "Cabin",
+      "in the cabin"
+    ],
+    "Kaminzimmer": [
+      "Fireside Room",
+      "in the fireside room"
+    ],
+    "Kapelle": [
+      "Chapel",
+      "in the chapel"
+    ],
+    "Kasse": [
+      "Ticket Desk",
+      "at the ticket desk"
+    ],
+    "Kombüse": [
+      "Galley",
+      "in the galley"
+    ],
+    "Konferenzraum": [
+      "Meeting Room",
+      "in the meeting room"
+    ],
+    "Küche": [
+      "Kitchen",
+      "in the kitchen"
+    ],
+    "Laderaum": [
+      "Cargo Hold",
+      "in the cargo hold"
+    ],
+    "Lobby": [
+      "Lobby",
+      "in the lobby"
+    ],
+    "Loge": [
+      "Box",
+      "in the box"
+    ],
+    "Lok": [
+      "Locomotive",
+      "in the locomotive"
+    ],
+    "Manege": [
+      "Ring",
+      "in the ring"
+    ],
+    "Maschinenraum": [
+      "Engine Room",
+      "in the engine room"
+    ],
+    "Maske": [
+      "Make-up",
+      "in make-up"
+    ],
+    "Museumscafé": [
+      "Museum Café",
+      "in the museum café"
+    ],
+    "Probenzelt": [
+      "Rehearsal Tent",
+      "in the rehearsal tent"
+    ],
+    "Requisite": [
+      "Props",
+      "in the props room"
+    ],
+    "Restaurant": [
+      "Restaurant",
+      "in the restaurant"
+    ],
+    "Rittersaal": [
+      "Knights' Hall",
+      "in the knights' hall"
+    ],
+    "Saal": [
+      "Auditorium",
+      "in the auditorium"
+    ],
+    "Salon": [
+      "Salon",
+      "in the salon"
+    ],
+    "Sauna": [
+      "Sauna",
+      "in the sauna"
+    ],
+    "Scheune": [
+      "Barn",
+      "in the barn"
+    ],
+    "Schlafsaal": [
+      "Dormitory",
+      "in the dormitory"
+    ],
+    "Schlafwagen": [
+      "Sleeping Car",
+      "in the sleeping car"
+    ],
+    "Schuppen": [
+      "Shed",
+      "in the shed"
+    ],
+    "Serverraum": [
+      "Server Room",
+      "in the server room"
+    ],
+    "Skiraum": [
+      "Ski Room",
+      "in the ski room"
+    ],
+    "Skulpturensaal": [
+      "Sculpture Hall",
+      "in the sculpture hall"
+    ],
+    "Speisewagen": [
+      "Dining Car",
+      "in the dining car"
+    ],
+    "Stall": [
+      "Stable",
+      "in the stable"
+    ],
+    "Stube": [
+      "Parlour",
+      "in the parlour"
+    ],
+    "Suite": [
+      "Suite",
+      "in the suite"
+    ],
+    "Teeküche": [
+      "Kitchenette",
+      "in the kitchenette"
+    ],
+    "Terrasse": [
+      "Terrace",
+      "on the terrace"
+    ],
+    "Thronsaal": [
+      "Throne Room",
+      "in the throne room"
+    ],
+    "Tierzelt": [
+      "Animal Tent",
+      "in the animal tent"
+    ],
+    "Turm": [
+      "Tower",
+      "in the tower"
+    ],
+    "Verlies": [
+      "Dungeon",
+      "in the dungeon"
+    ],
+    "Weinkeller": [
+      "Wine Cellar",
+      "in the wine cellar"
+    ],
+    "Wellness": [
+      "Spa",
+      "in the spa"
+    ],
+    "Werkstatt": [
+      "Workshop",
+      "in the workshop"
+    ],
+    "Wintergarten": [
+      "Conservatory",
+      "in the conservatory"
+    ],
+    "Wohnwagen": [
+      "Caravan",
+      "in the caravan"
+    ],
+    "Wohnzimmer": [
+      "Living Room",
+      "in the living room"
+    ],
+    "Zirkusgarderobe": [
+      "Circus Dressing Room",
+      "in the circus dressing room"
+    ]
+  },
+  "on": {
+    "stuhl": "sitting on a chair",
+    "teppich": "standing on a rug",
+    "sofa": "sitting on a sofa"
+  },
+  "next": {
+    "tisch": "a table",
+    "stuhl": "a chair",
+    "sofa": "a sofa",
+    "bett": "a bed",
+    "teppich": "a rug",
+    "pflanze": "a plant",
+    "kiste": "a crate",
+    "klavier": "a piano",
+    "schrank": "a wardrobe",
+    "regal": "a shelf",
+    "kamin": "a fireplace"
+  },
+  "clue": {
+    "room": "{n} was {r}.",
+    "notroom": "{n} was not {r}.",
+    "on": "{n} was {i}.",
+    "next": "{n} was right next to {i}.",
+    "notnext": "{n} was not next to {i}.",
+    "leftof": "{n} was further left than {o}.",
+    "above": "{n} was further up than {o}.",
+    "same": "{n} and {o} were in the same room.",
+    "diff": "{n} and {o} were in different rooms.",
+    "row": "{n} was in row {k} from the top.",
+    "col": "{n} was in column {k} from the left."
+  },
+  "story": {
+    "title": "{h} {s}",
+    "caseof": "The Case of {v}",
+    "sent": "{o}, {f}.",
+    "num": {
+      "3": "three",
+      "4": "four",
+      "5": "five"
+    },
+    "themes": [
+      {
+        "setting": "at the Manor",
+        "titles": [
+          "The Will",
+          "The Hunting Party",
+          "The Butler Keeps Quiet",
+          "Tea at Five",
+          "The Family Silver",
+          "The Ancestral Gallery"
+        ],
+        "occ": [
+          "At the reading of the will",
+          "After the engagement party",
+          "On the evening of the hunting party",
+          "At the family Christmas gathering",
+          "After the summer ball"
+        ],
+        "place": "in the manor"
+      },
+      {
+        "setting": "at the Theatre",
+        "titles": [
+          "Final Curtain",
+          "Applause for a Dead Man",
+          "The Understudy",
+          "Stage Fright",
+          "The Prompter Knows More",
+          "Silence on Stage"
+        ],
+        "occ": [
+          "After the dress rehearsal",
+          "In the middle of the premiere",
+          "During the interval of the second act",
+          "After the final performance",
+          "On the evening of the awards ceremony"
+        ],
+        "place": "in the theatre"
+      },
+      {
+        "setting": "at the Grand Hotel",
+        "titles": [
+          "Vacancy",
+          "Do Not Disturb",
+          "The Night Porter",
+          "Room Service",
+          "Checking Out for Good",
+          "The Presidential Suite"
+        ],
+        "occ": [
+          "On New Year's Eve",
+          "During the big wedding",
+          "On the evening of the charity ball",
+          "During a storm",
+          "After the gala dinner"
+        ],
+        "place": "in the hotel"
+      },
+      {
+        "setting": "on the Night Train",
+        "titles": [
+          "End of the Line",
+          "Last Journey",
+          "Compartment Seven",
+          "Next Stop: Murder",
+          "Sleeping Car",
+          "No Ticket"
+        ],
+        "occ": [
+          "Somewhere between Vienna and Paris",
+          "When the train is stuck in the snow",
+          "Shortly before the border",
+          "During a night in the tunnels",
+          "On the long journey to Venice"
+        ],
+        "place": "on the train"
+      },
+      {
+        "setting": "at Sea",
+        "titles": [
+          "Man Overboard",
+          "No Land in Sight",
+          "The Last Voyage",
+          "Becalmed",
+          "Force Nine",
+          "The Captain's Dinner"
+        ],
+        "occ": [
+          "In the middle of the Atlantic",
+          "In thick fog",
+          "On a stormy night",
+          "On the evening of the captain's dinner",
+          "Shortly before the next port"
+        ],
+        "place": "on board"
+      },
+      {
+        "setting": "at the Museum",
+        "titles": [
+          "Art Theft",
+          "Night at the Museum",
+          "The Last Painting",
+          "The Forgery",
+          "Alarm at Three",
+          "The Empty Frame"
+        ],
+        "occ": [
+          "On the morning of the big exhibition",
+          "On the night before the opening",
+          "After a private tour",
+          "When the alarm system fails",
+          "On the evening of the auction"
+        ],
+        "place": "in the museum"
+      },
+      {
+        "setting": "at the Castle",
+        "titles": [
+          "Curse",
+          "The Last Feud",
+          "Black Night",
+          "The Castle Ghost",
+          "Raise the Drawbridge",
+          "The Family Crest"
+        ],
+        "occ": [
+          "At the castle festival",
+          "On a stormy night",
+          "After the jousting tournament",
+          "When the drawbridge jams",
+          "On the evening of the midsummer festival"
+        ],
+        "place": "in the castle"
+      },
+      {
+        "setting": "on the Farm",
+        "titles": [
+          "Silent Pasture",
+          "Hay and Blood",
+          "Harvest",
+          "The Farm Dog Barks",
+          "Farmyard Whispers",
+          "Five in the Morning"
+        ],
+        "occ": [
+          "At the harvest festival",
+          "During the morning milking",
+          "After the barn dance",
+          "On the day the farm is sold",
+          "During a hailstorm"
+        ],
+        "place": "on the farm"
+      },
+      {
+        "setting": "at the Office",
+        "titles": [
+          "Overtime",
+          "Dismissal",
+          "Closing Time",
+          "The Quarterly Figures",
+          "The Company Outing",
+          "Last Email"
+        ],
+        "occ": [
+          "After the Christmas party",
+          "On the evening before the big merger",
+          "During the stocktaking",
+          "After the company outing",
+          "On the night before the annual accounts"
+        ],
+        "place": "in the office"
+      },
+      {
+        "setting": "at the Circus",
+        "titles": [
+          "Into the Ring",
+          "The Last Act",
+          "Drum Roll",
+          "Without a Net",
+          "The Sad Clown",
+          "Roll Up, Roll Up"
+        ],
+        "occ": [
+          "After the evening show",
+          "On the last evening before moving on",
+          "During the dress rehearsal",
+          "On the night before the premiere",
+          "At the circus anniversary"
+        ],
+        "place": "at the circus"
+      },
+      {
+        "setting": "at the Mountain Hut",
+        "titles": [
+          "Avalanche",
+          "Summit Storm",
+          "Ice Cold",
+          "Hut Magic",
+          "No Signal",
+          "Fresh Snow"
+        ],
+        "occ": [
+          "After an avalanche blocks the way down to the valley",
+          "During a snowstorm",
+          "After the evening at the hut",
+          "On New Year's Eve",
+          "On the first night of the ski season"
+        ],
+        "place": "in the hut"
+      }
+    ],
+    "general": [
+      "Murder",
+      "Death",
+      "Poison",
+      "In Cold Blood",
+      "Silent Night",
+      "A Scream",
+      "Last Will",
+      "Foul Play",
+      "Doom",
+      "The Dark Hour",
+      "The Last Glass",
+      "A Deadly Bet",
+      "Without a Trace",
+      "Ice Cold",
+      "Betrayal",
+      "The Silent Witness",
+      "Shadows",
+      "A Shot",
+      "Midnight",
+      "The Last Guest",
+      "Bitter Truth",
+      "No Alibi",
+      "The Confession",
+      "One Toast Too Many",
+      "Red Traces",
+      "The Strange Key",
+      "Deathly Silence",
+      "A Letter Without a Sender",
+      "The False Trail",
+      "Blind Spot",
+      "Black Coffee",
+      "The Broken Glass",
+      "The Forgotten Glove",
+      "One Night Too Long",
+      "Seven Minutes",
+      "The Inheritance",
+      "Late Revenge",
+      "The Silent Partner",
+      "Double Game",
+      "A Hint of Poison",
+      "The Last Round",
+      "Without a Goodbye",
+      "The Missing Ring",
+      "Under Suspicion",
+      "A Deadly Invitation",
+      "Candlelight",
+      "The Man in the Coat",
+      "The Woman in Red",
+      "Dangerous Closeness",
+      "A Case for Two",
+      "The Silence",
+      "The Second Shot",
+      "Still Waters",
+      "Blood Is Thicker",
+      "A Cold Morning"
+    ],
+    "time": [
+      "shortly after midnight",
+      "at dawn",
+      "at around eleven at night",
+      "at a quarter past two",
+      "shortly before breakfast",
+      "before sunrise",
+      "late in the evening"
+    ],
+    "found": [
+      "{v} is found dead {t}",
+      "{v} is found lifeless {t}",
+      "{v} lies motionless on the floor {t}",
+      "{t}, someone discovers the body of {v}"
+    ],
+    "cause": [
+      "The glass shows traces of poison.",
+      "A heavy candlestick is missing.",
+      "On the neck: the mark of a silk scarf.",
+      "A window is open even though it is cold.",
+      "A torn letter lies next to the victim.",
+      "The victim's watch stopped at 23:14.",
+      "On the floor: spilled red wine.",
+      "A key is missing from the bunch.",
+      "Someone smelled bitter almonds.",
+      "A cufflink lies under the table."
+    ],
+    "susp": [
+      "{n} people were {p}, and each had a motive.",
+      "{n} suspects, and nobody wants to have seen anything.",
+      "{n} people could have done it. Each has a secret.",
+      "{n} people were {p}. One of them is lying.",
+      "Only {n} people had access. One of them is the murderer."
+    ]
+  },
+  "special": {
+    "0": {
+      "title": "Death in the Summer House",
+      "story": "Count Bertram is found dead in the summer house on Sunday morning. Three people were alone with him on the estate."
+    },
+    "150": {
+      "title": "Murder at the Theatre",
+      "story": "After the dress rehearsal, Director Max lies motionless in the theatre. Four members of the company were still in the building, and each had argued with him."
+    },
+    "350": {
+      "title": "The Villa by the Lake",
+      "story": "A thunderstorm traps the guests in the villa by the lake. In the morning Baroness Elise is dead, and five people had a motive."
+    },
+    "tut": {
+      "title": "Practice case: Tea Time",
+      "story": "Count Otto is found dead in the garden after tea. Three people were with him."
+    }
+  },
+  "tut": [
+    "Welcome to Mordgrund! There is a victim on the floor plan, and the suspects were standing around it. Put everyone in the right place and you will know who the murderer is.",
+    "The rules: every row and every column contains exactly one person. The thick lines are walls between the rooms. Nobody stands on large furniture like tables or fireplaces, but chairs, sofas and rugs are fine.",
+    "Clue 1: Anna was sitting on a sofa. There is only one sofa. Tap Anna below and then the sofa at the top right.",
+    "Clue 2: Ben was right next to the table. Two squares next to the table are free, but Anna is already in the top row. Tap Ben and put him on the other square.",
+    "Rows 3 and 4 are still empty, and so are the two middle columns. The plant blocks one square, so exactly two places remain. Clue 3: Count Otto was further up than Clara. Put the victim on the upper place.",
+    "Clara goes on the last free place.",
+    "Everyone is in place! Now the murder rule: the murderer was the only person in the same room as the victim."
+  ],
+  "dsg": "<p>As of: December 2026. English version.</p>\n<h3>1. Controller</h3>\n<p>{name}, {addr}, Germany<br>Email: {email} · Phone: {phone}</p>\n<h3>2. The essentials</h3>\n<p>Single-player mode does not require an account. The web version does not include advertising or analytics features. Technically necessary connection data is processed when game files are requested. Single-player progress is stored locally; online duels additionally process duel and authentication data.</p>\n<h3>3. Hosting</h3>\n{host}\n<p>A data processing agreement with Google exists for Firebase.</p>\n<p>If Mordgrund is opened via claude.ai, Anthropic provides the page; Anthropic's privacy notice then also applies.</p>\n<p>The Android app \"Mordgrund\" from Google Play displays exactly this website and stores everything as described here. It requests no special permissions apart from internet access. Google's privacy notice applies to downloads and updates via Google Play.</p>\n<h3>4. Storage on your device</h3>\n<p>The game stores in your browser's local storage: solved cases, statistics and streak, settings (music, sounds, language), the number of hints used today and whether you have seen the tutorial. To make the game work offline, the browser also caches the game files. This data does not leave your device and is strictly necessary for the game to work (§ 25(2) no. 2 TDDDG). You can reset local game data using the in-game privacy controls or clear browser site data. The local reset does not delete the Firebase identity or all cached game files.</p>\n<h3>5. Online duel (Google Firebase)</h3>\n<p>When you start or join an online duel, or use the Firebase identity deletion control, I use Firebase by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The following is processed:</p>\n<ul><li>your IP address (technically necessary for the connection)</li><li>a random, pseudonymous user ID (Firebase Authentication, without email or password)</li><li>the player name you enter and the game code</li><li>your duel progress: placed people, mistakes, hints, time and points</li></ul>\n<p>The purpose is to run the duel you requested (Art. 6(1)(b) GDPR). The game database is located in Belgium. A transfer to the USA is possible; Google LLC is certified under the EU-U.S. Data Privacy Framework. When you leave a duel normally, the game attempts to remove your player record. Firebase is configured to attempt removal when a disconnection is detected. Technical failures may leave records behind; no fixed automatic retention period is currently configured. The pseudonymous Firebase identity remains until deleted. The in-game identity deletion control attempts to delete the current Firebase account without resetting local progress. Older duel records may require a separate deletion request. You can request deletion using the contact details above.</p>\n<h3>6. Contact</h3>\n<p>If you contact me by email or phone, I process your details to answer your request (Art. 6(1)(b) and (f) GDPR). They are deleted once the request has been dealt with and no retention obligation applies.</p>\n<h3>7. Your rights</h3>\n<p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). Just write to {email}.</p>\n<h3>8. Complaints</h3>\n<p>You can lodge a complaint with a data protection supervisory authority, for example the one responsible for me: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz, Hintere Bleiche 34, 55116 Mainz, Germany, www.datenschutz.rlp.de.</p>\n<h3>9. Other</h3>\n<p>You are not obliged to provide any data; without the online duel no game data is transmitted. There is no automated decision-making or profiling. Advertising and purchases are not active on this website; if they are added in an app, this policy will be updated.</p>",
+  "dsgHost": {
+    "gh": "<p>The website is stored and delivered via GitHub Pages by GitHub, Inc. (USA, a subsidiary of Microsoft). When you visit it, GitHub processes technically necessary data, in particular your IP address, date and time, the requested file and information about your browser and operating system. This serves to deliver and secure the website (Art. 6(1)(f) GDPR). For transfers to the USA, GitHub uses the European Commission's standard contractual clauses.</p>",
+    "nf": "<p>The website is stored and delivered by Netlify, Inc. (USA). When you visit it, Netlify processes technically necessary data, in particular your IP address, date and time, the requested file and information about your browser and operating system. This serves to deliver and secure the website (Art. 6(1)(f) GDPR). Netlify is certified under the EU-U.S. Data Privacy Framework.</p>"
+  }
+}
