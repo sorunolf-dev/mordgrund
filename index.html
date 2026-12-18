@@ -480,6 +480,12 @@ function impressum(){
 }
 /* Datenschutzerklärung */
 /* Local reset intentionally leaves other websites and Firebase accounts untouched. */
+function addDeletionLink(c){
+  const labels={de:"Weitere Informationen zur Datenlöschung",en:"Data deletion instructions",es:"Información sobre la eliminación de datos",fr:"Informations sur la suppression des données",it:"Informazioni sulla cancellazione dei dati",nl:"Informatie over gegevensverwijdering",pl:"Informacje o usuwaniu danych",pt:"Informações sobre eliminação de dados",tr:"Veri silme bilgileri",zh:"数据删除说明"};
+  const p=document.createElement("p"),a=document.createElement("a");
+  a.href="datenloeschung.html";a.textContent=labels[LANG]||labels.en;
+  a.target="_blank";a.rel="noopener noreferrer";p.append(a);c.append(p);
+}
 function addPrivacyReset(c){
   const words={"de":["Lokale Spieldaten löschen","Alle lokalen Fortschritte, Statistiken und Einstellungen von Mordgrund löschen? Das kann nicht rückgängig gemacht werden. Die Firebase-Nutzerkennung wird dabei nicht gelöscht.","Lokale Daten konnten nicht vollständig gelöscht werden."],"en":["Delete local game data","Delete all local Mordgrund progress, statistics and settings? This cannot be undone. Your Firebase user ID will not be deleted.","Some local data could not be deleted."],"es":["Borrar datos locales del juego","¿Borrar todo el progreso, las estadísticas y los ajustes locales de Mordgrund? Esta acción no se puede deshacer. Tu identificador de Firebase no se eliminará.","No se pudieron borrar todos los datos locales."],"fr":["Supprimer les données locales","Supprimer toute la progression, les statistiques et les réglages locaux de Mordgrund ? Cette action est irréversible. Ton identifiant Firebase ne sera pas supprimé.","Certaines données locales n’ont pas pu être supprimées."],"it":["Elimina dati locali","Eliminare tutti i progressi, le statistiche e le impostazioni locali di Mordgrund? L’operazione è irreversibile. Il tuo ID Firebase non verrà eliminato.","Impossibile eliminare tutti i dati locali."],"nl":["Lokale spelgegevens wissen","Alle lokale voortgang, statistieken en instellingen van Mordgrund wissen? Dit kan niet ongedaan worden gemaakt. Je Firebase-ID wordt niet verwijderd.","Niet alle lokale gegevens konden worden gewist."],"pl":["Usuń lokalne dane gry","Usunąć wszystkie lokalne postępy, statystyki i ustawienia Mordgrund? Tej operacji nie można cofnąć. Identyfikator Firebase nie zostanie usunięty.","Nie udało się usunąć wszystkich danych lokalnych."],"pt":["Eliminar dados locais","Eliminar todo o progresso, estatísticas e definições locais de Mordgrund? Esta ação é irreversível. O teu ID do Firebase não será eliminado.","Não foi possível eliminar todos os dados locais."],"tr":["Yerel oyun verilerini sil","Mordgrund yerel ilerlemesi, istatistikleri ve ayarları silinsin mi? Bu işlem geri alınamaz. Firebase kullanıcı kimliğin silinmez.","Bazı yerel veriler silinemedi."],"zh":["删除本地游戏数据","删除 Mordgrund 的所有本地进度、统计和设置？此操作无法撤销。你的 Firebase 用户 ID 不会被删除。","部分本地数据无法删除。"]};
   const t=words[LANG]||words.en,button=document.createElement("button"),status=document.createElement("p");
@@ -521,7 +527,7 @@ function addOnlineIdentityReset(c){
 function datenschutz(){
   const c=$("card");c.dataset.v="dsg";
   if(LANG!=="de"&&TR.dsg){const gh=/github\.io$/.test(location.hostname);c.innerHTML=`<h2>${L("Datenschutz")}</h2><div class="imp">${TR.dsg.replace(/\{name\}/g,esc(IMP.name)).replace(/\{addr\}/g,esc(IMP.street+", "+IMP.city)).replace(/\{email\}/g,esc(IMP.email)).replace(/\{phone\}/g,esc(IMP.phone)).replace("{host}",gh?TR.dsgHost.gh:TR.dsgHost.nf)}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
-    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);c.scrollTop=0;return}
+    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);addDeletionLink(c);c.scrollTop=0;return}
   c.innerHTML=`<h2>Datenschutz</h2><div class="imp">
 <p>Stand: Dezember 2026</p>
 <h3>1. Verantwortliche</h3>
@@ -536,7 +542,7 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 <h3>4. Speicherung auf deinem Gerät</h3>
 <p>Das Spiel speichert im lokalen Speicher deines Browsers: gelöste Fälle, Statistik und Serie, Einstellungen (Musik, Töne, Sprache), die Zahl der heute genutzten Tipps und ob du die Anleitung gesehen hast. Damit das Spiel auch ohne Internet läuft, speichert der Browser außerdem die Spieldateien selbst zwischen. Diese Daten verlassen dein Gerät nicht und sind für die Funktionen des Spiels unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst lokale Spieldaten über die Löschfunktion in der Datenschutzerklärung im Spiel zurücksetzen oder die Websitedaten im Browser löschen. Die lokale Löschfunktion entfernt weder die Firebase-Nutzerkennung noch sämtliche zwischengespeicherten Spieldateien.</p>
 <h3>5. Online-Duell (Google Firebase)</h3>
-<p>Nur wenn du ein Online-Duell startest oder ihm beitrittst, nutze ich Firebase von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden verarbeitet:</p>
+<p>Wenn du ein Online-Duell startest, ihm beitrittst oder die Online-Identitätslöschung nutzt, verwende ich Firebase von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei werden verarbeitet:</p>
 <ul><li>deine IP-Adresse (technisch notwendig für die Verbindung)</li><li>eine zufällige, pseudonyme Nutzerkennung (Firebase Authentication, ohne E-Mail oder Passwort)</li><li>der Spielname, den du eingibst, und der Spielcode</li><li>dein Spielstand im Duell: gesetzte Personen, Fehler, Tipps, Zeit und Punkte</li></ul>
 <p>Zweck ist die Durchführung des Duells, das du selbst angefordert hast (Art. 6 Abs. 1 lit. b DSGVO). Die Spieldatenbank liegt in Belgien. Eine Übermittlung in die USA ist möglich; Google LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Beim regulären Verlassen des Duells versucht das Spiel, deinen Spielereintrag zu entfernen. Firebase ist zusätzlich so eingebunden, dass der Eintrag bei erkanntem Verbindungsabbruch entfernt werden soll. Bei technischen Fehlern können Einträge länger bestehen bleiben. Eine feste automatische Löschfrist ist derzeit nicht eingerichtet. Die pseudonyme Firebase-Nutzerkennung bleibt bis zu ihrer Löschung gespeichert. Du kannst die Löschung über die oben genannte Kontaktadresse beantragen.</p>
 <h3>6. Kontakt</h3>
@@ -548,7 +554,7 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 <h3>9. Sonstiges</h3>
 <p>Du bist nicht verpflichtet, Daten bereitzustellen; ohne Online-Duell werden keine Spieldaten übertragen. Es findet keine automatisierte Entscheidungsfindung oder Profilbildung statt. Werbung und Käufe sind auf dieser Webseite nicht aktiv; kommen sie in einer App hinzu, wird diese Erklärung ergänzt.</p>
 </div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
-  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);c.scrollTop=0;
+  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);addDeletionLink(c);c.scrollTop=0;
 }
 /* Teilen: am Handy das Teilen-Menü, sonst Kopieren */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1";
