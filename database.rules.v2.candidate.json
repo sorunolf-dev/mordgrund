@@ -25,7 +25,7 @@
           "presence": {
             ".validate": "newData.hasChildren(['nm','role'])",
             "nm": {
-              ".validate": "newData.isString() && newData.val().length <= 16"
+              ".validate": "newData.isString() && newData.val().length <= 16 && newData.val().length > 0"
             },
             "role": {
               ".validate": "newData.val() === 'h'"
@@ -80,7 +80,7 @@
           "presence": {
             ".validate": "newData.hasChildren(['nm','role'])",
             "nm": {
-              ".validate": "newData.isString() && newData.val().length <= 16"
+              ".validate": "newData.isString() && newData.val().length <= 16 && newData.val().length > 0"
             },
             "role": {
               ".validate": "newData.val() === 'g'"
