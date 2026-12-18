@@ -1,0 +1,17 @@
+name: Mordgrund quality checks
+on:
+  push:
+    branches: [privacy-security-review]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/check-release.mjs
+      - run: node --test tests/duel-v2.test.mjs
