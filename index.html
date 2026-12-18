@@ -744,7 +744,7 @@ const O={on:false,room:null,code:"",role:"",rd:0,me:{},opp:null,fin:null,shown:-
 const num=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:null;
 function oppInfo(){const p=O.opp&&O.opp.presence;if(!p)return null;
   const f=p.fin&&typeof p.fin==="object"?{s:num(p.fin.s,0,1e6),e:num(p.fin.e,0,999),h:num(p.fin.h,0,99),sc:num(p.fin.sc,0,1e7)}:null;
-  return{nm:(typeof p.nm==="string"?p.nm:L("Gegner")).slice(0,16)||L("Gegner"),role:p.role,rd:num(p.rd,0,1e6)??0,cs:num(p.cs,0,CASES.length-1),pl:num(p.pl,0,6)??0,e:num(p.e,0,999)??0,fin:f&&f.sc!==null&&f.s!==null?f:null}}
+  return{nm:(typeof p.nm==="string"?p.nm:L("Gegner")).slice(0,16)||L("Gegner"),role:p.role,rd:num(p.rd,0,1e6)??0,cs:num(p.cs,0,CASES.length-1),pl:num(p.pl,0,6)??0,e:num(p.e,0,999)??0,fin:f&&f.sc!==null&&f.s!==null&&f.e!==null&&f.h!==null&&f.sc===f.s+20*f.e+45*f.h?f:null}}
 function oppLine(){const o=oppInfo();if(!o)return L("Online-Duell · Code {0} · warte auf Gegner …",O.code.toUpperCase());
   if(o.rd!==O.rd)return L("Online gegen {0}",o.nm);
   return o.fin?L("Online gegen {0}",o.nm)+" · "+L("{0} ist fertig!",o.nm):L("Online gegen {0}",o.nm)+" · "+L("{0}: {1}/{2} gesetzt, {3} Fehler",o.nm,o.pl,CASES[ci].people.length,o.e)}
@@ -761,13 +761,26 @@ function onlineStart(){
   $("mk").onclick=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";let c="";if(!globalThis.crypto?.getRandomValues){$("om").textContent=L("Verbindung fehlgeschlagen. Versuch es gleich noch einmal.");return}while(c.length<8){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<256-(256%a.length))c+=a[b%a.length]}onlineJoin(c,"h")};
   $("jn").onclick=()=>{const c=$("oc").value.trim().toLowerCase();if(!/^(?:[a-z0-9]{4}|[a-z0-9]{8})$/.test(c)){$("om").textContent=L("Der Code hat 4 Zeichen.").replace("4","4 / 8");return}onlineJoin(c,"g")};
 }
+let joiningOnline=false;
 async function onlineJoin(code,role){
-  O.name=$("on").value.trim()||(role==="h"?L("Spieler 1"):L("Spieler 2"));$("om").textContent=L("Verbinde …");
-  try{O.room=await RM.join("duel-"+code)}catch(e){$("om").textContent=L("Verbindung fehlgeschlagen. Versuch es gleich noch einmal.");return}
-  D.on=false;Object.assign(O,{on:true,code,role,rd:0,me:{},opp:null,fin:null,shown:-1});lastProg="";
-  setMe({nm:O.name,role,rd:0,cs:ci,pl:0,e:0,h:0,fin:null});
-  O.offPeers=O.room.onPeers(ch=>onPeers(ch.peers),()=>{});
-  showTurn();lobby();
+  if(joiningOnline)return;
+  joiningOnline=true;
+  const name=$("on").value.trim()||(role==="h"?L("Spieler 1"):L("Spieler 2")), status=$("om"), buttons=[$("mk"),$("jn"),$("cl"),$("dsg2")];
+  buttons.forEach(b=>{if(b)b.disabled=true});status.textContent=L("Verbinde …");
+  let room=null;
+  try{
+    if(O.on)onlineLeave();
+    room=await RM.join("duel-"+code);
+    const initial={nm:name,role,rd:0,cs:ci,pl:0,e:0,h:0,fin:null};
+    await room.presence(initial);
+    D.on=false;Object.assign(O,{on:true,room,name,code,role,rd:0,me:initial,opp:null,fin:null,shown:-1});lastProg="";
+    O.offPeers=room.onPeers(ch=>onPeers(ch.peers),()=>{});
+    showTurn();lobby();
+  }catch(e){
+    if(O.room===room&&room)onlineLeave();else if(room)room.leave().catch(()=>{});
+    status.textContent=L("Verbindung fehlgeschlagen. Versuch es gleich noch einmal.");
+    console.warn("Duel join failed",e);
+  }finally{joiningOnline=false;buttons.forEach(b=>{if(b)b.disabled=false})}
 }
 function onPeers(peers){
   const others=peers.filter(p=>!p.isMe&&p.kind==="viewer"&&p.presence&&(p.presence.role==="h"||p.presence.role==="g")&&p.presence.role!==O.role);
