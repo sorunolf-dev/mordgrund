@@ -71,6 +71,12 @@ http.createServer(async(req,res)=>{
       return duel(JSON.parse(body),res);
     }
     const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
+    if(path==='muster'){res.writeHead(302,{Location:'/muster/'});return res.end()}
+    if(/^muster\/(index\.html|style\.css|art\.js|play\.js|start\.png|spiel\.png|frage\.png|finale\.png|tablet\.png|story\.png|menu\.png|personen\.png|help\.png)?$/.test(path)){
+      const file=path==='muster/'?'muster/index.html':path;
+      res.setHeader('Content-Type',({...types,css:'text/css',js:'text/javascript'})[file.split('.').pop()]);
+      return res.end(read(file));
+    }
     if(!/^(index\.html|cases\.json|lang-[a-z]{2}\.json|manifest\.webmanifest|(maskable-512|icon-192|icon-512|sorunolf)\.png|(datenschutz|datenloeschung|rechtliches)\.html)$/.test(path)){
       res.writeHead(404);return res.end();
     }
