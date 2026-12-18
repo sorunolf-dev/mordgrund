@@ -504,23 +504,23 @@ function addPrivacyReset(c){
 let deletingOnlineIdentity=false;
 function addOnlineIdentityReset(c){
   if(window.claude&&window.claude.use)return;
-  const de=LANG==="de",button=document.createElement("button"),status=document.createElement("p");
-  button.className="g";button.textContent=de?"Firebase-Online-Identität löschen":"Delete Firebase online identity";
+  const labels={"de":["Firebase-Online-Identität löschen","Firebase-Online-Identität löschen? Dein lokaler Spielfortschritt bleibt erhalten. Ältere Duelleinträge können eine separate Löschanfrage erfordern.","Keine lokale Firebase-Identität gefunden.","Firebase-Identität gelöscht. Lokale Spielstände bleiben erhalten.","Löschung nicht bestätigt. Bitte erneut versuchen oder den Datenschutzkontakt nutzen."],"en":["Delete Firebase online identity","Delete your Firebase online identity? Local progress is retained. Older duel records may require a separate deletion request.","No local Firebase identity found.","Firebase identity deleted. Local game progress is retained.","Deletion not confirmed. Please retry or contact the privacy contact."],"es":["Eliminar identidad en línea de Firebase","¿Eliminar tu identidad de Firebase? Se conserva el progreso local. Los registros antiguos pueden requerir una solicitud aparte.","No se encontró una identidad local de Firebase.","Identidad de Firebase eliminada. Se conserva el progreso local.","Eliminación no confirmada. Inténtalo de nuevo o contacta con privacidad."],"fr":["Supprimer l’identité Firebase","Supprimer ton identité Firebase ? La progression locale est conservée. Les anciens duels peuvent nécessiter une demande distincte.","Aucune identité Firebase locale trouvée.","Identité Firebase supprimée. Progression locale conservée.","Suppression non confirmée. Réessaie ou contacte le service de confidentialité."],"it":["Elimina identità Firebase","Eliminare l’identità Firebase? I progressi locali restano. I vecchi duelli possono richiedere una richiesta separata.","Nessuna identità Firebase locale trovata.","Identità Firebase eliminata. Progressi locali conservati.","Eliminazione non confermata. Riprova o contatta il referente privacy."],"nl":["Firebase-identiteit verwijderen","Firebase-identiteit verwijderen? Lokale voortgang blijft behouden. Oude duels kunnen een apart verzoek vereisen.","Geen lokale Firebase-identiteit gevonden.","Firebase-identiteit verwijderd. Lokale voortgang behouden.","Verwijdering niet bevestigd. Probeer opnieuw of neem contact op over privacy."],"pl":["Usuń tożsamość Firebase","Usunąć tożsamość Firebase? Lokalne postępy pozostaną. Starsze pojedynki mogą wymagać osobnego wniosku.","Nie znaleziono lokalnej tożsamości Firebase.","Tożsamość Firebase usunięta. Lokalne postępy zachowane.","Nie potwierdzono usunięcia. Spróbuj ponownie lub skontaktuj się w sprawie prywatności."],"pt":["Eliminar identidade Firebase","Eliminar a identidade Firebase? O progresso local é mantido. Duelos antigos podem exigir um pedido separado.","Não foi encontrada uma identidade Firebase local.","Identidade Firebase eliminada. Progresso local mantido.","Eliminação não confirmada. Tenta novamente ou contacta o responsável pela privacidade."],"tr":["Firebase kimliğini sil","Firebase kimliğin silinsin mi? Yerel ilerleme korunur. Eski düello kayıtları ayrı bir silme talebi gerektirebilir.","Yerel Firebase kimliği bulunamadı.","Firebase kimliği silindi. Yerel ilerleme korundu.","Silme doğrulanmadı. Tekrar dene veya gizlilik iletişim adresine başvur."],"zh":["删除 Firebase 在线身份","删除 Firebase 在线身份？本地进度将保留。旧对局记录可能需要另行申请删除。","未找到本地 Firebase 身份。","Firebase 身份已删除。本地进度已保留。","未确认删除。请重试或联系隐私负责人。"]},t=labels[LANG]||labels.en,button=document.createElement("button"),status=document.createElement("p");
+  button.className="g";button.textContent=t[0];
   status.setAttribute("role","status");c.querySelector(".row").prepend(button);c.append(status);
   button.onclick=async()=>{
     if(deletingOnlineIdentity||joiningOnline)return;
-    if(!confirm(de?"Firebase-Online-Identität löschen? Dein lokaler Spielfortschritt bleibt erhalten. Ältere Duelleinträge können eine separate Löschanfrage erfordern.":"Delete your Firebase online identity? Local progress is retained. Older duel records may require a separate deletion request."))return;
+    if(!confirm(t[1]))return;
     deletingOnlineIdentity=true;button.disabled=true;
     try{
       await initFB();
       const auth=firebase.auth();
       const user=await new Promise((resolve,reject)=>{let off=()=>{};off=auth.onAuthStateChanged(u=>{off();resolve(u)},e=>{off();reject(e)})});
-      if(!user){status.textContent=de?"Keine lokale Firebase-Identität gefunden.":"No local Firebase identity found.";return}
+      if(!user){status.textContent=t[2];return}
       if(!user.isAnonymous)throw Error("Unexpected account type");
       if(O.room){await O.room.leave();if(O.offPeers)O.offPeers();Object.assign(O,{on:false,room:null,opp:null,fin:null,offPeers:null});showTurn()}
       await user.delete();
-      status.textContent=de?"Firebase-Identität gelöscht. Lokale Spielstände bleiben erhalten.":"Firebase identity deleted. Local game progress is retained.";
-    }catch(e){status.textContent=de?"Löschung nicht bestätigt. Bitte erneut versuchen oder den Datenschutzkontakt nutzen.":"Deletion not confirmed. Please retry or contact the privacy contact."}
+      status.textContent=t[3];
+    }catch(e){status.textContent=t[4]}
     finally{deletingOnlineIdentity=false;button.disabled=false}
   };
 }
