@@ -45,3 +45,14 @@ test('old unsubscribe does not detach newer listener',async()=>{
  assert.equal(removed[0],removed[1]);
  assert.notEqual(removed[1],removed[2]);
 });
+
+test('invalid player names rejected before database access',async()=>{
+ for(const nm of ['', '   ', '12345678901234567', 42, null]){
+  await assert.rejects(joinDuelV2(null,'uid','abcdefgh','h',{nm}),/Invalid player name/);
+ }
+});
+test('closed room rejects new peer subscriptions',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host'});
+ await r.leave();
+ assert.throws(()=>r.onPeers(()=>{}),/Room closed/);
+});
