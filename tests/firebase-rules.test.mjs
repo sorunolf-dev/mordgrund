@@ -1,13 +1,14 @@
 import {readFile} from 'node:fs/promises';
 import {before,after,test} from 'node:test';
 import {initializeTestEnvironment,assertFails,assertSucceeds} from '@firebase/rules-unit-testing';
-import {ref,set,get,remove} from 'firebase/database';
+
 let env;
 before(async()=>{env=await initializeTestEnvironment({projectId:'demo-mordgrund',database:{rules:await readFile(new URL('../database.rules.v2.candidate.json',import.meta.url),'utf8')}})});
 after(async()=>{await env?.cleanup()});
 test('duel access and validation',async()=>{
  const h=env.authenticatedContext('host').database(),g=env.authenticatedContext('guest').database(),x=env.authenticatedContext('outsider').database(),a=env.unauthenticatedContext().database();
- const path='duels_v2/abcd1234',slot=(db,r)=>ref(db,path+'/'+r),room=db=>ref(db,path);
+ const path='duels_v2/abcd1234',slot=(db,r)=>db.ref(path+'/'+r),room=db=>db.ref(path);
+ const set=(r,v)=>r.set(v),get=r=>r.once('value'),remove=r=>r.remove();
  const entry=(uid,role,extra={})=>({uid,presence:{nm:'Player',role,...extra}});
  await assertFails(set(slot(g,'g'),entry('guest','g')));
  await assertFails(set(slot(a,'h'),entry('host','h')));
