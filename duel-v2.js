@@ -2,7 +2,8 @@
  * Requires database.rules.v2.candidate.json in an isolated test project.
  */
 export async function joinDuelV2(db, uid, code, role, initial) {
-  if (!uid || !/^[a-z0-9]{8}$/.test(code) || !["h","g"].includes(role)) throw new Error("Invalid admission");
+  if (typeof uid !== 'string' || !uid || typeof code !== 'string' || !/^[a-z0-9]{8}$/.test(code) || !["h","g"].includes(role)) throw new Error("Invalid admission");
+  if (!initial || typeof initial.nm !== "string" || !initial.nm.trim() || initial.nm.length > 16) throw new Error("Invalid player name");
   const room = db.ref("duels_v2/" + code);
   const slot = room.child(role);
   let closed = false, listener = null, presence = {...initial, role};
@@ -28,6 +29,7 @@ export async function joinDuelV2(db, uid, code, role, initial) {
       });
     },
     onPeers(callback, onError) {
+      if (closed) throw new Error("Room closed");
       if (listener) room.off("value",listener);
       listener = room.on("value", snapshot => {
         if (closed) return;
