@@ -29,3 +29,22 @@ test('duel access and validation',async()=>{
  await assertFails(get(room(g)));
  await assertSucceeds(remove(slot(h,'h')));
 });
+
+test('concurrent admission and room isolation',async()=>{
+ const h=env.authenticatedContext('race-host').database(),a=env.authenticatedContext('race-a').database(),b=env.authenticatedContext('race-b').database();
+ const path='duels_v2/race1234';
+ const entry=(uid,role)=>({uid,presence:{nm:'Player',role}});
+ await assertSucceeds(h.ref(path+'/h').set(entry('race-host','h')));
+ const attempts=await Promise.allSettled([a.ref(path+'/g').set(entry('race-a','g')),b.ref(path+'/g').set(entry('race-b','g'))]);
+ if(attempts.filter(x=>x.status==='fulfilled').length!==1)throw Error('Exactly one guest must be admitted');
+ const winner=attempts[0].status==='fulfilled'?a:b,loser=winner===a?b:a;
+ await assertSucceeds(winner.ref(path).once('value'));
+ await assertFails(loser.ref(path).once('value'));
+ await assertFails(h.ref('duels_v2').once('value'));
+ await assertFails(h.ref('duels_v2/other123').once('value'));
+ await assertFails(winner.ref(path+'/g/presence/pl').set(7));
+ await assertFails(winner.ref(path+'/g/presence/e').set(0.5));
+ await assertFails(winner.ref(path+'/g/presence/role').set('h'));
+ await assertSucceeds(winner.ref(path+'/g').remove());
+ await assertSucceeds(h.ref(path+'/h').remove());
+});
