@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 </style>
+<meta name="referrer" content="no-referrer">
 </head>
 <body>
 
@@ -227,6 +228,28 @@ header h1{letter-spacing:.025em;text-shadow:0 2px 0 #18242b}
 @keyframes caseStamp{from{opacity:0;transform:rotate(-9deg) scale(1.3)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
 @keyframes caseStars{from{opacity:.3;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.case-stamp,.victory-stars{animation:none}}
+
+@media(max-width:600px){
+ header{padding:5px 0}.hb{padding:8px 10px}.top{flex-wrap:wrap;gap:4px}
+ .snd button,.mode button,.bar2 button{min-height:44px}
+ .bar button{min-width:44px}
+ .bar2{gap:4px}.bar2 button{padding:0 6px;font-size:13px;flex:auto}
+ .bar2 span{width:auto}.snd{margin-left:auto}
+ .mode{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .mode button{padding:4px;line-height:1.15;overflow-wrap:anywhere}
+ main{padding:10px 10px calc(18px + env(safe-area-inset-bottom));gap:10px}
+ .tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chip{padding:5px;gap:6px;line-height:1.2;font-size:14px;text-align:left;overflow-wrap:anywhere}
+ .chip{hyphens:auto}
+ .chip i{width:42px;height:42px}.chip.placed{opacity:.76}
+ .tools button{flex:1 1 40%;padding:6px}
+ .card{max-height:90dvh;overflow-wrap:anywhere}
+ button{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:no-preference){
+ .victory-stars b{display:inline-block;animation:earn .52s cubic-bezier(.2,.8,.4,1.3) both;animation-delay:calc(.22s + var(--i)*.16s)}
+ @keyframes earn{from{transform:translateY(12px) rotate(-35deg) scale(.2);opacity:0}70%{text-shadow:0 0 16px #ffcf53}to{transform:none;opacity:1}}
+}
 </style>
 <footer><div class="pub"><img src="sorunolf.png" alt="Sorunolf" width="40" height="40"><span>Ein Spiel von</span> <b>Sorunolf</b></div>Alle Fälle sind per Computer geprüft: Jeder hat genau eine Lösung. · <button id="imp" class="lnk">Impressum</button> · <button id="dsg" class="lnk">Datenschutz</button> · <a class="lnk" href="rechtliches.html" aria-label="Rechtliches / Legal information">Rechtliches / Legal</a></footer>
 
@@ -326,22 +349,25 @@ function portrait(cs,k){
  let h=2166136261;for(const c of n)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
  const pick=(a,b)=>a[(h>>>b)%a.length],skin=pick(["#f3d0b1","#e9bc96","#dca77e","#f5dbc5","#c98e65","#a96f50","#80513d","#b98260"],0),hair=pick(["#49352b","#805338","#b88b49","#303037","#777477","#b55d39"],5),shirt=pick(["#426e73","#52698a","#82634b","#77628c","#527b55"],10);
  const long=fem(n),style=(h>>>15)%4;
- const hat=/jäger|förster|gärtner/.test(role)?'<path d="M22 29L30 12H65L77 29Z" fill="#59734a"/><path d="M14 30H85" stroke="#394e32" stroke-width="6"/>':/bäcker|koch/.test(role)?'<path d="M29 30V17Q12 4 33 4Q48 -3 56 5Q83 -1 78 19L72 30Z" fill="#fff9ed" stroke="#c9bfb1"/>':/poliz|wache|kapitän/.test(role)?'<path d="M25 29L29 12H71L75 29Z" fill="#36536e"/><path d="M20 30H80" stroke="#253746" stroke-width="6"/><circle cx="50" cy="21" r="4" fill="#eac15b"/>':/handwerk|mechanik|bauarbeiter|feuerwehr/.test(role)?'<path d="M24 28Q24 5 50 5Q76 5 76 28Z" fill="#e5b743"/><path d="M17 29H83" stroke="#ba8b30" stroke-width="6"/>':/hausmädchen|zofe/.test(role)?'<path d="M28 20L34 9L43 14L50 8L57 14L66 9L72 20Z" fill="#fff9ed"/>':/detektiv/.test(role)?'<path d="M25 29L34 9H66L75 29Z" fill="#92704d"/><path d="M16 30H84" stroke="#594432" stroke-width="6"/>':"";
+ const hat=/jäger|förster|gärtner|wander/.test(role)?'<path d="M22 29L30 12H65L77 29Z" fill="#59734a"/><path d="M14 30H85" stroke="#394e32" stroke-width="6"/>':/bäcker|koch|köchin|smutje/.test(role)?'<path d="M29 30V17Q12 4 33 4Q48 -3 56 5Q83 -1 78 19L72 30Z" fill="#fff9ed" stroke="#c9bfb1"/>':/poliz|wache|wächter|kapitän/.test(role)?'<path d="M25 29L29 12H71L75 29Z" fill="#36536e"/><path d="M20 30H80" stroke="#253746" stroke-width="6"/><circle cx="50" cy="21" r="4" fill="#eac15b"/>':/handwerk|mechanik|bauarbeiter|feuerwehr/.test(role)?'<path d="M24 28Q24 5 50 5Q76 5 76 28Z" fill="#e5b743"/><path d="M17 29H83" stroke="#ba8b30" stroke-width="6"/>':/hausmädchen|zimmermädchen|zofe/.test(role)?'<path d="M28 20L34 9L43 14L50 8L57 14L66 9L72 20Z" fill="#fff9ed"/>':/detektiv/.test(role)?'<path d="M25 29L34 9H66L75 29Z" fill="#92704d"/><path d="M16 30H84" stroke="#594432" stroke-width="6"/>':"";
  const glasses=/lehrer|professor/.test(role)||(h>>>20)%5===0?'<g fill="none" stroke="#423b39" stroke-width="2.5"><rect x="29" y="39" width="18" height="13" rx="4"/><rect x="53" y="39" width="18" height="13" rx="4"/><path d="M47 45H53"/></g>':"";
  const medical=/arzt|ärzt|mediz|doktor/.test(role),apron=/hausmädchen|zimmermädchen|magd|zofe|bäcker|koch|köchin|smutje/.test(role);
  const accessories=[
+ [/clown/,'<circle cx="50" cy="52" r="6" fill="#db4239"/><path d="M33 74L50 81L67 74V91L50 83L33 91Z" fill="#ffd461"/>'],
+ [/bühnenbild|restaurator|kunst|maskenbild/,'<ellipse cx="67" cy="84" rx="15" ry="11" fill="#ffe1a1"/><circle cx="59" cy="83" r="4" fill="#e24f42"/><circle cx="68" cy="79" r="4" fill="#398899"/><path d="M65 95L81 72" stroke="#67432e" stroke-width="4"/>'],
+ [/jongleur/,'<circle cx="38" cy="86" r="7" fill="#ff766b"/><circle cx="50" cy="79" r="7" fill="#ffdc72"/><circle cx="62" cy="86" r="7" fill="#73e8ce"/>'],
  [/fotograf/,'<rect x="34" y="75" width="32" height="19" rx="4" fill="#303941"/><circle cx="50" cy="84" r="7" fill="#9cc5d4" stroke="#151e25" stroke-width="3"/>'],
- [/butler|kellner|portier|barkeeper/,'<path d="M37 72L50 78L63 72V85L50 80L37 85Z" fill="#e7bc65"/>'],
- [/professor|lehrer|notar|anwält|buchhalter|sekretär/,'<rect x="56" y="77" width="21" height="19" rx="2" fill="#b88c4e"/><path d="M66 79V94" stroke="#fff1d2" stroke-width="2"/>'],
+ [/botschafter|pagin|page|butler|kellner|portier|barkeeper/,'<path d="M37 72L50 78L63 72V85L50 80L37 85Z" fill="#e7bc65"/>'],
+ [/professor|lehrer|praktikant|manager|kritiker|notar|anwält|buchhalter|sekretär/,'<rect x="56" y="77" width="21" height="19" rx="2" fill="#b88c4e"/><path d="M66 79V94" stroke="#fff1d2" stroke-width="2"/>'],
  [/gärtner|förster|jäger|bäuer|bauer|imker|kräuter/,'<path d="M67 95V76Q49 74 53 65Q65 65 67 79Q72 64 83 68Q83 79 67 83" fill="#8fc58b" stroke="#395c3d" stroke-width="2"/>'],
  [/kapitän|matrose|bootsmann|reeder|steuerfrau/,'<path d="M65 76V94M58 82H72M55 88Q65 101 75 88" stroke="#f1d184" stroke-width="3" fill="none"/><circle cx="65" cy="75" r="3" fill="none" stroke="#f1d184" stroke-width="2"/>'],
- [/pianist|sänger|tenor|barde|dirigent/,'<path d="M65 78V91M65 78L78 74V87" stroke="#f4d18a" stroke-width="3" fill="none"/><ellipse cx="61" cy="92" rx="5" ry="3" fill="#f4d18a"/><ellipse cx="74" cy="88" rx="5" ry="3" fill="#f4d18a"/>'],
+ [/diva|pianist|sänger|tenor|barde|dirigent/,'<path d="M65 78V91M65 78L78 74V87" stroke="#f4d18a" stroke-width="3" fill="none"/><ellipse cx="61" cy="92" rx="5" ry="3" fill="#f4d18a"/><ellipse cx="74" cy="88" rx="5" ry="3" fill="#f4d18a"/>'],
  [/graf|gräfin|baron|fürst|lord|burgherr/,'<path d="M62 78L66 86L75 86L68 92L70 99L62 95L54 99L56 92L49 86L58 86Z" fill="#e9bf65"/>'],
  [/techniker|ingenieur|schmied|hausmeister/,'<path d="M59 96L76 77M70 74L77 80L83 74" stroke="#c5d5da" stroke-width="5" stroke-linecap="round" fill="none"/>'],
  [/tierpfleger|tierärzt/,'<g fill="#e8b779"><circle cx="61" cy="79" r="3"/><circle cx="69" cy="76" r="3"/><circle cx="77" cy="79" r="3"/><ellipse cx="69" cy="88" rx="8" ry="6"/></g>']
  ];
  const accessory=accessories.find(([pattern])=>pattern.test(role))?.[1]||"";
- return '<svg class="portrait" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff" opacity=".22"/>'+(long?'<path d="M22 73Q10 10 50 12Q90 10 78 73Z" fill="'+hair+'"/>':'')+'<path d="M12 94Q20 67 50 67Q80 67 88 94Z" fill="'+(medical||apron?"#f7f3e8":shirt)+'"/><rect x="43" y="58" width="14" height="16" rx="5" fill="'+skin+'"/><ellipse cx="50" cy="44" rx="25" ry="29" fill="'+skin+'"/><path d="'+["M25 35Q20 8 50 12Q80 8 75 35Q52 20 25 35","M25 35Q18 12 50 12Q83 12 75 35L42 22Z","M25 33Q24 8 50 10Q78 8 75 33Q60 28 50 19Q38 30 25 33","M25 35Q20 17 35 13Q70 1 76 35L65 23L52 29L40 21Z"][style]+'" fill="'+hair+'"/><g fill="#302b2a"><circle cx="39" cy="45" r="2.8"/><circle cx="61" cy="45" r="2.8"/></g><path d="M43 58Q50 64 57 58" fill="none" stroke="#884f43" stroke-width="2.5" stroke-linecap="round"/>'+glasses+hat+(medical?'<path d="M35 72Q30 88 45 88Q60 88 60 72" fill="none" stroke="#47636c" stroke-width="3"/><circle cx="45" cy="90" r="4" fill="#47636c"/>':"")+accessory+'</svg>';
+ return '<svg class="portrait" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff" opacity=".22"/>'+(long?'<path d="M22 73Q10 10 50 12Q90 10 78 73Z" fill="'+hair+'"/>':'')+'<path d="M12 94Q20 67 50 67Q80 67 88 94Z" fill="'+(medical||apron?"#f7f3e8":shirt)+'"/><rect x="43" y="58" width="14" height="16" rx="5" fill="'+skin+'"/><ellipse cx="50" cy="44" rx="25" ry="29" fill="'+skin+'"/><path d="'+["M25 35Q20 8 50 12Q80 8 75 35Q52 20 25 35","M25 35Q18 12 50 12Q83 12 75 35L42 22Z","M25 33Q24 8 50 10Q78 8 75 33Q60 28 50 19Q38 30 25 33","M25 35Q20 17 35 13Q70 1 76 35L65 23L52 29L40 21Z"][style]+'" fill="'+hair+'"/><g fill="#302b2a"><circle cx="39" cy="45" r="3.6"/><circle cx="61" cy="45" r="3.6"/></g><g fill="#fff"><circle cx="40" cy="44" r="1.25"/><circle cx="62" cy="44" r="1.25"/></g><path d="M41 57Q50 67 59 57" fill="none" stroke="#612f30" stroke-width="2.5" stroke-linecap="round"/>'+glasses+hat+(medical?'<path d="M35 72Q30 88 45 88Q60 88 60 72" fill="none" stroke="#47636c" stroke-width="3"/><circle cx="45" cy="90" r="4" fill="#47636c"/>':"")+accessory+'</svg>';
 }
 
 let ci=0,S,timer=null,sel=-1,mark=false,H=[],lifted=false;
@@ -525,6 +551,11 @@ function addOnlineIdentityReset(c){
   };
 }
 function datenschutz(){
+  if(RM?.isolated){
+    const c=$("card");c.dataset.v="dsg";
+    c.innerHTML=`<h2>${L("Datenschutz")}</h2><p>Diese private Cloud-Vorschau speichert Fortschritt, Statistik und Einstellungen im Browser. Für den Zugriff ist eine Anmeldung beim Vorschau-Dienst erforderlich. Dabei fallen technische Verbindungsdaten an.</p><p>Das Testduell verwendet kein Firebase. Dein Gegenüber sieht deinen Spitznamen und Spielfortschritt. Der Server hält die Raumdaten im Arbeitsspeicher. Beim Verlassen oder nach rund zwei Minuten ohne Verbindung löscht er deinen Platz. Verlässt der Gastgeber den Raum, endet das Duell für beide.</p><div class="row"><button id="cl">${L("Schließen")}</button></div>`;
+    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);return;
+  }
   const c=$("card");c.dataset.v="dsg";
   if(LANG!=="de"&&TR.dsg){const gh=/github\.io$/.test(location.hostname);c.innerHTML=`<h2>${L("Datenschutz")}</h2><div class="imp">${TR.dsg.replace(/\{name\}/g,esc(IMP.name)).replace(/\{addr\}/g,esc(IMP.street+", "+IMP.city)).replace(/\{email\}/g,esc(IMP.email)).replace(/\{phone\}/g,esc(IMP.phone)).replace("{host}",gh?TR.dsgHost.gh:TR.dsgHost.nf)}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
     $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);addOnlineIdentityReset(c);addDeletionLink(c);c.scrollTop=0;return}
@@ -592,7 +623,7 @@ function checkAch(){const got=ls.get("tr-ach",{}),x=achState();let d=0;for(const
 function saveGame(){
   if(T||O.on||D.on||!S||S.solved||!CASES[ci])return;
   const id=cid(ci),all=ls.get("tr-save",{});
-  if(!S.pos.some(Boolean)&&!S.marks.size&&!S.errs&&!S.hints){if(all[id]){delete all[id];ls.set("tr-save",all)}return}
+  if(!$("clues").querySelector("li.off")&&!S.pos.some(Boolean)&&!S.marks.size&&!S.errs&&!S.hints){if(all[id]){delete all[id];ls.set("tr-save",all)}return}
   all[id]={p:S.pos,m:[...S.marks],e:S.errs,h:S.hints,s:Math.floor((Date.now()-S.t0)/1000),o:[...document.querySelectorAll("ol.clues li.off")].map(l=>+l.dataset.i),at:Date.now()};
   const ks=Object.keys(all).sort((a,b)=>all[b].at-all[a].at);for(const k of ks.slice(20))delete all[k];
   ls.set("tr-save",all);
@@ -617,7 +648,7 @@ function load(i,keep){
   }
   b.innerHTML=h;
   $("clues").innerHTML=cs.clues.map((c,j)=>`<li data-i="${j}"><span class="ct">${clueText(c,cs)}</span><button class="ck" aria-label="${L("Hinweis abhaken")}">✓</button></li>`).join("");hiJ=-1;
-  if(!T&&!O.on&&!D.on){const sv=ls.get("tr-save",{})[cid(i)];if(sv&&Array.isArray(sv.p)&&sv.p.length===N){S.pos=sv.p.map(p=>Array.isArray(p)&&p.length===2?[p[0]|0,p[1]|0]:null);S.marks=new Set(sv.m||[]);S.errs=sv.e|0;S.hints=sv.h|0;S.t0=Date.now()-(sv.s|0)*1000;for(const j of sv.o||[]){const li=$("clues").children[j];if(li)li.classList.add("off")}sel=S.pos.findIndex(p=>!p)}}
+  if(!T&&!O.on&&!D.on){const sv=ls.get("tr-save",{})[cid(i)];if(sv&&Array.isArray(sv.p)&&sv.p.length===N){S.pos=sv.p.map(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isInteger(v)&&v>=0&&v<N)?p:null);S.marks=new Set(Array.isArray(sv.m)?sv.m:[]);S.errs=sv.e|0;S.hints=sv.h|0;S.t0=Date.now()-(sv.s|0)*1000;for(const j of Array.isArray(sv.o)?sv.o:[]){const li=$("clues").children[j];if(li)li.classList.add("off")}sel=S.pos.findIndex(p=>!p)}}
   renderBar(i);
   render();
   clearInterval(timer);timer=setInterval(tick,1000);tick();
@@ -633,6 +664,8 @@ function render(){
   S.pos.forEach(p=>{if(p){rows[p[0]]=(rows[p[0]]||0)+1;cols[p[1]]=(cols[p[1]]||0)+1}});
   for(const el of $("board").children){
     const r=+el.dataset.r,c=+el.dataset.c,k=S.pos.findIndex(p=>p&&p[0]===r&&p[1]===c);
+    el.dataset.label??=el.getAttribute("aria-label");
+    el.setAttribute("aria-label",el.dataset.label+(k>=0?", "+cs.people[k]:S.marks.has(r+","+c)?", ✕":""));
     el.querySelector(".slot").innerHTML=k>=0?`<span class="tok ${k===0?"v":""}" style="background:${PCOL[k]}">${portrait(cs,k)}</span>`:(S.marks.has(r+","+c)?'<span class="x">✕</span>':"");
     el.classList.toggle("clash",k>=0&&(rows[r]>1||cols[c]>1));
     el.classList.toggle("busy",k<0&&(rows[r]>0||cols[c]>0));
@@ -666,7 +699,7 @@ $("board").addEventListener("click",e=>{if(hiJ>=0)clearHi();
   sel=T?-1:S.pos.findIndex(p=>!p);fx("place");
   render();check();
 });
-$("tray").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=+b.dataset.p;sel=sel===k?-1:k;mark=false;$("mark").setAttribute("aria-pressed","false");render()});
+$("tray").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||S.solved)return;const k=+b.dataset.p;sel=sel===k?-1:k;mark=false;$("mark").setAttribute("aria-pressed","false");render()});
 let hiJ=-1;
 function clearHi(){hiJ=-1;for(const e of document.querySelectorAll(".hint"))e.classList.remove("hint");for(const e of document.querySelectorAll("ol.clues li.sel"))e.classList.remove("sel")}
 function hiClue(j){
@@ -711,7 +744,7 @@ $("fx").addEventListener("click",()=>{FX.on=!FX.on;ls.set("tr-fx",FX.on);fxUi();
 fxUi();
 $("pick").addEventListener("click",()=>{if(O.on){lobby();return}pickLv=null;picker()});
 $("mark").addEventListener("click",()=>{mark=!mark;sel=-1;$("mark").setAttribute("aria-pressed",String(mark));render()});
-$("reset").addEventListener("click",()=>{if(O.on){if(!S.solved){snap();lifted=false;S.pos=S.pos.map(()=>null);S.marks.clear();sel=0;render()}return}load(ci,D.on)});
+$("reset").addEventListener("click",()=>{if(O.on){if(!S.solved){snap();lifted=false;S.pos=S.pos.map(()=>null);S.marks.clear();sel=0;render()}return}if(!D.on&&!T)clearSave();load(ci,D.on)});
 $("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.m==="o"){if(O.on)lobby();else onlineStart();return}
   if(O.on)onlineLeave();
@@ -735,7 +768,7 @@ $("hint").addEventListener("click",async()=>{
   const k=cs.people.findIndex((_,j)=>!S.pos[j]||S.pos[j][0]!==cs.sol[j][0]||S.pos[j][1]!==cs.sol[j][1]);
   if(k<0)return;
   const [r,c]=cs.sol[k];snap();lifted=false;const other=S.pos.findIndex(p=>p&&p[0]===r&&p[1]===c);if(other>=0)S.pos[other]=null;
-  S.pos[k]=[r,c];S.hints++;fx("hint");sel=S.pos.findIndex(p=>!p);render();hintLabel();check();
+  S.pos[k]=[r,c];S.marks.delete(r+","+c);S.hints++;fx("hint");sel=S.pos.findIndex(p=>!p);render();hintLabel();check();
 });
 
 function accuse(){
@@ -756,7 +789,7 @@ $("card").addEventListener("click",e=>{
     const isDaily=ci===daily,isToday=isDaily&&(!dailyDate||dstr(dailyDate)===today());if(isToday)bumpStreak();recordStat(cs.level,s,S.errs,S.hints);const stars=starsFor(S.errs,S.hints);giveStars(cid(ci),stars);clearSave();saveDone();renderBar(ci);checkAch();
     const txt=`Mordgrund · ${isDaily?L("Fall des Tages")+" "+(dailyDate||new Date()).toLocaleDateString(LOC()):label(ci)}\n${"⭐".repeat(stars)}${"▫️".repeat(3-stars)} ⏱ ${fmt(s)} · ${L("{0} Fehler",S.errs)} · ${L("{0} Tipps",S.hints)}${isToday&&streak()>1?"\n🔥 "+L("{0} Tage Serie",streak()):""}`;
     const mrd=cs.people[cs.murderer],rin=ROOMIN[cs.roomNames[cs.rooms[cs.sol[0][0]][cs.sol[0][1]]]];
-    $("card").innerHTML=`<div class="case-stamp">${({"de":["FALL GELÖST","Zeit","Fehler","Tipps"],"en":["CASE SOLVED","Time","Mistakes","Hints"],"es":["CASO RESUELTO","Tiempo","Errores","Pistas"],"fr":["AFFAIRE RÉSOLUE","Temps","Erreurs","Indices"],"it":["CASO RISOLTO","Tempo","Errori","Aiuti"],"nl":["ZAAK OPGELOST","Tijd","Fouten","Hints"],"pl":["SPRAWA ROZWIĄZANA","Czas","Błędy","Podpowiedzi"],"pt":["CASO RESOLVIDO","Tempo","Erros","Dicas"],"tr":["VAKA ÇÖZÜLDÜ","Süre","Hata","İpucu"],"zh":["案件已破","用时","错误","提示"]})[LANG]?.[0]||"CASE SOLVED"}</div><h2>${L("{0} war es!",short(mrd))}</h2><div class="stars victory-stars" aria-label="${L("{0} von 3 Sternen",stars)}">${"★".repeat(stars)}<span>${"★".repeat(3-stars)}</span></div><p style="color:var(--dim);font-size:13px;text-align:center;margin-top:0">${stars===3?L("Perfekt: ohne Fehler und Tipps!"):stars===2?L("Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne."):L("Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne.")}</p><p>${femP(cs,cs.murderer)?L("{0} war als Einzige mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin):L("{0} war als Einziger mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin)}</p><div class="victory-metrics">${(()=>{const t=({"de":["FALL GELÖST","Zeit","Fehler","Tipps"],"en":["CASE SOLVED","Time","Mistakes","Hints"],"es":["CASO RESUELTO","Tiempo","Errores","Pistas"],"fr":["AFFAIRE RÉSOLUE","Temps","Erreurs","Indices"],"it":["CASO RISOLTO","Tempo","Errori","Aiuti"],"nl":["ZAAK OPGELOST","Tijd","Fouten","Hints"],"pl":["SPRAWA ROZWIĄZANA","Czas","Błędy","Podpowiedzi"],"pt":["CASO RESOLVIDO","Tempo","Erros","Dicas"],"tr":["VAKA ÇÖZÜLDÜ","Süre","Hata","İpucu"],"zh":["案件已破","用时","错误","提示"]})[LANG]||["CASE SOLVED","Time","Mistakes","Hints"];return [[t[1],Math.floor(s/60)+":"+String(s%60).padStart(2,"0")],[t[2],S.errs],[t[3],S.hints]].map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join("")})()}</div><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}<button class="g" id="cl">${L("Schließen")}</button></div>`;
+    $("card").innerHTML=`<div class="case-stamp">${({"de":["FALL GELÖST","Zeit","Fehler","Tipps"],"en":["CASE SOLVED","Time","Mistakes","Hints"],"es":["CASO RESUELTO","Tiempo","Errores","Pistas"],"fr":["AFFAIRE RÉSOLUE","Temps","Erreurs","Indices"],"it":["CASO RISOLTO","Tempo","Errori","Aiuti"],"nl":["ZAAK OPGELOST","Tijd","Fouten","Hints"],"pl":["SPRAWA ROZWIĄZANA","Czas","Błędy","Podpowiedzi"],"pt":["CASO RESOLVIDO","Tempo","Erros","Dicas"],"tr":["VAKA ÇÖZÜLDÜ","Süre","Hata","İpucu"],"zh":["案件已破","用时","错误","提示"]})[LANG]?.[0]||"CASE SOLVED"}</div><h2>${L("{0} war es!",short(mrd))}</h2><div class="stars victory-stars" aria-label="${L("{0} von 3 Sternen",stars)}">${Array.from({length:stars},(_,i)=>`<b style="--i:${i}">★</b>`).join("")}<span>${"★".repeat(3-stars)}</span></div><p style="color:var(--dim);font-size:13px;text-align:center;margin-top:0">${stars===3?L("Perfekt: ohne Fehler und Tipps!"):stars===2?L("Sehr gut! Ohne Fehler und Tipps gibt es 3 Sterne."):L("Gelöst! Mit weniger Fehlern und Tipps gibt es mehr Sterne.")}</p><p>${femP(cs,cs.murderer)?L("{0} war als Einzige mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin):L("{0} war als Einziger mit {1} {2}. Fall gelöst.",mrd,cs.people[0],rin)}</p><div class="victory-metrics">${(()=>{const t=({"de":["FALL GELÖST","Zeit","Fehler","Tipps"],"en":["CASE SOLVED","Time","Mistakes","Hints"],"es":["CASO RESUELTO","Tiempo","Errores","Pistas"],"fr":["AFFAIRE RÉSOLUE","Temps","Erreurs","Indices"],"it":["CASO RISOLTO","Tempo","Errori","Aiuti"],"nl":["ZAAK OPGELOST","Tijd","Fouten","Hints"],"pl":["SPRAWA ROZWIĄZANA","Czas","Błędy","Podpowiedzi"],"pt":["CASO RESOLVIDO","Tempo","Erros","Dicas"],"tr":["VAKA ÇÖZÜLDÜ","Süre","Hata","İpucu"],"zh":["案件已破","用时","错误","提示"]})[LANG]||["CASE SOLVED","Time","Mistakes","Hints"];return [[t[1],Math.floor(s/60)+":"+String(s%60).padStart(2,"0")],[t[2],S.errs],[t[3],S.hints]].map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join("")})()}</div><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}<button class="g" id="cl">${L("Schließen")}</button></div>`;
     $("sh").textContent=txt;
     $("cp").onclick=()=>shareText(txt,$("cp"));
     const go=f=>()=>{if(isDaily){f();return}afterSolve(f)};
@@ -831,7 +864,7 @@ function onlineStart(){
   $("ov").classList.add("on");$("on").focus();
   $("cl").onclick=()=>$("ov").classList.remove("on");$("dsg2").onclick=datenschutz;
   $("mk").onclick=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";let c="";if(!globalThis.crypto?.getRandomValues){$("om").textContent=L("Verbindung fehlgeschlagen. Versuch es gleich noch einmal.");return}while(c.length<8){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<256-(256%a.length))c+=a[b%a.length]}onlineJoin(c,"h")};
-  $("jn").onclick=()=>{const c=$("oc").value.trim().toLowerCase();if(!/^(?:[a-z0-9]{4}|[a-z0-9]{8})$/.test(c)){$("om").textContent=L("Der Code hat 4 Zeichen.").replace("4","4 / 8");return}onlineJoin(c,"g")};
+  $("jn").onclick=()=>{const c=$("oc").value.trim().toLowerCase();if(!/^[a-z0-9]{8}$/.test(c)){$("om").textContent=L("Der Code hat 4 Zeichen.").replace("4","8");return}onlineJoin(c,"g")};
 }
 let joiningOnline=false;
 async function onlineJoin(code,role){
@@ -888,7 +921,7 @@ function startRound(k,rd){
   const c=$("card");c.dataset.v="count";let n=3;
   const draw=()=>{c.innerHTML=`<h2>${esc(CASES[k].title)}</h2><p>${L("Gleich geht's los. Wer zuerst den Mörder findet, liegt vorn.")}</p><div class="big">${n}</div>`};
   draw();$("ov").classList.add("on");
-  const iv=setInterval(()=>{n--;if(n>0){draw();return}clearInterval(iv);if(O.rd!==rd)return;$("ov").classList.remove("on");c.dataset.v="";S.solved=false;S.t0=Date.now();timer=setInterval(tick,1000);tick()},1000);
+  const roundRoom=O.room;const iv=setInterval(()=>{if(!O.on||O.room!==roundRoom||O.rd!==rd){clearInterval(iv);return}n--;if(n>0){draw();return}clearInterval(iv);$("ov").classList.remove("on");c.dataset.v="";S.solved=false;S.t0=Date.now();timer=setInterval(tick,1000);tick()},1000);
 }
 function onlineFinish(s){
   const sc=s+20*S.errs+45*S.hints;O.fin={s,e:S.errs,h:S.hints,sc};

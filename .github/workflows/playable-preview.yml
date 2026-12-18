@@ -15,20 +15,27 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-audit --no-fund playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: |
           mkdir preview
-          cp index.html cases.json lang-*.json manifest.webmanifest icon-*.png sorunolf.png datenschutz.html datenloeschung.html rechtliches.html preview/
+          cp index.html cases.json lang-*.json manifest.webmanifest icon-*.png maskable-512.png sorunolf.png datenschutz.html datenloeschung.html rechtliches.html preview/
           python - <<'PY'
           from pathlib import Path
           p=Path('preview/index.html')
           s=p.read_text()
+          s=s.replace('<button data-m="o"','<button hidden disabled data-m="o"')
           s=s.replace('async function initFB(){','async function initFB(){throw new Error("Online disabled in isolated preview");')
-          s=s.replace('serviceWorker.register("sw.js")','Promise.resolve()')
+          s=s.replace('navigator.serviceWorker.register("sw.js")','Promise.resolve()')
           p.write_text(s)
           PY
           python -m http.server 8765 --bind 127.0.0.1 --directory preview > /tmp/preview.log 2>&1 &
           node tests/browser-preview.mjs
+          PORT=8766 node isolated/server.mjs &
+          export TEST_URL=http://127.0.0.1:8766/
+          curl --retry 5 --retry-connrefused -fsS "$TEST_URL" -o /dev/null
+          node tests/preview-access.mjs
+          node tests/browser-preview.mjs
+          node tests/mobile-duel.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: mordgrund-playable-preview
