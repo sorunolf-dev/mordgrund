@@ -798,10 +798,14 @@ function lobby(){
   const players=`<div class="res"><div><span><b>${esc(O.name)}</b><small>${L("du")}${O.role==="h"?" · "+L("Gastgeber"):""}</small></span></div>${o?`<div><span><b>${esc(o.nm)}</b><small>${L("Gegner")}</small></span></div>`:`<div><span><small>${L("Warte auf Gegner …")}</small></span></div>`}</div>`;
   const ctrl=O.role==="h"?`<label for="oc2">${L("Fall")}</label><select id="oc2"><option value="cur" ${prev==="cur"?"selected":""}>${L("Aktueller Fall: {0}",esc(label(ci)))}</option>${LVS.map(x=>`<option value="${x}" ${prev===x?"selected":""}>${L("Zufälliger Fall: {0}",L(x))}</option>`).join("")}</select><div class="row"><button id="st" ${o?"":"disabled"}>${o?L("Duell starten"):L("Warte auf Gegner")}</button><button class="g" id="lv">${L("Verlassen")}</button><button class="g" id="cl">${L("Schließen")}</button></div>`
     :`<p>${L("Der Gastgeber wählt den Fall und startet das Duell.")}</p><div class="row"><button class="g" id="lv">${L("Verlassen")}</button><button class="g" id="cl">${L("Schließen")}</button></div>`;
-  c.innerHTML=`<h2>${L("Online-Duell")}</h2>${O.role==="h"?`<p>${L("Schick deinem Gegner diesen Code:")}</p><div class="code">${O.code.toUpperCase()}</div>`:`<p>Code ${O.code.toUpperCase()}</p>`}${players}${ctrl}`;
+  c.innerHTML=`<h2>${L("Online-Duell")}</h2>${O.role==="h"?`<p>${L("Schick deinem Gegner diesen Code:")}</p><div class="code" style="user-select:all">${O.code.toUpperCase()}</div><div class="row"><button id="copyDuel" class="g">⧉ ${L("Code kopieren")}</button><button id="shareDuel" class="g">↗ ${L("Einladung teilen")}</button></div><p id="inviteStatus" role="status" aria-live="polite"></p>`:`<p>Code ${O.code.toUpperCase()}</p>`}${players}${ctrl}`;
   $("ov").classList.add("on");
   $("lv").onclick=()=>{onlineLeave();$("ov").classList.remove("on");load(ci)};
   $("cl").onclick=()=>$("ov").classList.remove("on");
+  const copy=$("copyDuel"),share=$("shareDuel");
+  const copyCode=async()=>{try{await navigator.clipboard.writeText(O.code.toUpperCase());if($("inviteStatus"))$("inviteStatus").textContent=L("Kopiert – jetzt einfügen")}catch(e){if($("inviteStatus"))$("inviteStatus").textContent=L("Bitte von Hand kopieren")}};
+  if(copy)copy.onclick=copyCode;
+  if(share){if(typeof navigator.share!=="function")share.style.display="none";share.onclick=async()=>{try{await navigator.share({title:"Mordgrund",text:"Mordgrund · "+L("Online-Duell")+" · "+O.code.toUpperCase()});if($("inviteStatus"))$("inviteStatus").textContent=L("Geteilt")}catch(e){if(e?.name!=="AbortError")await copyCode()}}}
   const st=$("st");if(st)st.onclick=()=>{const v=$("oc2").value,L=v==="cur"?[ci]:listOf(v);startRound(L[Math.floor(Math.random()*L.length)],O.rd+1)};
 }
 function startRound(k,rd){
