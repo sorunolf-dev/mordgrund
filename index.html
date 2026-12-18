@@ -874,8 +874,15 @@ function result(){ls.set("tr-duel",true);setTimeout(checkAch,500);
   c.innerHTML=`<h2>${head}</h2><p>${L("Der Täter war {0}.",esc(cs.people[cs.murderer]))}</p><div class="res">${[a,b].map((r,k)=>`<div class="${k===w?"win":""}"><span><b>${esc(names[k])}</b><small>${esc(line(r))}</small></span><b>${r.sc}</b></div>`).join("")}</div><div class="share" id="sh"></div><div class="row"><button id="cp">${L("Ergebnis teilen")}</button>${O.role==="h"?`<button id="rv">${L("Revanche")}</button>${nextIdx(ci)!==null?`<button id="nx">${L("Nächster Fall")}</button>`:""}`:""}<button class="g" id="lv">${L("Verlassen")}</button></div>${O.role==="g"?`<p>${L("Der Gastgeber kann eine Revanche starten.")}</p>`:""}`;
   $("sh").textContent=txt;$("ov").classList.add("on");
   $("cp").onclick=()=>shareText(txt,$("cp"));
-  const rv=$("rv");if(rv)rv.onclick=()=>startRound(ci,O.rd+1);
-  const nx=$("nx");if(nx)nx.onclick=()=>startRound(nextIdx(ci),O.rd+1);
+  const rv=$("rv");if(rv)rv.onclick=()=>{
+    if(!O.on||!oppInfo()||O.shown!==O.rd)return;
+    const same=listOf(CASES[ci].level).filter(k=>k!==ci);
+    const pool=same.length?same:CASES.map((_,k)=>k).filter(k=>k!==ci);
+    if(!pool.length)return;
+    rv.disabled=true;
+    startRound(pool[Math.floor(Math.random()*pool.length)],O.rd+1);
+  };
+  const nx=$("nx");if(nx)nx.onclick=()=>{if(!O.on||!oppInfo()||O.shown!==O.rd)return;const k=nextIdx(ci);if(k===null)return;nx.disabled=true;startRound(k,O.rd+1)};
   $("lv").onclick=()=>{onlineLeave();$("ov").classList.remove("on");load(ci)};
 }
 function onlineLeave(){if(O.offPeers)O.offPeers();if(O.room)O.room.leave().catch(()=>{});Object.assign(O,{on:false,room:null,opp:null,fin:null,offPeers:null});showTurn()}
