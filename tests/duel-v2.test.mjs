@@ -56,3 +56,14 @@ test('closed room rejects new peer subscriptions',async()=>{
  await r.leave();
  assert.throws(()=>r.onPeers(()=>{}),/Room closed/);
 });
+
+test('connection changes are reported and ignored after leave',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host'});
+ const ref=f.db.ref(),states=[];let cb;
+ ref.on=(event,listener)=>{cb=listener;return listener};
+ r.onConnection(v=>states.push(v));
+ cb({val:()=>true});cb({val:()=>false});
+ await r.leave();cb({val:()=>true});
+ assert.deepEqual(states,[true,false]);
+ assert.throws(()=>r.onConnection(()=>{}),/Room closed/);
+});
