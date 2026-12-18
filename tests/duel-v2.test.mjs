@@ -29,3 +29,19 @@ test('leave drains writes and rejects later patches',async()=>{
  await r.leave();await settled;
  assert.equal(f.value,null);await assert.rejects(r.presence({e:2}),/Room closed/);
 });
+
+test('concurrent leave calls remove the slot only once',async()=>{
+ const f=fake(),r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host'});
+ await Promise.all([r.leave(),r.leave(),r.leave()]);
+ assert.equal(f.writes.filter(x=>x===null).length,1);
+});
+test('old unsubscribe does not detach newer listener',async()=>{
+ const f=fake(),ref=f.db.ref(),removed=[];
+ ref.off=(event,cb)=>removed.push(cb);
+ const r=await joinDuelV2(f.db,'uid','abcdefgh','h',{nm:'Host'});
+ const old=r.onPeers(()=>{}),next=r.onPeers(()=>{});
+ old();next();
+ assert.equal(removed.length,3);
+ assert.equal(removed[0],removed[1]);
+ assert.notEqual(removed[1],removed[2]);
+});
