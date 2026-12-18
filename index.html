@@ -485,13 +485,14 @@ function addPrivacyReset(c){
   const t=words[LANG]||words.en,button=document.createElement("button"),status=document.createElement("p");
   button.className="g";button.textContent=t[0];status.setAttribute("role","status");
   c.querySelector(".row").prepend(button);c.append(status);
-  button.onclick=()=>{
-    if(!window.confirm(t[1]))return;
-    if(O.on)onlineLeave();
+  button.onclick=async()=>{
+    if(deletingOnlineIdentity||joiningOnline||!window.confirm(t[1]))return;
+    button.disabled=true;
     try{
+      if(O.room){await O.room.leave();if(O.offPeers)O.offPeers();Object.assign(O,{on:false,room:null,opp:null,fin:null,offPeers:null});showTurn()}
       for(const key of ["tr-lang","tr-done2","tr-done","tr-adfree","tr-hints","tr-bank","tr-streak","tr-shield","tr-beststreak","tr-fx","tr-stats","tr-ach","tr-stars","tr-tut","tr-duel","tr-save","tr-music"])localStorage.removeItem(key);
       location.reload();
-    }catch(e){status.textContent=t[2]}
+    }catch(e){status.textContent=t[2]}finally{button.disabled=false}
   };
 }
 let deletingOnlineIdentity=false;
