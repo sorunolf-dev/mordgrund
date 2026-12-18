@@ -19,6 +19,7 @@ h1,h2,.type{font-family:"Special Elite","Courier New",monospace;font-weight:400}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.portrait{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none}.chip i{width:38px;height:38px;flex-shrink:0;overflow:hidden}.tok{overflow:hidden}.tok .portrait{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -300,6 +301,18 @@ const short=n=>n.split(" ").pop();
 const FEMR=new Set(["Zimmermädchen","Zofe","Nichte","Witwe","Diva","Magd","Stewardess","Tochter","Reisende"]);
 const fem=n=>{const r=n.split(" ").slice(0,-1).join(" ");return FEMR.has(r)||/(in|frau)$/.test(r)||(["Star","Wache"].includes(r)&&/a$|e$/.test(short(n)))};
 const ini=n=>short(n)[0];
+/* Original Mordgrund vector portraits; stable across translations and devices. */
+function portrait(cs,k){
+ const n=(cs._de||cs.people)[k],role=n.split(" ").slice(0,-1).join(" ").toLowerCase();
+ let h=2166136261;for(const c of n)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+ const pick=(a,b)=>a[(h>>>b)%a.length],skin=pick(["#f3d0b1","#e9bc96","#dca77e","#f5dbc5","#c98e65","#a96f50","#80513d","#b98260"],0),hair=pick(["#49352b","#805338","#b88b49","#303037","#777477","#b55d39"],5),shirt=pick(["#426e73","#52698a","#82634b","#77628c","#527b55"],10);
+ const long=fem(n),style=(h>>>15)%4;
+ const hat=/jäger|förster|gärtner/.test(role)?'<path d="M22 29L30 12H65L77 29Z" fill="#59734a"/><path d="M14 30H85" stroke="#394e32" stroke-width="6"/>':/bäcker|koch/.test(role)?'<path d="M29 30V17Q12 4 33 4Q48 -3 56 5Q83 -1 78 19L72 30Z" fill="#fff9ed" stroke="#c9bfb1"/>':/detektiv/.test(role)?'<path d="M25 29L34 9H66L75 29Z" fill="#92704d"/><path d="M16 30H84" stroke="#594432" stroke-width="6"/>':"";
+ const glasses=/lehrer|professor/.test(role)||(h>>>20)%5===0?'<g fill="none" stroke="#423b39" stroke-width="2.5"><rect x="29" y="39" width="18" height="13" rx="4"/><rect x="53" y="39" width="18" height="13" rx="4"/><path d="M47 45H53"/></g>':"";
+ const medical=/arzt|ärzt|mediz/.test(role),apron=/hausmädchen|bäcker|koch/.test(role);
+ return '<svg class="portrait" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff" opacity=".22"/>'+(long?'<path d="M22 73Q10 10 50 12Q90 10 78 73Z" fill="'+hair+'"/>':'')+'<path d="M12 94Q20 67 50 67Q80 67 88 94Z" fill="'+(medical||apron?"#f7f3e8":shirt)+'"/><rect x="43" y="58" width="14" height="16" rx="5" fill="'+skin+'"/><ellipse cx="50" cy="44" rx="25" ry="29" fill="'+skin+'"/><path d="'+["M25 35Q20 8 50 12Q80 8 75 35Q52 20 25 35","M25 35Q18 12 50 12Q83 12 75 35L42 22Z","M25 33Q24 8 50 10Q78 8 75 33Q60 28 50 19Q38 30 25 33","M25 35Q20 17 35 13Q70 1 76 35L65 23L52 29L40 21Z"][style]+'" fill="'+hair+'"/><g fill="#302b2a"><circle cx="39" cy="45" r="2.8"/><circle cx="61" cy="45" r="2.8"/></g><path d="M43 58Q50 64 57 58" fill="none" stroke="#884f43" stroke-width="2.5" stroke-linecap="round"/>'+glasses+hat+(medical?'<path d="M35 72Q30 88 45 88Q60 88 60 72" fill="none" stroke="#47636c" stroke-width="3"/><circle cx="45" cy="90" r="4" fill="#47636c"/>':"")+'</svg>';
+}
+
 let ci=0,S,timer=null,sel=-1,mark=false,H=[],lifted=false;
 function snap(){H.push({pos:S.pos.map(p=>p&&[p[0],p[1]]),marks:[...S.marks]});if(H.length>300)H.shift()}
 function undo(){if(S.solved||!H.length)return;fx("lift");const h=H.pop();S.pos=h.pos;S.marks=new Set(h.marks);lifted=false;sel=S.pos.findIndex(p=>!p);render()}
@@ -536,12 +549,12 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 
 function render(){
   const cs=CASES[ci],N=cs.rooms.length;
-  $("tray").innerHTML=cs.people.map((n,k)=>`<button class="chip ${S.pos[k]?"placed":""}" aria-pressed="${sel===k}" data-p="${k}"><i style="background:${PCOL[k]}">${ini(n)}</i>${k===0?n+" ("+L("Opfer")+")":n}</button>`).join("");
+  $("tray").innerHTML=cs.people.map((n,k)=>`<button class="chip ${S.pos[k]?"placed":""}" aria-pressed="${sel===k}" data-p="${k}"><i style="background:${PCOL[k]}">${portrait(cs,k)}</i>${k===0?n+" ("+L("Opfer")+")":n}</button>`).join("");
   const rows={},cols={};
   S.pos.forEach(p=>{if(p){rows[p[0]]=(rows[p[0]]||0)+1;cols[p[1]]=(cols[p[1]]||0)+1}});
   for(const el of $("board").children){
     const r=+el.dataset.r,c=+el.dataset.c,k=S.pos.findIndex(p=>p&&p[0]===r&&p[1]===c);
-    el.querySelector(".slot").innerHTML=k>=0?`<span class="tok ${k===0?"v":""}" style="background:${PCOL[k]}">${ini(cs.people[k])}</span>`:(S.marks.has(r+","+c)?'<span class="x">✕</span>':"");
+    el.querySelector(".slot").innerHTML=k>=0?`<span class="tok ${k===0?"v":""}" style="background:${PCOL[k]}">${portrait(cs,k)}</span>`:(S.marks.has(r+","+c)?'<span class="x">✕</span>':"");
     el.classList.toggle("clash",k>=0&&(rows[r]>1||cols[c]>1));
     el.classList.toggle("busy",k<0&&(rows[r]>0||cols[c]>0));
     el.classList.remove("bad");
