@@ -8,6 +8,8 @@ export async function joinDuelV2(db, uid, code, role, initial) {
   const slot = room.child(role);
   let closed = false, listener = null, presence = {...initial, role};
   let pending = Promise.resolve(), leaving = null;
+  const connection = db.ref('.info/connected');
+  let connectionListener = null;
   const enqueue = task => { const result = pending.then(task); pending = result.catch(()=>{}); return result; };
   // Rules enforce ownership atomically on the server. No pre-admission read.
   await slot.set({uid, presence});
@@ -17,7 +19,15 @@ export async function joinDuelV2(db, uid, code, role, initial) {
     await slot.remove().catch(()=>{});
     throw error;
   }
+  // Report connectivity without silently reclaiming a potentially reassigned slot.
   return {
+    onConnection(callback) {
+      if(closed)throw new Error("Room closed");
+      if(connectionListener)connection.off("value",connectionListener);
+      const subscribed=connection.on("value",snapshot=>{if(!closed)callback(snapshot.val()===true)});
+      connectionListener=subscribed;
+      return ()=>{connection.off("value",subscribed);if(connectionListener===subscribed)connectionListener=null};
+    },
     async presence(patch) {
       if (closed) throw new Error("Room closed");
       return enqueue(async()=>{
@@ -44,6 +54,8 @@ export async function joinDuelV2(db, uid, code, role, initial) {
     leave() {
       if(leaving)return leaving;
       closed=true;
+      if(connectionListener)connection.off("value",connectionListener);
+      connectionListener=null;
       if(listener)room.off("value",listener);
       listener=null;
       leaving=(async()=>{
