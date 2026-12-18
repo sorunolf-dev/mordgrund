@@ -458,10 +458,25 @@ function impressum(){
   $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");
 }
 /* Datenschutzerklärung */
+/* Local reset intentionally leaves other websites and Firebase accounts untouched. */
+function addPrivacyReset(c){
+  const words={de:["Lokale Spieldaten löschen","Alle lokalen Fortschritte, Statistiken und Einstellungen von Mordgrund löschen? Das kann nicht rückgängig gemacht werden. Die Firebase-Nutzerkennung wird dabei nicht gelöscht.","Lokale Daten konnten nicht vollständig gelöscht werden."],en:["Delete local game data","Delete all local Mordgrund progress, statistics and settings? This cannot be undone. Your Firebase user ID will not be deleted.","Some local data could not be deleted."]};
+  const t=words[LANG]||words.en,button=document.createElement("button"),status=document.createElement("p");
+  button.className="g";button.textContent=t[0];status.setAttribute("role","status");
+  c.querySelector(".row").prepend(button);c.append(status);
+  button.onclick=()=>{
+    if(!window.confirm(t[1]))return;
+    if(O.on)onlineLeave();
+    try{
+      for(const key of ["tr-lang","tr-done2","tr-done","tr-adfree","tr-hints","tr-bank","tr-streak","tr-shield","tr-beststreak","tr-fx","tr-stats","tr-ach","tr-stars","tr-tut","tr-duel","tr-save","tr-music"])localStorage.removeItem(key);
+      location.reload();
+    }catch(e){status.textContent=t[2]}
+  };
+}
 function datenschutz(){
   const c=$("card");c.dataset.v="dsg";
   if(LANG!=="de"&&TR.dsg){const gh=/github\.io$/.test(location.hostname);c.innerHTML=`<h2>${L("Datenschutz")}</h2><div class="imp">${TR.dsg.replace(/\{name\}/g,esc(IMP.name)).replace(/\{addr\}/g,esc(IMP.street+", "+IMP.city)).replace(/\{email\}/g,esc(IMP.email)).replace(/\{phone\}/g,esc(IMP.phone)).replace("{host}",gh?TR.dsgHost.gh:TR.dsgHost.nf)}</div><div class="row"><button class="g" id="cl">${L("Schließen")}</button></div>`;
-    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");c.scrollTop=0;return}
+    $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);c.scrollTop=0;return}
   c.innerHTML=`<h2>Datenschutz</h2><div class="imp">
 <p>Stand: Dezember 2026</p>
 <h3>1. Verantwortliche</h3>
@@ -488,7 +503,7 @@ ${/github\.io$/.test(location.hostname)?`<p>Die Webseite wird über GitHub Pages
 <h3>9. Sonstiges</h3>
 <p>Du bist nicht verpflichtet, Daten bereitzustellen; ohne Online-Duell werden keine Spieldaten übertragen. Es findet keine automatisierte Entscheidungsfindung oder Profilbildung statt. Werbung und Käufe sind auf dieser Webseite nicht aktiv; kommen sie in einer App hinzu, wird diese Erklärung ergänzt.</p>
 </div><div class="row"><button class="g" id="cl">Schließen</button></div>`;
-  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");c.scrollTop=0;
+  $("ov").classList.add("on");$("cl").onclick=()=>$("ov").classList.remove("on");addPrivacyReset(c);c.scrollTop=0;
 }
 /* Teilen: am Handy das Teilen-Menü, sonst Kopieren */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1";
