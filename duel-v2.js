@@ -6,6 +6,8 @@ export async function joinDuelV2(db, uid, code, role, initial) {
   const room = db.ref("duels_v2/" + code);
   const slot = room.child(role);
   let closed = false, listener = null, presence = {...initial, role};
+  let pending = Promise.resolve();
+  const enqueue = task => { const result = pending.then(task); pending = result.catch(()=>{}); return result; };
   // Rules enforce ownership atomically on the server. No pre-admission read.
   await slot.set({uid, presence});
   try {
@@ -17,10 +19,13 @@ export async function joinDuelV2(db, uid, code, role, initial) {
   return {
     async presence(patch) {
       if (closed) throw new Error("Room closed");
+      return enqueue(async()=>{
+      if (closed) throw new Error("Room closed");
       const next = {...presence,...patch,role};
       for (const key of Object.keys(next)) if (next[key] === null) delete next[key];
       await slot.set({uid,presence:next});
       presence = next;
+      });
     },
     onPeers(callback, onError) {
       if (listener) room.off("value",listener);
@@ -37,6 +42,7 @@ export async function joinDuelV2(db, uid, code, role, initial) {
       closed=true;
       if(listener)room.off("value",listener);
       listener=null;
+      await pending;
       await slot.remove();
       await slot.onDisconnect().cancel();
     }
