@@ -1,0 +1,1 @@
+RC7 source snapshot. Debug ID de.mordgrund.app.rc7test. Reassemble with cat android-build-source/part-* > rc7.zip. No Play release.
