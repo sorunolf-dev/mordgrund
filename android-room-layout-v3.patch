@@ -1,0 +1,355 @@
+--- a/android/app/src/main/assets/game/index.html
++++ b/android/app/src/main/assets/game/index.html
+@@ -100,7 +100,6 @@
+ .cell.bt{border-top:3px solid var(--wall)}.cell.bb{border-bottom:3px solid var(--wall)}.cell.bl{border-left:3px solid var(--wall)}.cell.br{border-right:3px solid var(--wall)}
+ .cell svg.it{width:86%;height:86%;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.3))}
+ .cell.block svg.it{width:90%;height:90%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+-.cell .rl{position:absolute;top:2px;left:4px;z-index:2;white-space:nowrap;background:rgba(255,255,255,.55);padding:1px 3px;border-radius:3px;font-size:clamp(9px,2.2vw,11px);font-weight:700;color:rgba(0,0,0,.55);line-height:1;pointer-events:none;text-align:left}
+ .cell .x{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(20px,6vw,34px);color:#1d1d28;text-shadow:0 0 3px #fff,0 0 6px #fff;font-weight:700;pointer-events:none}
+ .tok{position:absolute;inset:12%;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-weight:700;font-size:clamp(13px,3.6vw,18px);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none}
+ .tok.v{border:3px dashed #fff}
+@@ -114,7 +113,7 @@
+ <section aria-label="Spielfeld">
+   <div class="coach" id="coach" role="status" aria-live="polite"></div>
+   <p class="turn" id="turn" hidden></p>
+-  <div class="plan-title"><h2>Grundriss</h2><div class="board-tools"><small id="board-size"></small><button id="floor-style" aria-pressed="false">Klassische Böden</button><button id="board-zoom" aria-pressed="false" hidden>Vergrößern</button></div></div><p class="story" id="story"></p>
++  <div class="plan-title"><h2>Grundriss</h2><div class="board-tools"><small id="board-size"></small><button id="floor-style" aria-pressed="false">Klassische Böden</button></div></div><p class="story" id="story"></p>
+   <div class="stats"><span>Zeit <b id="time">0:00</b></span><span>Fehler <b id="errs">0</b></span><span>Tipps <b id="hints">0</b></span></div>
+   <div class="suspect-heading"><h2 class="suspect-title">Verdächtige</h2></div>
+   <div class="tray" id="tray"></div>
+@@ -128,8 +127,8 @@
+     <div class="board-actions-sub"><p id="notes-status" class="notes-status" role="status" hidden></p><button id="notes-clear" type="button" hidden>Notizen löschen</button></div>
+   </div>
+   <p class="clue-exclusion" id="clue-exclusion" role="status" hidden>Rot: Diese Person stand nicht auf den markierten Feldern.</p>
+-  <p id="board-pan" class="board-pan" hidden>Wische seitlich für das ganze Spielfeld.</p><div class="board-view" id="board-view"><div class="board" id="board" role="grid"></div></div>
+-  <details id="room-key" class="room-key"><summary>Raumnamen</summary><div id="room-key-list" class="room-key-list"></div></details>
++  <div class="board-view" id="board-view"><div class="board" id="board" role="grid"></div></div>
++  <div id="room-key" class="room-key" role="group" aria-labelledby="room-key-title"><p id="room-key-title" class="room-key-title">Raumnamen</p><div id="room-key-list" class="room-key-list"></div></div>
+   <p class="legend">Begehbar: freie Böden, Stühle, Sofas und Teppiche. Gesperrt: Betten, Tische, Schränke, Kamine und alle anderen Möbel. Gestrichelt: das Opfer.</p>
+ </section>
+ 
+@@ -307,18 +306,23 @@
+   }
+   floorCache.set(cs,out);return out;
+ }
+-// Short, language-aware room names. German abbreviations are curated where
+-// prefixes would be ambiguous; the complete names remain in clues and the key.
+-const ROOM_ABBR={"Abteil A":"ABTA","Abteil B":"ABTB","Aktenraum":"AKTE","Arbeitszimmer":"ARBE","Archiv":"ARCH","Bankettsaal":"BANK","Bar":"BAR","Barwagen":"BARW","Bauernküche":"KÜCH","Bibliothek":"BIBL","Bordsalon":"BORD","Brücke":"BRÜC","Burghof":"BURG","Bühne":"BÜHN","Chefbüro":"CHEF","Dachterrasse":"DACH","Deck":"DECK","Depot":"DEPO","Eingangshalle":"EING","Empfang":"EMPF","Esszimmer":"ESSZ","Flur":"FLUR","Foyer":"FOYE","Futterlager":"FUTT","Garderobe":"GARD","Garten":"GART","Gaststube":"GAST","Gemäldesaal":"GEMÄ","Gemüsegarten":"GEMÜ","Gepäckwagen":"GEPÄ","Großraumbüro":"BÜRO","Halle":"HALL","Heuboden":"HEUB","Hof":"HOF","Hotelküche":"KÜCH","Hüttenküche":"KÜCH","Hüttenterrasse":"TERR","Kajüte":"KAJÜ","Kaminzimmer":"KAMI","Kapelle":"KAPE","Kasse":"KASS","Kombüse":"KOMB","Konferenzraum":"KONF","Küche":"KÜCH","Laderaum":"LADE","Lobby":"LOBB","Loge":"LOGE","Lok":"LOK","Manege":"MANE","Maschinenraum":"MASC","Maske":"MASK","Museumscafé":"CAFÉ","Probenzelt":"PROB","Requisite":"REQU","Restaurant":"REST","Rittersaal":"RITT","Saal":"SAAL","Salon":"SALO","Sauna":"SAUN","Scheune":"SCHE","Schlafsaal":"SCHS","Schlafwagen":"SCHW","Schuppen":"SCHP","Serverraum":"SERV","Skiraum":"SKI","Skulpturensaal":"SKUL","Speisewagen":"SPEI","Stall":"STAL","Stube":"STUB","Suite":"SUIT","Teeküche":"TEEK","Terrasse":"TERR","Thronsaal":"THRO","Tierzelt":"TIER","Turm":"TURM","Verlies":"VERL","Weinkeller":"WEIN","Wellness":"WELL","Werkstatt":"WERK","Wintergarten":"WINT","Wohnwagen":"WAGN","Wohnzimmer":"WOHN","Zirkusgarderobe":"ZIRK"};
+-function roomCodes(cs){
+-  const out={},used=new Set();
+-  for(const key of Object.keys(cs.roomNames).sort()){
+-    const name=cs.roomNames[key],chars=Array.from(name.toUpperCase().replace(/[^\p{L}\p{N}]/gu,"")),cut=v=>Array.from(v).slice(0,4).join("");
+-    const preset=ROOM_ABBR[name],first=chars.slice(0,4).join(""),options=[preset,first,chars.slice(0,2).join("")+chars.slice(-2).join(""),chars.slice(0,3).join("")+chars.slice(-1).join(""),...chars.slice(3).map(ch=>chars.slice(0,3).join("")+ch)].filter(Boolean).map(cut);
+-    let code=options.find(v=>!used.has(v));
+-    if(!code){const prefix=chars.slice(0,3).join("");for(const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")if(!used.has(prefix+c)){code=prefix+c;break}}
+-    out[key]=code;used.add(code);
+-  }return out;
++// Reserve a label rectangle wholly inside each room. Choose a wide continuous
++// run, using vertical space when a room is narrow. No solution data is used.
++function roomLabelRects(cs){
++  const n=cs.rooms.length,best={};
++  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
++    const k=cs.rooms[r][c];if(c>0&&cs.rooms[r][c-1]===k)continue;
++    let w=1;while(c+w<n&&cs.rooms[r][c+w]===k)w++;
++    let h=1;while(r+h<n&&Array.from({length:w},(_,i)=>cs.rooms[r+h][c+i]===k).every(Boolean))h++;
++    const occupied=Array.from({length:w},(_,i)=>cs.items[r+","+(c+i)]?1:0).reduce((a,b)=>a+b,0);
++    const score=w*100+Math.min(h,4)*10-r*2-occupied;
++    if(!best[k]||score>best[k].score)best[k]={r,c,w,h,score};
++  }
++  return best;
++}
++function roomLabelsMarkup(cs,rects=roomLabelRects(cs)){
++  const n=cs.rooms.length;
++  return `<div class="room-label-layer" aria-hidden="true" style="--label-grid:${n}">${Object.entries(rects).map(([k,p])=>`<span class="room-label" data-room="${esc(k)}" style="grid-row:${p.r+1} / span ${p.h};grid-column:${p.c+1} / span ${p.w}" title="${esc(cs.roomNames[k])}">${esc(cs.roomNames[k])}</span>`).join("")}</div>`;
+ }
+ function personBoardName(cs,k){return Array.from(short(cs.people[k])).slice(0,4).join("")}
+ const PCOL=["#555b64","#c54453","#287ac5","#8053bb","#d87a25","#229783","#9a982b","#c45c8d","#80583a"];
+@@ -692,31 +696,29 @@
+ function clearSave(){const all=ls.get("tr-save",{});const id=cid(ci);if(all[id]){delete all[id];writeSaves(all)}}
+ function tokenMarkup(cs,k){return `<span class="tok ${k===0?"v":""}" style="--person-color:${PCOL[k]}" title="${esc(cs.people[k])}">${portrait(cs,k)}<span class="token-name">${esc(personBoardName(cs,k))}</span></span>`}
+ function planCells(cs,positions=null){
+-  const N=cs.rooms.length,seen=new Set(),FL=floors(cs),codes=roomCodes(cs);let h="";
++  const N=cs.rooms.length,FL=floors(cs),rects=roomLabelRects(cs);let h="";
+   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+     const R=cs.rooms[r][c],it=cs.items[r+","+c],k=positions?positions.findIndex(p=>p&&p[0]===r&&p[1]===c):-1;
+     let cl="cell";
+     if(r===0||cs.rooms[r-1][c]!==R)cl+=" bt";if(r===N-1||cs.rooms[r+1][c]!==R)cl+=" bb";
+     if(c===0||cs.rooms[r][c-1]!==R)cl+=" bl";if(c===N-1||cs.rooms[r][c+1]!==R)cl+=" br";
+     if(it&&!STAND.has(it))cl+=" block";
+-    const lab=seen.has(R)?"":`<span class="rl" title="${esc(cs.roomNames[R])}">${esc(codes[R])}</span>`;seen.add(R);
++    const area=rects[R];if(r===area.r&&c>=area.c&&c<area.c+area.w)cl+=" room-label-row";
+     const label=L("Reihe {0}, Spalte {1}",r+1,c+1)+", "+cs.roomNames[R]+(it?", "+L(it):"")+(k>=0?", "+cs.people[k]+(k===0?" ("+L("Opfer")+")":""):"");
+     const tag=positions?"div":"button";
+-    h+=`<${tag} class="${cl}" data-r="${r}" data-c="${c}" style="--floor-classic:${FL[R].classic};--floor-material:${FL[R].material};--room-color:${FL[R].color}" ${positions?'role="img" title="'+esc(label)+'"':'type="button"'} aria-label="${esc(label)}">${lab}${it?`<img draggable="false" class="it" src="art/${it}.webp" alt="" aria-hidden="true" loading="eager" decoding="sync">`:""}<span class="slot">${k>=0?tokenMarkup(cs,k):""}</span></${tag}>`;
++    h+=`<${tag} class="${cl}" data-r="${r}" data-c="${c}" style="--floor-classic:${FL[R].classic};--floor-material:${FL[R].material};--room-color:${FL[R].color}" ${positions?'role="img" title="'+esc(label)+'"':'type="button"'} aria-label="${esc(label)}">${it?`<img draggable="false" class="it" src="art/${it}.webp" alt="" aria-hidden="true" loading="eager" decoding="sync">`:""}<span class="slot">${k>=0?tokenMarkup(cs,k):""}</span></${tag}>`;
+   }
+-  return h;
++  return h+roomLabelsMarkup(cs,rects);
++}
++function roomKeyMarkup(cs){
++  const FL=floors(cs),used=[...new Set(cs.rooms.join(""))];
++  return used.map(k=>`<span class="room-key-entry"><i aria-hidden="true" style="--room-color:${FL[k].color}"></i><span>${esc(cs.roomNames[k])}</span></span>`).join("");
+ }
+ function renderRoomKey(cs){
+-  const codes=roomCodes(cs),FL=floors(cs);
+-  $("room-key-list").innerHTML=Object.keys(codes).map(k=>`<span class="room-key-entry"><b style="--room-color:${FL[k].color}">${esc(codes[k])}</b><span>${esc(cs.roomNames[k])}</span></span>`).join("");
++  $("room-key-list").innerHTML=roomKeyMarkup(cs);
+ }
+ function solvedPlanMarkup(cs,positions){
+-  const n=cs.rooms.length;return `<div class="accuse-plan"><div class="board solved-board" data-size="${n}" style="--plan-n:${n};grid-template-columns:repeat(${n},minmax(0,1fr));grid-template-rows:repeat(${n},minmax(0,1fr))" role="group" aria-label="${esc(L("Gelöstes Spielfeld"))}">${planCells(cs,positions)}</div><p class="accuse-key"><span class="victim-key" aria-hidden="true"></span>${esc(L("Gestrichelt: das Opfer."))}</p></div>`;
+-}
+-function setBoardZoom(zoom){
+-  const view=$("board-view"),btn=$("board-zoom"),pan=$("board-pan");
+-  view.classList.toggle("is-zoomed",zoom);btn.setAttribute("aria-pressed",String(zoom));btn.textContent=L(zoom?"Gesamtansicht":"Vergrößern");pan.hidden=!zoom||!window.matchMedia("(max-width: 700px)").matches;
+-  if(!zoom)view.scrollLeft=0;
++  const n=cs.rooms.length;return `<div class="accuse-plan"><div class="board solved-board" data-size="${n}" style="--plan-n:${n};grid-template-columns:repeat(${n},minmax(0,1fr));grid-template-rows:repeat(${n},minmax(0,1fr))" role="group" aria-label="${esc(L("Gelöstes Spielfeld"))}">${planCells(cs,positions)}</div><div class="room-key solved-room-key" role="group" aria-label="${esc(L("Raumnamen"))}"><p class="room-key-title">${esc(L("Raumnamen"))}</p><div class="room-key-list">${roomKeyMarkup(cs)}</div></div><p class="accuse-key"><span class="victim-key" aria-hidden="true"></span>${esc(L("Gestrichelt: das Opfer."))}</p></div>`;
+ }
+ function load(i,keep){
+   ci=i;if(!keep){D.turn=0;D.res=[]}showTurn();const cs=CASES[i],N=cs.rooms.length;
+@@ -724,7 +726,7 @@
+   sel=-1;focusPerson=-1;mark=false;noteMode=false;$("mark").setAttribute("aria-pressed","false");
+   $("story").textContent=cs.story; $("board-size").textContent=N+" × "+N;
+   const b=$("board");b.style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;b.style.gridTemplateRows=`repeat(${N},minmax(0,1fr))`;b.dataset.size=N;b.style.setProperty("--board-n",N);
+-  $("board-zoom").hidden=N<6;setBoardZoom(N>=6&&window.matchMedia("(max-width: 700px)").matches);$("board-view").scrollLeft=0;
++  $("board-view").dataset.size=N; b.closest("section").classList.toggle("large-board",N>=6);
+   b.innerHTML=planCells(cs);renderRoomKey(cs);
+   $("clues").innerHTML=cs.clues.map((c,j)=>`<li data-i="${j}" data-clue-number="${j+1}"><span class="ct">${clueText(c,cs)}</span><button class="ck" aria-label="${L("Hinweis abhaken")}">✓</button></li>`).join("");clearHi();
+   if(!T&&!O.on&&!D.on){const sv=ls.get("tr-save",{})[cid(i)];if(sv&&Array.isArray(sv.p)&&sv.p.length===N){S.pos=normalizePlaced(cs,sv.p);S.marks=new Set((Array.isArray(sv.m)?sv.m:[]).filter(key=>typeof key==="string"&&/^[0-8],[0-8]$/.test(key)&&key.split(",").every(x=>Number(x)<N)&&!S.pos.some(p=>p&&p.join(",")===key)));S.notes=normalizeNotes(sv.n,cs,S.pos,S.marks);S.errs=safeInt(sv.e);S.hints=safeInt(sv.h);S.t0=Date.now()-safeInt(sv.s,315360000)*1000;for(const j of (sv.cv||1)===(cs.clueRev||1)&&Array.isArray(sv.o)?sv.o:[]){if(!Number.isInteger(j)||j<0||j>=cs.clues.length)continue;const li=$("clues").children[j];if(li)li.classList.add("off")}sel=S.pos.findIndex(p=>!p)}restoreDaily(i,sv)}
+@@ -776,7 +778,7 @@
+ 
+   const rows={},cols={};
+   S.pos.forEach(p=>{if(p){rows[p[0]]=(rows[p[0]]||0)+1;cols[p[1]]=(cols[p[1]]||0)+1}});
+-  for(const el of $("board").children){
++  for(const el of $("board").querySelectorAll(".cell")){
+     const r=+el.dataset.r,c=+el.dataset.c,k=S.pos.findIndex(p=>p&&p[0]===r&&p[1]===c),key=r+","+c,notes=S.notes[key]||[],auto=k<0&&(rows[r]>0||cols[c]>0);
+     const markup=k>=0?tokenMarkup(cs,k):auto?'<span class="x auto-x" aria-hidden="true">✕</span>':S.marks.has(key)?'<span class="x">✕</span>':noteMarkup(cs,notes);
+     if(el._slotHtml!==markup){el.querySelector(".slot").innerHTML=markup;el._slotHtml=markup}
+@@ -872,7 +874,7 @@
+   const was=hiJ;clearHi();if(was===j)return;hiJ=j;
+   const cs=CASES[ci],[t,p,x]=cs.clues[j],N=cs.rooms.length,pairs=["above","leftof","same","diff"].includes(t);
+   $("clues").children[j].classList.add("sel");$("clue-exclusion").hidden=t!=="notroom"&&t!=="notnext";
+-  for(const el of $("board").children){const r=+el.dataset.r,c=+el.dataset.c,it=cs.items[r+","+c];
++  for(const el of $("board").querySelectorAll(".cell")){const r=+el.dataset.r,c=+el.dataset.c,it=cs.items[r+","+c];
+     let on=false,excluded=false;
+     if(t==="room")on=cs.rooms[r][c]===x;
+     else if(t==="notroom")excluded=cs.rooms[r][c]===x;
+@@ -1373,7 +1375,7 @@
+ trStatic();fxUi();
+ const classic=ls.get("tr-classic-floor",false);document.body.classList.toggle("classic-floor",classic);$("floor-style").setAttribute("aria-pressed",String(classic));
+ $("floor-style").onclick=()=>{const v=!document.body.classList.contains("classic-floor");document.body.classList.toggle("classic-floor",v);$("floor-style").setAttribute("aria-pressed",String(v));ls.set("tr-classic-floor",v)};
+-$("board-zoom").onclick=()=>setBoardZoom(!$("board-view").classList.contains("is-zoomed"));CASES=CASES.map(trCase);
++CASES=CASES.map(trCase);
+ const startupSaves=ls.get("tr-save",{}), fallbackId=newestSave(startupSaves,CASES),fallbackStart=CASES.findIndex(c=>String(c.id)===fallbackId);
+ load(Math.max(0,fallbackStart));const startupState=S,startupFingerprint=boardFingerprint();
+ (document.getElementById("cd")?Promise.resolve(JSON.parse(document.getElementById("cd").textContent)):fetch("cases.json").then(r=>{if(!r.ok)throw 0;return r.json()})).then(d=>{
+--- a/android/app/src/main/assets/game/design.css
++++ b/android/app/src/main/assets/game/design.css
+@@ -55,10 +55,9 @@
+ .cell{border:1px solid #211d2550;isolation:isolate;min-height:0;position:relative}
+ .cell.bt{border-top:3px solid #41382b}.cell.bb{border-bottom:3px solid #41382b}.cell.bl{border-left:3px solid #41382b}.cell.br{border-right:3px solid #41382b}
+ .cell::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 35% 20%,#fff5 0%,transparent 65%),linear-gradient(145deg,transparent 58%,#120c1615);z-index:-1}
+-.cell .rl{left:3px;top:3px;max-width:calc(100% - 6px);overflow:hidden;text-overflow:ellipsis;font-family:Georgia,serif;color:#211f17;font-size:clamp(10px,2.4vw,14px);background:#fff2d6d9;padding:2px 4px;box-shadow:0 1px 2px #332d2250;z-index:3}
+ .cell .it{width:92%;height:92%;max-width:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 2px #22190c40)}
+ .cell.block .it{width:93%;height:93%;filter:drop-shadow(0 2px 2px #22190c60)}
+-.cell:has(.rl) .it{transform:translateY(5%);width:85%;height:85%}
++.cell.room-label-row .it{transform:translateY(5%);width:85%;height:85%}
+ .cell .tok{z-index:4;border:2.5px solid #f9ecce;inset:17%;background-image:linear-gradient(135deg,#fff3,transparent 52%,#0004);box-shadow:0 2px 3px #0008,0 0 0 2px #1d23225e;font-size:clamp(14px,4vw,25px);text-shadow:0 1px 2px #0009}
+ .cell .tok.v{border:3px dashed #fff9e2}
+ .cell.drag-target{outline:3px solid #ffdf97;outline-offset:-4px;z-index:5}
+@@ -114,7 +113,6 @@
+   .story{font-size:14px;margin-bottom:9px}
+   .stats{gap:5px}.stats span{padding:5px 7px;font-size:12px}
+   .board{border-width:4px}
+-  .cell .rl{font-size:10px}
+   .tray{gap:6px}
+   .chip{min-height:46px;font-size:13px;padding:6px}
+   .chip i{width:29px;height:29px}
+@@ -130,15 +128,13 @@
+ .board-tools button{min-height:32px;padding:4px 8px;border:1px solid #495d58;background:#25383b;color:#e8e4d7;font-size:12px}
+ .board-tools button[aria-pressed=true]{background:#dfbd82;color:#172222;border-color:#f7d99b}
+ .board-tools button[hidden]{display:none}
+-.board-view{width:100%;overflow:auto;overscroll-behavior-x:contain;padding:2px;scrollbar-color:#88734d #1b282b}
+-.board-view.is-zoomed .board{min-width:630px;width:630px;max-width:none}
+-.board-view .board{margin:0 auto}
++.board-view{width:100%;max-width:100%;min-width:0;padding:2px;overflow:visible}
++.board-view .board{margin:0 auto;width:100%;max-width:100%;min-width:0;position:relative}
+ .cell{background:var(--floor-material);border:1px solid #29261ca8;box-shadow:inset 0 0 0 .5px #fff3}
+ body.classic-floor .cell{background:var(--floor-classic)}
+ .cell.bt{border-top:3px solid #342c20}.cell.bb{border-bottom:3px solid #342c20}.cell.bl{border-left:3px solid #342c20}.cell.br{border-right:3px solid #342c20}
+ .cell::before{background:linear-gradient(145deg,#fff1,transparent 58%,#120c1612)}
+ .cell.busy::after{background:#121c2850}
+-.cell .rl{font-size:clamp(10px,2.1vw,13px);background:#fffaf0e8;color:#292318;box-shadow:0 1px 2px #332d2250;font-weight:700;max-width:calc(100% - 5px)}
+ .cell .tok{z-index:4;inset:15% 13% 11%;border:2px solid var(--person-color);border-radius:11px;background:#fff3dc;box-shadow:0 2px 3px #0008,0 0 0 1px #fff9;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:0;gap:0;pointer-events:none}
+ .cell .tok .portrait{width:100%;height:100%;max-height:calc(100% - 16px);min-height:0;object-fit:contain;display:block}
+ .cell .tok .token-name{width:100%;flex:none;display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;line-height:1.05;background:var(--person-color);color:#fff;padding:2px 2px 3px;font-size:clamp(9px,1.9vw,13px);text-align:center;text-shadow:0 1px 2px #0005;font-weight:750}
+@@ -153,7 +149,6 @@
+ .board[data-size="7"] .tok,.board[data-size="8"] .tok,.board[data-size="9"] .tok{inset:9% 7% 7%;border-radius:7px}
+ .board[data-size="7"] .tok .token-name,.board[data-size="8"] .tok .token-name,.board[data-size="9"] .tok .token-name{font-size:clamp(8px,1.4vw,11px);padding:1px}
+ .board[data-size="7"] .tok .portrait,.board[data-size="8"] .tok .portrait,.board[data-size="9"] .tok .portrait{max-height:calc(100% - 12px)}
+-.board[data-size="8"] .rl,.board[data-size="9"] .rl{font-size:clamp(8px,1.6vw,11px);padding:1px 2px;top:2px;left:2px}
+ .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .lv button{min-height:49px;line-height:1.15;padding:6px;font-size:14px;overflow-wrap:anywhere}
+ .card{max-width:490px}
+@@ -165,8 +160,6 @@
+   .cell .tok{inset:14% 10% 9%}.cell .tok .token-name{font-size:10px;padding:1px}
+   .board[data-size="8"] .tok .token-name,.board[data-size="9"] .tok .token-name{font-size:7px;line-height:1;padding:1px}
+   .board[data-size="8"] .tok .portrait,.board[data-size="9"] .tok .portrait{max-height:calc(100% - 9px)}
+-  .board-view.is-zoomed .tok .token-name{font-size:11px!important}
+-  .board-view.is-zoomed .tok .portrait{max-height:calc(100% - 15px)!important}
+   .lv button{font-size:12px;min-height:44px}
+ }
+ 
+@@ -194,7 +187,7 @@
+ .suspect-title{margin:10px 0 7px}.tray{margin-bottom:9px}.focusclue{position:sticky;top:6px;z-index:4;margin:8px 0 10px;max-height:150px;overflow:auto;overscroll-behavior:contain;background:#352e24;border:1px solid #aa8550;padding:9px 10px;box-shadow:0 3px 8px #0005}.focusclue b{font-size:14px}.focusclue .clue-placeholder{margin:0;color:#e3ccb0;font-size:14px}.focusclue .focus-line{display:block;width:100%;text-align:left;background:transparent;color:#f8e9cd;font-size:14px;line-height:1.4;padding:5px 2px;min-height:36px;border-radius:4px;white-space:normal}.focus-line+.focus-line{border-top:1px solid #8a73494f}.focus-line.is-done{opacity:.55;text-decoration:line-through}.focus-line:hover{background:#ffffff0b}.focus-line:focus-visible{outline-offset:0}.focusclue p{font-size:14px}.board-view{scroll-margin-top:155px}.legend{line-height:1.45}body.tut .focusclue{position:relative;top:auto} @media(max-width:600px){.tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tray .chip{min-height:44px;padding:4px 6px}.tray .chip i{width:32px;height:32px}.suspect-title{margin:8px 0 5px}.focusclue{max-height:128px;padding:8px 9px;top:4px}.focusclue .focus-line{font-size:14px;padding:5px 1px}.focusclue b{font-size:14px}}
+ 
+ /* Deduction notes are our miniature role portraits, never normal placed tokens. */
+-.suspect-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 7px}.suspect-heading .suspect-title{margin:0}.note-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.note-actions button{min-height:44px;background:#25383b;color:#f2dfb6;font-size:14px;border:1px solid #6f6b51;padding:5px 10px}.note-actions #notes-mode[aria-pressed=true]{color:#1b2826;background:#e6c888;border:1px solid #fff0c1;font-weight:800}.note-actions #notes-clear{font-size:12px;padding:4px 8px;color:#c4cfc8}.note-actions button[hidden]{display:none}.notes-status{color:#e5ca97;line-height:1.35;font-size:14px;padding:7px 9px;border-left:3px solid #dfb879;margin:5px 0;background:#302d24}.notes-status[hidden]{display:none}.board.noting{outline:2px solid #e6c888;outline-offset:1px}.note-grid{position:absolute;inset:23% 5% 5%;display:grid;grid-template-columns:repeat(var(--note-cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:start;gap:2px;z-index:3;pointer-events:none;overflow:hidden}.note-token{min-width:0;min-height:0;max-width:100%;max-height:100%;aspect-ratio:1;align-self:start;justify-self:start;display:grid;place-items:center;background:#fff7e2e8;border:1.5px dashed var(--person-color);border-radius:4px;padding:0;box-shadow:0 1px 2px #241e19a0;overflow:hidden;opacity:.94}.note-token .portrait{width:100%;height:100%;object-fit:contain;display:block}.note-grid:has(.note-token:only-child){inset:40% 7% 7%;grid-template-columns:repeat(2,minmax(0,1fr))}.cell:has(.rl) .note-grid{inset:29% 5% 3%}.board[data-size="7"] .note-grid,.board[data-size="8"] .note-grid,.board[data-size="9"] .note-grid{inset:19% 2% 2%;gap:1px}.board[data-size="7"] .note-token,.board[data-size="8"] .note-token,.board[data-size="9"] .note-token{border-width:1px;border-radius:2px}.cell:has(.note-grid) .it{opacity:.55}.drag-ghost.note-ghost{width:30px;height:30px;border:2px dashed var(--person-color);border-radius:5px;opacity:.88}.board.noting .cell:not(.block){cursor:crosshair}body.tut .note-actions,body.tut .notes-status{display:none}@media(max-width:600px){.note-actions{gap:4px}.note-actions button{padding:4px 8px;font-size:13px}.note-grid{gap:1px}.note-token{border-width:1px}.suspect-heading{margin:6px 0}.notes-status{font-size:13px}}
++.suspect-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 7px}.suspect-heading .suspect-title{margin:0}.note-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.note-actions button{min-height:44px;background:#25383b;color:#f2dfb6;font-size:14px;border:1px solid #6f6b51;padding:5px 10px}.note-actions #notes-mode[aria-pressed=true]{color:#1b2826;background:#e6c888;border:1px solid #fff0c1;font-weight:800}.note-actions #notes-clear{font-size:12px;padding:4px 8px;color:#c4cfc8}.note-actions button[hidden]{display:none}.notes-status{color:#e5ca97;line-height:1.35;font-size:14px;padding:7px 9px;border-left:3px solid #dfb879;margin:5px 0;background:#302d24}.notes-status[hidden]{display:none}.board.noting{outline:2px solid #e6c888;outline-offset:1px}.note-grid{position:absolute;inset:23% 5% 5%;display:grid;grid-template-columns:repeat(var(--note-cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:start;gap:2px;z-index:3;pointer-events:none;overflow:hidden}.note-token{min-width:0;min-height:0;max-width:100%;max-height:100%;aspect-ratio:1;align-self:start;justify-self:start;display:grid;place-items:center;background:#fff7e2e8;border:1.5px dashed var(--person-color);border-radius:4px;padding:0;box-shadow:0 1px 2px #241e19a0;overflow:hidden;opacity:.94}.note-token .portrait{width:100%;height:100%;object-fit:contain;display:block}.note-grid:has(.note-token:only-child){inset:40% 7% 7%;grid-template-columns:repeat(2,minmax(0,1fr))}.cell.room-label-row .note-grid{inset:29% 5% 3%}.board[data-size="7"] .note-grid,.board[data-size="8"] .note-grid,.board[data-size="9"] .note-grid{inset:19% 2% 2%;gap:1px}.board[data-size="7"] .note-token,.board[data-size="8"] .note-token,.board[data-size="9"] .note-token{border-width:1px;border-radius:2px}.cell:has(.note-grid) .it{opacity:.55}.drag-ghost.note-ghost{width:30px;height:30px;border:2px dashed var(--person-color);border-radius:5px;opacity:.88}.board.noting .cell:not(.block){cursor:crosshair}body.tut .note-actions,body.tut .notes-status{display:none}@media(max-width:600px){.note-actions{gap:4px}.note-actions button{padding:4px 8px;font-size:13px}.note-grid{gap:1px}.note-token{border-width:1px}.suspect-heading{margin:6px 0}.notes-status{font-size:13px}}
+ 
+ /* Explicit, neighbouring tools; overlay markers have fixed cell-sized geometry. */
+ .board-actions{margin:6px 0 8px;display:grid;gap:6px}
+@@ -213,11 +206,10 @@
+ .board.noting .cell,.board.marking .cell{touch-action:manipulation}
+ .board .cell{min-width:0;min-height:0}
+ .cell .slot{position:absolute;inset:0;pointer-events:none;z-index:4;display:block}
+-.cell .rl{z-index:5}
+ .cell .x{z-index:5;inset:0;color:#992d35;font-size:clamp(16px,5.4vw,36px);line-height:1;text-shadow:0 1px 2px #fff,0 0 2px #fff,0 0 4px #fff,0 0 6px #fff}
+ .cell:has(.x) .it{opacity:.48}
+ .cell .note-grid,.cell .note-grid:has(.note-token:only-child){inset:5%;display:grid;grid-template-columns:repeat(var(--note-cols),minmax(0,1fr));grid-template-rows:repeat(var(--note-rows),minmax(0,1fr));gap:2px;align-content:stretch;overflow:hidden}
+-.cell:has(.rl) .note-grid{inset:24% 4% 4%}
++.cell.room-label-row .note-grid{inset:24% 4% 4%}
+ .note-grid .note-token{width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:auto;align-self:stretch;justify-self:stretch;overflow:hidden;display:block;border:1.5px dashed var(--person-color);background:#fff8e9;box-shadow:0 0 0 .5px #fff;opacity:1}
+ .note-grid .note-token .portrait{width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
+ .board[data-size="7"] .note-grid,.board[data-size="8"] .note-grid,.board[data-size="9"] .note-grid{gap:1px}
+@@ -235,7 +227,6 @@
+ .solved-board{container-type:inline-size;width:100%;max-width:440px;aspect-ratio:1;border-width:3px;border-radius:7px;box-shadow:0 0 0 1px #b5a06e}
+ .solved-board .cell{cursor:default;min-height:0;min-width:0}
+ .solved-board .cell.bt{border-top-width:2px}.solved-board .cell.bb{border-bottom-width:2px}.solved-board .cell.bl{border-left-width:2px}.solved-board .cell.br{border-right-width:2px}
+-.solved-board .cell .rl{font-size:clamp(6px,calc(34cqw / var(--plan-n)),11px);top:1px;left:1px;padding:1px;line-height:1;max-width:calc(100% - 2px)}
+ .solved-board .cell .tok{inset:12% 5% 5%;border-width:1.5px;border-radius:4px;box-shadow:none}
+ .solved-board .cell .tok.v{border-width:2px;border-style:dashed}
+ .solved-board .cell .tok .portrait{max-height:calc(100% - 10px);min-height:0;flex:1}
+@@ -257,17 +248,18 @@
+ .board .cell::before{background:linear-gradient(145deg,#fff1,transparent 58%,#120c1612)}
+ .board .cell.clash{box-shadow:inset 0 0 0 3px var(--red)}
+ .board .cell.hint{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px var(--acc)}
+-.board .cell .rl{font-family:system-ui,sans-serif;font-weight:850;font-size:clamp(10px,2.4vw,14px);line-height:1.04;letter-spacing:0;background:#fff8e9;color:#211d19;border-radius:4px;padding:2px 3px;box-shadow:0 1px 2px #332d2250;top:2px;left:2px;max-width:calc(100% - 4px);white-space:nowrap;overflow:hidden;text-overflow:clip}
+-.board[data-size="7"] .cell .rl,.board[data-size="8"] .cell .rl,.board[data-size="9"] .cell .rl{font-size:clamp(8px,1.9vw,11px);padding:1px 2px;top:1px;left:1px;max-width:calc(100% - 2px)}
+ .board .cell .tok .token-name{font-weight:800;letter-spacing:0;text-overflow:clip}
+-.room-key{margin:9px 0 0;padding:5px 9px;background:#223236;border:1px solid #455956;border-radius:7px}
+-.room-key summary{min-height:28px;display:list-item;line-height:28px;font-size:13px;color:#dfc99e;font-weight:650}
+-.room-key-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:3px 0 5px}
+-.room-key-entry{font-size:12px;line-height:1.2;display:flex;align-items:center;gap:6px;color:#efeadf;overflow-wrap:anywhere}
+-.room-key-entry b{flex:none;min-width:36px;border-radius:4px;background:var(--room-color);color:#171717;padding:3px;text-align:center;font-size:10px;font-weight:850}
++/* Always-visible name key, in map reading order; never hide in tutorial. */
++.room-key{margin:9px 0 0;padding:9px 10px;background:#223236;border:1px solid #455956;border-radius:8px}
++.room-key-title{margin:0 0 7px;font-size:14px;color:#dfc99e;font-weight:750;line-height:1.3}
++.room-key-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
++.room-key-entry{font-size:14px;line-height:1.25;display:flex;align-items:flex-start;gap:6px;color:#efeadf;min-width:0}
++.room-key-entry>span{min-width:0;overflow-wrap:anywhere}
++.room-key-entry i{flex:none;width:15px;height:15px;margin-top:1px;border:1px solid #fff9;border-radius:4px;background:var(--room-color)}
++.solved-room-key .room-key-entry{font-size:12px}
++@media(min-width:701px){.room-key-list{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
++@media(max-width:350px){.room-key-list{grid-template-columns:minmax(0,1fr)}}
+ .solved-board .cell{--room-wall:2px solid #25221e}
+-.solved-board .cell .rl{font-size:clamp(7px,calc(34cqw / var(--plan-n)),11px);padding:1px;top:1px;left:1px}
+-body.tut .room-key{display:none}
+ @media(max-width:600px){.board .cell{--room-wall:2.5px solid #25221e}.solved-board .cell{--room-wall:2px solid #25221e}.board[data-size="8"] .tok .token-name,.board[data-size="9"] .tok .token-name{font-size:8px}}
+ 
+ /* Character icons are close-up faces with distinct silhouettes and personal features. */
+@@ -288,19 +280,11 @@
+ .board .cell.auto-block:has(.it) .auto-x{inset:auto 2px 2px auto;font-size:clamp(14px,3.8vw,25px);background:#fffaf0db;padding:1px 3px;border-radius:4px}
+ .board .cell.auto-block.block .auto-x{opacity:.82}
+ .board .cell .it{position:absolute;inset:5%;width:90%;height:90%;max-height:90%;object-fit:contain;display:block;z-index:1}
+-.board .cell:has(.rl) .it{inset:10% 6% 3%;width:88%;height:87%;max-height:87%;transform:none}
++.board .cell.room-label-row .it{inset:10% 6% 3%;width:88%;height:87%;max-height:87%;transform:none}
+ .board .cell .tok{display:flex;flex-direction:column;justify-content:center;align-items:center}
+ .board .cell .tok .portrait{flex:1 1 0;min-height:0;max-height:none;height:auto;width:100%;object-fit:contain}
+ .board .cell .tok .token-name{flex:none}
+-.board-pan{font-size:13px;color:#ebcf99;margin:3px 0 5px;line-height:1.35}
+-.board-pan[hidden]{display:none}
+-.board-view.is-zoomed .board{width:max(100%,calc(var(--board-n,7)*61px));min-width:calc(var(--board-n,7)*61px);max-width:none;flex:none;margin:0}
+-.board-view.is-zoomed .board .cell .rl{font-size:12px;line-height:1.1}
+-.board-view.is-zoomed .board .cell .tok{inset:10% 7% 6%}
+-.board-view.is-zoomed .board .cell .tok .token-name{font-size:10px!important}
+-.board-view.is-zoomed .board .cell .tok .portrait{max-height:none!important}
+-.board-view.is-zoomed{touch-action:pan-x pan-y}
+-@media(max-width:600px){.board .cell .auto-x{font-size:clamp(14px,4.5vw,25px)}.board-view.is-zoomed .board .cell .auto-x{font-size:24px}.board-view.is-zoomed .board .cell.auto-block:has(.it) .auto-x{font-size:17px}}
++@media(max-width:600px){.board .cell .auto-x{font-size:clamp(14px,4.5vw,25px)}}
+ 
+ /* Jump straight to a case at the chosen difficulty, before the game-mode controls. */
+ .difficulty-home{margin:16px 0 12px}
+@@ -330,3 +314,21 @@
+ #inviteStatus{overflow-wrap:anywhere}
+ 
+ .save-warning{margin:8px 0 0;padding:8px 10px;border:1px solid #d5a45d;border-radius:8px;color:#ffe1ac;background:#44331f;font-size:13px;line-height:1.35}.save-warning[hidden]{display:none}
++
++/* Fit complete large puzzles without a scroller. Label overlays span only room cells. */
++.board{position:relative}
++.room-label-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--label-grid),minmax(0,1fr));grid-template-rows:repeat(var(--label-grid),minmax(0,1fr));z-index:6;pointer-events:none}
++.room-label{align-self:start;justify-self:start;min-width:0;max-width:calc(100% - 4px);margin:2px;box-sizing:border-box;padding:2px 3px;border-radius:3px;background:#fff8e9f2;color:#211d19;font-family:system-ui,sans-serif;font-size:clamp(10px,2.4vw,14px);font-weight:750;line-height:1.04;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 2px #332d2250;text-align:left}
++.board[data-size="6"] .room-label,.board[data-size="7"] .room-label{font-size:clamp(9px,2.2vw,13px)}
++.board[data-size="8"] .room-label,.board[data-size="9"] .room-label{font-size:clamp(8px,2.15vw,12px);padding:1px 2px;margin:1px;max-width:calc(100% - 2px)}
++.board .cell.room-label-row .tok{top:max(12%,12px)}
++.solved-board .room-label{font-size:clamp(7px,2vw,11px);padding:1px 2px;margin:1px;max-width:calc(100% - 2px)}
++@media(max-width:700px){
++  main{padding-inline:6px}
++  main>section.large-board{padding-inline:5px}
++  section.large-board .board-view{padding:1px}
++  section.large-board .board{border-width:3px}
++  section.large-board .board .cell{--room-wall:2px solid #25221e}
++  .board[data-size="8"] .cell.room-label-row .tok,.board[data-size="9"] .cell.room-label-row .tok{top:max(10%,10px)}
++  .board[data-size="8"] .cell .auto-x,.board[data-size="9"] .cell .auto-x{font-size:clamp(13px,3.8vw,20px)}
++}
+--- a/android/gradle.properties
++++ b/android/gradle.properties
+@@ -1,6 +1,6 @@
+ org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+ android.useAndroidX=true
+-# Based on the supplied 1.0.0.0 AAB (versionCode 1); verify the highest code in Play Console before upload.
+-previousPlayVersionCode=1
+-mordgrundVersionCode=2
+-mordgrundVersionName=2.9.0-android-test
++# Internal test versionCode 2 published 2026-12-19; verify before upload.
++previousPlayVersionCode=2
++mordgrundVersionCode=3
++mordgrundVersionName=2.9.1-android-test
+--- a/android/tests/check-package.mjs
++++ b/android/tests/check-package.mjs
+@@ -23,6 +23,36 @@
+ for(const c of cases)for(const item of Object.values(c.items))assert.ok(existsSync(new URL(dir+'art/'+item+'.webp',base)),item);
+ for(const name of readdirSync(new URL(dir,base)).filter(f=>/^lang-.+\.json$/.test(f))){let d=JSON.parse(read(dir+name));assert.ok(d.ui['Käufe und Werbung sind in dieser Android-Testversion vorübergehend deaktiviert.'])}
+ for(const name of ['datenschutz.html','datenloeschung.html','rechtliches.html']){assert.ok(existsSync(new URL(dir+name,base)));assert.doesNotMatch(read(dir+name),/href="\.\/"/)}
++// Room names remain visible (including tutorial and final accusation) on every board.
++assert.match(html, /<div id="room-key" class="room-key" role="group"/);
++assert.doesNotMatch(html, /<details[^>]+id="room-key"/);
++assert.doesNotMatch(read(dir+'design.css'), /body\.tut\s+\.room-key\s*\{[^}]*display\s*:\s*none/);
++assert.match(js, /function solvedPlanMarkup[\s\S]*?roomKeyMarkup\(cs\)/);
++assert.doesNotMatch(html, /id="board-zoom"|id="board-pan"|setBoardZoom\(/);
++assert.doesNotMatch(read(dir+'design.css'), /\.board-view\.is-zoomed/);
++assert.match(read(dir+'design.css'), /\.board-view \.board\{[^}]*width:100%;max-width:100%;min-width:0/);
++const roomTestCtx=createContext({floorDummy:cs=>Object.fromEntries([...new Set(cs.rooms.join(''))].map(k=>[k,{color:'#c6b89a'}])),
++  escDummy:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')});
++runInContext('const floors=floorDummy,esc=escDummy;'+js.slice(js.indexOf('function roomLabelRects('),js.indexOf('function personBoardName('))+js.slice(js.indexOf('function roomKeyMarkup('),js.indexOf('function renderRoomKey(')),roomTestCtx);
++const testRoom=runInContext('(cs)=>({rects:roomLabelRects(cs),labels:roomLabelsMarkup(cs),key:roomKeyMarkup(cs)})',roomTestCtx);
++const translations=[null,...readdirSync(new URL(dir,base)).filter(f=>/^lang-.+\.json$/.test(f)).map(f=>JSON.parse(read(dir+f)))];
++let roomCount=0;
++for(const c of cases)for(const tr of translations){
++  const cs={...c,roomNames:Object.fromEntries(Object.entries(c.roomNames).map(([k,n])=>[k,tr?.rooms?.[n]?.[0]||n]))};
++  const keys=[...new Set(cs.rooms.join(''))], {rects,labels,key}=testRoom(cs);
++  assert.equal(Object.keys(rects).length,keys.length);
++  for(const k of keys){
++    const p=rects[k];
++    for(let r=p.r;r<p.r+p.h;r++)for(let col=p.c;col<p.c+p.w;col++)assert.equal(cs.rooms[r][col],k,'Label exceeds room');
++    assert.ok(labels.includes('>'+roomTestCtx.escDummy(cs.roomNames[k])+'</span>'),'Missing full board room name');
++    assert.ok(key.includes('>'+roomTestCtx.escDummy(cs.roomNames[k])+'</span>'),'Missing full legend room name');
++  }
++  assert.equal((labels.match(/class="room-label"/g)||[]).length,keys.length);
++  assert.equal((key.match(/class="room-key-entry"/g)||[]).length,keys.length);
++  roomCount++;
++}
++assert.equal(roomCount,14000);
++console.log('Full room-name tests passed: '+roomCount+' case/language combinations, label rectangles stay inside their rooms.');
+ // Test native command bridge for concurrent copy/share, with synthetic native responses.
+ const from=js.indexOf('let nativeSeq=0'),to=js.indexOf('const MON=',from);
+ const sent=[],bridge={postMessage:s=>sent.push(JSON.parse(s)),onmessage:null};

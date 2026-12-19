@@ -16,6 +16,7 @@ jobs:
           cat android-build-source/part-* > /tmp/mordgrund-android-source.zip
           echo "a69fc0e3a4d2d1254ef27c209f2f19c281bc5e746b3ee7f8e442f3efe91feb67  /tmp/mordgrund-android-source.zip" | sha256sum -c -
           unzip -q /tmp/mordgrund-android-source.zip
+          patch -p1 < android-room-layout-v3.patch
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,6 +32,19 @@ jobs:
       - name: Validate game files and source
         working-directory: android
         run: node tests/check-package.mjs
+      - name: Test full-room names and mobile grid fit in Chromium
+        timeout-minutes: 6
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          else
+            npx playwright install chromium
+          fi
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory android/app/src/main/assets/game > room-test-server.log 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          node room-layout-test.cjs
       - name: Build debug APK and unsigned release bundle
         working-directory: android
         run: gradle --no-daemon :app:assembleDebug :app:bundleRelease
@@ -41,9 +55,10 @@ jobs:
           sha256sum android/app/build/outputs/bundle/release/app-release.aab android/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Mordgrund-android-unsigned
+          name: Mordgrund-android-v3-unsigned
           path: |
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/bundle/release/*.aab
+            super-iq-full-room-360.png
           if-no-files-found: error
           retention-days: 7
