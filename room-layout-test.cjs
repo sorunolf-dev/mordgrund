@@ -5,17 +5,29 @@ const assert=require('node:assert/strict');
  let count=0,maxOverflow=0,problems=[];
  for (const w of [320,360,393,430,768,1024]){
   const context=await browser.newContext({viewport:{width:w,height:850},deviceScaleFactor:1,locale:'de-DE',isMobile:w<700,hasTouch:w<700});
-  await context.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+  await context.route('**/*',async r=>{
+    if(!r.request().url().startsWith('http://127.0.0.1:8765/'))return r.abort();
+    if(r.request().url().endsWith('/index.html')){
+      const response=await r.fetch(),html=await response.text();
+      // Instrument only the local test response, not the published or bundled game.
+      const marker='\n}\n</script>';
+      if(!html.includes(marker))throw new Error('No test injection point');
+      const body=html.replace(marker,'\nwindow.__mordgrundTest={get cases(){return CASES},load,getRects:roomLabelRects};'+marker);
+      return r.fulfill({response,body});
+    }
+    return r.continue();
+  });
   await context.addInitScript(()=>{localStorage.setItem('tr-lang',JSON.stringify('de'));localStorage.setItem('tr-tut',JSON.stringify(true))});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
   await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>typeof CASES!=='undefined'&&CASES.length===1400);
+  try{await page.waitForFunction(()=>window.__mordgrundTest?.cases?.length===1400,{},{timeout:20000});}catch(e){console.error('Page errors:',errors,'body:',(await page.locator('body').innerText()).slice(0,300));throw e;}
   for(const id of ["size:4","size:5","size:6","size:7","size:8",1200,1224,1253,1263,1293,1345,1347,1376]){
    const info=await page.evaluate(id=>{
-    const i=typeof id==='string'?CASES.findIndex(x=>x.rooms.length===Number(id.split(':')[1])):CASES.findIndex(x=>x.id===id);
+    const {cases,load,getRects}=window.__mordgrundTest;
+    const i=typeof id==='string'?cases.findIndex(x=>x.rooms.length===Number(id.split(':')[1])):cases.findIndex(x=>x.id===id);
     load(i);
-    const cs=CASES[i],n=cs.rooms.length,b=document.getElementById('board'),v=document.getElementById('board-view');
-    const board=b.getBoundingClientRect(),view=v.getBoundingClientRect(),layer=b.querySelector('.room-label-layer'),lr=layer.getBoundingClientRect(),rects=roomLabelRects(cs);
+    const cs=cases[i],n=cs.rooms.length,b=document.getElementById('board'),v=document.getElementById('board-view');
+    const board=b.getBoundingClientRect(),view=v.getBoundingClientRect(),layer=b.querySelector('.room-label-layer'),lr=layer.getBoundingClientRect(),rects=getRects(cs);
     const labels=[...layer.querySelectorAll('.room-label')].map(e=>{
      const x=e.getBoundingClientRect(),p=rects[e.dataset.room],right=lr.left+(p.c+p.w)*lr.width/n,bottom=lr.top+(p.r+p.h)*lr.height/n;
      return {name:e.textContent,expected:cs.roomNames[e.dataset.room],vertical:x.bottom-bottom,horizontal:x.right-right,clip:e.scrollWidth-e.clientWidth,left:x.left,top:x.top,width:x.width,height:x.height};
