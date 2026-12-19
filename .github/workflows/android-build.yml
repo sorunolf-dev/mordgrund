@@ -1,0 +1,47 @@
+name: Mordgrund Android test build
+on:
+  push:
+    branches: [android-webview-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack source snapshot
+        run: |
+          cat android-build-source/part-* > /tmp/mordgrund-android-source.zip
+          echo "a69fc0e3a4d2d1254ef27c209f2f19c281bc5e746b3ee7f8e442f3efe91feb67  /tmp/mordgrund-android-source.zip" | sha256sum -c -
+          unzip -q /tmp/mordgrund-android-source.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: true
+      - name: Install Android SDK 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+      - name: Validate game files and source
+        working-directory: android
+        run: node tests/check-package.mjs
+      - name: Build debug APK and unsigned release bundle
+        working-directory: android
+        run: gradle --no-daemon :app:assembleDebug :app:bundleRelease
+      - name: Verify output manifests and file integrity
+        run: |
+          unzip -tq android/app/build/outputs/bundle/release/app-release.aab
+          unzip -tq android/app/build/outputs/apk/debug/app-debug.apk
+          sha256sum android/app/build/outputs/bundle/release/app-release.aab android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mordgrund-android-unsigned
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 7
