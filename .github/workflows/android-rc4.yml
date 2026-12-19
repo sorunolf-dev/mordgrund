@@ -1,0 +1,53 @@
+name: Mordgrund RC4 Android test build
+on:
+  push:
+    branches: [android-webview-test-rc4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/android-webview-test-rc4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack RC4 source snapshot
+        run: |
+          cat android-build-source/part-* > /tmp/rc4.zip
+          echo "6b18e1d650a43d545930e8e8074c64a7090862d6e4dd039ef239c46b78a46ee9  /tmp/rc4.zip" | sha256sum -c -
+          unzip -q /tmp/rc4.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: true
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - name: Validate game files and source
+        working-directory: MordgrundAndroid
+        run: node tests/check-package.mjs
+      - name: Build debug APK and unsigned release candidate
+        working-directory: MordgrundAndroid
+        run: gradle --no-daemon :app:assembleDebug :app:bundleRelease
+      - name: Verify APK signature and both archives
+        run: |
+          mkdir -p artifacts
+          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC4_Test.apk
+          cp MordgrundAndroid/app/build/outputs/bundle/release/app-release.aab artifacts/Mordgrund_RC4_Play_unsigned.aab
+          unzip -tq artifacts/Mordgrund_RC4_Test.apk
+          unzip -tq artifacts/Mordgrund_RC4_Play_unsigned.aab
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs artifacts/Mordgrund_RC4_Test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging artifacts/Mordgrund_RC4_Test.apk | head -n 8
+          cd artifacts
+          sha256sum *.apk *.aab | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mordgrund-RC4-Android
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7
