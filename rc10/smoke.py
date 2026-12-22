@@ -4,7 +4,7 @@ import mimetypes,os
 root=Path(__file__).resolve().parents[1]/'app/src/main/assets/game'
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROME_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
- page=browser.new_page(viewport={'width':360,'height':800},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce')
+ page=browser.new_page(viewport={'width':360,'height':800},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce',locale='de-DE')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  def handle(route):
   rel=route.request.url.split('/assets/game/',1)[-1].split('?',1)[0];f=root/rel
