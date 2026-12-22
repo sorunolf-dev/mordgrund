@@ -1,0 +1,70 @@
+/* RC9 — calm, illustrated case file. The case and the six difficulty choices come first. */
+:root{--bg:#162b30;--bg2:#293f42;--ink:#fff5e3;--dim:#c7d5cc;--acc:#efc888;--line:#526969}
+body{background:linear-gradient(180deg,#193c40,#172e34 420px,#14272e 100%)}
+header{background:#1b3539;border-bottom:1px solid #536b65}
+header::before{height:5px;background:repeating-linear-gradient(-45deg,#d9b36b 0 15px,#294247 15px 30px)}
+header .hb{max-width:780px;padding:12px 18px}
+header .top{margin:0 0 10px;justify-content:space-between}
+header .brand-mark{background:#d9b578;border:0;border-radius:10px;box-shadow:none}
+header .brand h1{font-size:clamp(28px,6.5vw,39px);color:#fff1d2;text-shadow:none}
+header .brand small{color:#d5c6a9;font-size:10px}
+header .snd button{background:#284c4e;border:1px solid #648078;color:#fff4db;box-shadow:none}
+.case-lead{background:#f8eedb;border:1px solid #e8cfaa;border-radius:15px;box-shadow:0 7px 18px #091c2450;padding:13px 15px;color:#203b3d}
+.case-lead #ctitle{font:700 clamp(21px,5.5vw,29px)/1.13 Georgia,serif;color:#203b3d}
+.case-lead #clevel{color:#73614b;font-weight:700}
+.case-lead .story{border:0;background:transparent;padding:0;margin:9px 0 12px;color:#354644;font-size:14px;line-height:1.42}
+.case-lead .bar button{background:#ecddc4;color:#244746;box-shadow:none;border-radius:9px}
+#go-board,#go-clues{font:700 15px/1.2 system-ui,sans-serif;min-height:44px;background:#35756a;color:#fff9e9;border:1px solid #669a83;border-radius:10px;box-shadow:0 2px 0 #12322e35}
+#go-board:hover,#go-clues:hover{background:#408576}
+.difficulty-home{margin:13px 0 10px}
+.difficulty-home h2{color:#e9dfc9;font:650 13px/1.3 system-ui,sans-serif}
+.difficulty-grid button{background:#27474a;border:1px solid #718a81;border-radius:8px;color:#f9efdf}
+.difficulty-grid button[aria-pressed=true]{color:#173c36;background:#efd299;border-color:#f8dfaf;box-shadow:inset 0 -2px #c79d62}
+.title-cover{margin:8px 0 0;border-radius:11px;overflow:hidden;box-shadow:none;max-height:225px}
+.title-cover img{width:100%;height:auto;max-height:225px;object-fit:cover;object-position:center}
+.game-menu summary{color:#f6e8cd}
+main>section{background:#20393c;border:1px solid #38585b;border-radius:12px;box-shadow:none}
+.plan-title h2,.suspect-title,.side h2{color:#fff0d4}
+.board-view{background:#42605f;border-radius:8px}
+#go-clues{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 4px}
+#go-clues .arrow{font-size:22px;line-height:1}
+#clue-section{scroll-margin-top:8px}
+ol.clues li{background:#293f42;border:1px solid #4d6460;color:#fff4db}
+ol.clues li::before{color:#f4d296}
+ol.clues li.sel{background:#3a5756;outline-color:#f5ce85}
+.tray .chip{background:#2c494a;border:1px solid #52736d}
+.tray .chip[aria-pressed=true]{outline:2px solid #f3ca84}
+.board .cell .tok{container-type:inline-size;inset:2px;border-radius:5px;border-width:1.5px;max-width:none;min-width:0}
+.board .cell .tok.v{border-width:2px}
+.board .cell.room-label-row .tok{top:max(13px,14%)}
+.board .cell .tok .token-name{font-family:system-ui,sans-serif;font-size:clamp(4.5px,calc(135cqw / var(--namechars,5)),14px);line-height:1.14;letter-spacing:0;padding:1px 0;text-overflow:clip;white-space:nowrap;overflow:visible}
+.board .cell .tok .portrait{flex:1 1 0;min-height:0;max-height:none;object-fit:contain;display:block}
+.board .cell.support.occupied .it{inset:auto auto 1px 1px;width:78%;height:72%;max-height:72%;z-index:2;filter:drop-shadow(0 1px 1px #0005)}
+.board .cell.support.occupied .tok{background:transparent;box-shadow:none;border:0;overflow:visible;justify-content:flex-end;align-items:flex-end}
+.board .cell.support.occupied .tok .portrait{width:58%;height:auto;min-height:0;background:#f4e3c9;border:1.5px solid var(--person-color);border-radius:5px;box-shadow:0 1px 2px #0005;flex:0 1 auto;max-height:calc(100% - 10px);object-fit:contain}
+.board .cell.support.occupied .tok.v .portrait{border:2px dashed #424c55}
+.board .cell.support.occupied .tok .token-name{border-radius:2px;background:#254443;color:#fff9df;text-shadow:none}
+@media(max-width:600px){
+ header .hb{padding:9px 10px 4px}
+ header .top{flex-wrap:wrap;gap:4px;margin-bottom:8px}
+ header .brand{gap:7px;flex:1 1 auto}
+ header .brand-mark{width:35px;height:35px}
+ header .brand h1{font-size:27px}
+ header .brand small{font-size:9px}
+ header .snd{width:100%;gap:5px}
+ header .snd button{min-height:40px;font-size:12px;flex:1 1 auto;padding:0 7px}
+ .case-lead{padding:11px 12px}
+ .case-lead .story{font-size:13px;line-height:1.4;margin:8px 0 10px}
+ .difficulty-grid{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .difficulty-grid button{min-height:40px;font-size:13px}
+ .title-cover{max-height:130px}
+ .title-cover img{max-height:130px;object-position:center 55%}
+ .game-menu summary{min-height:38px}
+ main{padding-block:7px;gap:10px}
+ main>section{padding:8px 7px}
+ .board .cell .tok{inset:1px;border-width:1px}
+ .board .cell .tok.v{border-width:1.5px}
+ .board[data-size="8"] .cell.room-label-row .tok,.board[data-size="9"] .cell.room-label-row .tok{top:10px}
+ .board .cell.support.occupied .tok .portrait{border-width:1px}
+ .board .cell.support.occupied .tok.v .portrait{border-width:1px}
+}
