@@ -1,0 +1,46 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const h=fs.readFileSync(new URL('../app/src/main/assets/game/index.html',import.meta.url),'utf8');
+const code=h.slice(h.indexOf('/* RC10 LOCAL-ONLY commercial'),h.indexOf('function demoAd('));
+const ctx=vm.createContext({console,Date,JSON,Math,Number,Object,Set});
+vm.runInContext(`
+let LANG="de",nowDate="2026-12-22",priorDate="2026-12-21",done={},T=null,ci=0,D={on:false},O={on:false};
+const today=()=>nowDate,yesterday=()=>priorDate,store={};
+const ls={get:(k,d)=>Object.hasOwn(store,k)?JSON.parse(JSON.stringify(store[k])):d,set:(k,v)=>(store[k]=JSON.parse(JSON.stringify(v)),true)};
+const objectRecord=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const safeInt=(v,max=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)?Math.min(max,Math.max(0,Math.floor(v))):0;
+const validCaseId=k=>/^\\d+$/.test(k)&&+k<1426;
+const FREE_HINTS=3,PLUS_HINTS=5,PLUS_BONUS=20,VIDEO_LIMIT=2,PACKS=[],SHOP_PREVIEW=false,NAT=null;
+const LOC=()=>"de",L=x=>x,listOf=()=>[0],dstr=()=>"2026-12-21";
+function toast(){} function hintLabel(){}
+`+code+`
+demoShop=()=>{};applyDemoTheme=()=>{};
+if(MON.dailyLimit()!==3)throw Error("free hints");
+if(claimDailyGift()!==1||claimDailyGift()!==0||MON.bank()!==0||demoState().giftMarks!==1)throw Error("day 1 / idempotence");
+if(MON.hintsLeft(12)!==1||!MON.useHint(12)||MON.hintsLeft(12)!==0||MON.useHint(12))throw Error("one free hint per case");
+if(!MON.useHint(13)||!MON.useHint(14)||MON.useHint(15)||MON.freeLeft()!==0)throw Error("daily three across cases");
+if(!creditDemoReward()||!MON.useHint(12)||MON.useHint(12))throw Error("extra hint requires rewarded video");
+if(!creditDemoReward()||creditDemoReward()||MON.videosLeft()!==0)throw Error("shared same-day rewarded limit");
+if(!MON.useHint(12)||MON.bank()!==0)throw Error("rewarded hint consumed once");
+priorDate=nowDate;nowDate="2026-12-23";if(claimDailyGift()!==2||MON.bank()!==0||demoState().giftMarks!==3||MON.freeLeft()!==3||MON.freeForCase(12)!==0||MON.freeForCase(15)!==1)throw Error("day 2 / per-case history persists");
+if(specialAccessible({id:1400,special:"pass"}))throw Error("locked pass");
+demoAction("pass");if(!passActive()||MON.dailyLimit()!==8||!MON.adfree())throw Error("pass");
+if(!specialAccessible({id:1400,special:"pass"}))throw Error("unlocked pass");
+priorDate=nowDate;nowDate="2026-12-24";if(claimDailyGift()!==3||MON.bank()!==1||demoState().giftMarks!==6)throw Error("premium reward");
+demoAction("tips35");if(MON.bank()!==36)throw Error("pack");
+demoAction("rewarded");demoAction("rewarded");demoAction("rewarded");if(MON.bank()!==38)throw Error("rewarded cap");
+demoAction("pack");if(!specialAccessible({id:1404,special:"pack"}))throw Error("pack access");
+demoAction("skin");demoAction("theme-gold");if(currentTheme()!=="gold")throw Error("skin");
+demoAction("endpass");if(MON.dailyLimit()!==3||passActive()||specialAccessible({id:1400,special:"pass"}))throw Error("pass expiry");
+demoAction("adfree");if(MON.dailyLimit()!==5||MON.bank()!==58)throw Error("permanent access");
+demoAction("adfree");if(MON.bank()!==58)throw Error("one time bonus");
+for(let i=20;i<23;i++)if(!MON.useHint(i))throw Error("free consumption");
+for(let i=0;i<2;i++)if(!MON.useHint(20))throw Error("purchased daily allowance");
+if(MON.bank()!==58||!MON.useHint(20)||MON.bank()!==57)throw Error("bank consumption");
+registerChampionship({id:12},2);registerChampionship({id:12},3);registerChampionship({id:12},1);registerChampionship({id:1400,special:"pass"},3);
+if(demoState().monthly[12]!==3||Object.keys(demoState().monthly).length!==1)throw Error("championship farming / paid cases");
+if(specialAccessible({id:1414,special:"secret"}))throw Error("secret locked");
+for(let i=0;i<10;i++)done[i]=1;
+if(!specialAccessible({id:1414,special:"secret"}))throw Error("secret unlocked");
+globalThis.report={bank:MON.bank(),daily:MON.dailyLimit(),championship:demoState().monthly,rank:premiumRank()};
+`,ctx);
+console.log('PASS: daily gift idempotence, growing rewards, premium allowance, purchase simulation, rewarded cap, theme, expiration, bank usage, fair championship and career unlocks',ctx.report);
