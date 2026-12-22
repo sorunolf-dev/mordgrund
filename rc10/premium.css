@@ -1,0 +1,30 @@
+/* Clearly marked local test shop. No purchase element mimics platform payment UI. */
+.feature-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+.feature-nav button{min-height:44px;background:#28474a;color:#fff4da;border:1px solid #6b837c;border-radius:8px;font-size:12px;padding:4px 3px;white-space:normal}
+.feature-nav #pass-shop{background:#dcb879;border-color:#f1d3a1;color:#243b38;font-weight:800}
+.demo-note{font-size:12px;line-height:1.4;background:#334e4d;border:1px solid #65817b;padding:8px;border-radius:8px;color:#fff3d4;margin:0 0 12px}
+.demo-pass{border:1px solid #bb985b;border-radius:14px;overflow:hidden;background:#213e3b;margin-bottom:12px}
+.demo-pass-art{height:115px;background:url('art/title-cover-rc9.webp') center 53%/cover}
+.demo-pass-content{padding:12px}.demo-kicker{font:700 23px/1.15 Georgia,serif;color:#f6d79a}.demo-price{font:800 29px/1.2 system-ui;color:#fff2cf;margin:8px 0}
+.demo-price small{font-size:13px;font-weight:500;color:#d5d9c8}.demo-pass ul{padding:0 0 0 20px;font-size:14px;line-height:1.5;margin:8px 0 14px}
+.demo-primary{width:100%;background:#dfbf83;color:#1b3734;font-weight:750;border-radius:9px;min-height:44px}
+.demo-secondary{width:100%;margin-top:7px}.demo-small{font-size:12px;color:#c4d2cc;line-height:1.45;margin:8px 0}
+.demo-offer,.special-entry{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#293f42;border:1px solid #4d6966;border-radius:9px;padding:10px;margin:6px 0;color:#fff4e0}
+.demo-offer>div:first-child,.special-entry>div:first-child{min-width:0;flex:1}
+.demo-offer small,.special-entry small{display:block;color:#cad8ce;font-size:12px;line-height:1.3;margin-top:3px}
+.demo-offer>div:last-child{flex:none;text-align:right}.demo-offer button,.special-entry button{display:block;min-height:44px;padding:6px 10px;margin-top:3px;background:#dfbd82;color:#213b38;font-size:13px;white-space:normal}
+.special-entry button[data-locked]{background:#344f50;border:1px solid #82918b;color:#f2dec0}
+.demo-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.demo-themes button{background:#304d4b;color:#fff5da;border:1px solid #81958a;font-size:12px;padding:5px;min-height:44px}
+.demo-themes button[aria-pressed=true]{background:#dfbd82;color:#213b38}.demo-themes button:disabled,.demo-primary:disabled,.demo-offer button:disabled{opacity:.55}
+.demo-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.demo-track>div{border:1px solid #68837b;background:#2c4748;border-radius:8px;text-align:center;padding:8px 2px;color:#f2e7d0}
+.demo-track small,.demo-track strong{display:block;font-size:12px}.demo-track b{font-size:24px;display:block;margin:4px 0}.demo-track .earned{background:#366a55}.demo-track .today{border:2px solid #edcb85;background:#44544b}
+.special-rank{display:flex;align-items:center;gap:10px;background:#284849;border:1px solid #688579;border-radius:10px;padding:10px;margin-bottom:10px}.special-rank>span{font-size:31px}.special-rank small,.special-rank b{display:block}.special-rank small{font-size:12px;color:#d2dfd4}
+.demo-champ{padding:11px;background:#294445;border-radius:9px;margin:9px 0;border:1px solid #627e75}.demo-champ h3{margin:0 0 6px}.demo-champ p{margin:7px 0}.demo-champ small{display:block;font-size:12px;color:#cfddd0;margin:6px 0}.demo-champ button{min-height:44px}
+.demo-meter{height:8px;background:#16302f;border-radius:5px;overflow:hidden}.demo-meter span{display:block;height:100%;background:#e2c283}
+body[data-detective-theme=midnight]{--bg:#181f37;--bg2:#29344f;--acc:#a7cef0;background:#17243b}
+body[data-detective-theme=midnight] header,body[data-detective-theme=midnight] main>section{background:#223451;border-color:#516b8a}
+body[data-detective-theme=midnight] .board-view{background:#304568}
+body[data-detective-theme=gold]{--bg:#2b2924;--bg2:#463c2b;--acc:#efca73;background:#2a2923}
+body[data-detective-theme=gold] header,body[data-detective-theme=gold] main>section{background:#49412c;border-color:#a28b52}
+body[data-detective-theme=gold] .board-view{background:#9e8251}

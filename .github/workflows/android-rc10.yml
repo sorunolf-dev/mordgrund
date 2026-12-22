@@ -1,0 +1,73 @@
+name: Mordgrund RC10 Android private test build
+on:
+  push:
+    branches: [android-webview-test-rc10]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/android-webview-test-rc10'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and reconstruct source
+        run: |
+          cat android-build-source/part-* > /tmp/rc8.zip
+          echo "677c80f6ff503166ddc76cf5c71c6f235551090d5c26d394bd8b892d4b265229  /tmp/rc8.zip" | sha256sum -c -
+          unzip -q /tmp/rc8.zip
+          cp rc9/room-items.py MordgrundAndroid/tests/room-items.py
+          cp rc9/rebalance.py MordgrundAndroid/tests/rebalance-rc9.py
+          cp rc9/smoke.py MordgrundAndroid/tests/smoke-rc9.py
+          python rc9/apply.py MordgrundAndroid
+          python MordgrundAndroid/tests/rebalance-rc9.py
+          cp rc10/generate-specials.py MordgrundAndroid/tests/generate-specials.py
+          cp rc10/verify.py MordgrundAndroid/tests/verify-rc10.py
+          cp rc10/smoke.py MordgrundAndroid/tests/smoke-rc10.py
+          cp rc10/unit.mjs MordgrundAndroid/tests/unit-rc10.mjs
+          python MordgrundAndroid/tests/generate-specials.py
+          python rc10/apply.py MordgrundAndroid
+      - name: Validate source, logic, and local entitlements
+        working-directory: MordgrundAndroid
+        run: |
+          node tests/check-package.mjs
+          node tests/verify-rc8.mjs
+          python tests/verify-room-items.py
+          python tests/verify-rc10.py
+          node tests/unit-rc10.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: true
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - name: Mobile end-to-end testing
+        run: |
+          python -m pip install playwright==1.56.0
+          export CHROME_BIN="$(command -v google-chrome)"
+          python MordgrundAndroid/tests/smoke-rc9.py
+          python MordgrundAndroid/tests/smoke-rc10.py
+      - name: Build private debug APK only (no publication or payment API)
+        working-directory: MordgrundAndroid
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verify APK and collect
+        run: |
+          mkdir -p artifacts
+          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC10_Test.apk
+          cp rc9-home.png rc9-board.png rc10-shop.png rc10-specials.png rc10-gifts.png artifacts/
+          unzip -tq artifacts/Mordgrund_RC10_Test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC10_Test.apk
+          cd artifacts
+          sha256sum *.apk *.png > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mordgrund-RC10-Android
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7
