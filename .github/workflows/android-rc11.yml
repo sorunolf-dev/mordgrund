@@ -1,4 +1,4 @@
-name: Mordgrund RC11 Android private test build
+name: Mordgrund RC11.1 Android private test build
 on:
   push:
     branches: [android-webview-test-rc11]
@@ -36,6 +36,7 @@ jobs:
           cp rc11/smoke.py MordgrundAndroid/tests/smoke-rc10.py
           cp rc11/verify-locales.mjs MordgrundAndroid/tests/verify-rc11-locales.mjs
           cp rc11/smoke-locales.py MordgrundAndroid/tests/smoke-rc11-locales.py
+          python rc11_1/apply.py
       - name: Validate source, logic, and local entitlements
         working-directory: MordgrundAndroid
         run: |
@@ -63,21 +64,23 @@ jobs:
           python MordgrundAndroid/tests/smoke-rc9.py
           python MordgrundAndroid/tests/smoke-rc10.py
           python MordgrundAndroid/tests/smoke-rc11-locales.py
+          python MordgrundAndroid/tests/smoke-gold.py
       - name: Build private debug APK only (no publication or payment API)
         working-directory: MordgrundAndroid
         run: gradle --no-daemon :app:assembleDebug
       - name: Verify APK and collect
         run: |
           mkdir -p artifacts
-          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC11_Test.apk
+          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC11_1_Test.apk
           cp rc9-home.png rc9-board.png rc10-shop.png rc10-specials.png rc10-gifts.png artifacts/
-          unzip -tq artifacts/Mordgrund_RC11_Test.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC11_Test.apk
+          cp rc11_1/classic-*.png rc11_1/gold-*.png artifacts/
+          unzip -tq artifacts/Mordgrund_RC11_1_Test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC11_1_Test.apk
           cd artifacts
           sha256sum *.apk *.png > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Mordgrund-RC11-Android
+          name: Mordgrund-RC11-1-Android
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
