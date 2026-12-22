@@ -63,7 +63,11 @@ with sync_playwright() as p:
  assert ev('demoState().casePack') is True
  assert ev('MON.bank()')==35
  assert ev('done[1400]===1')
- assert ev('D.on=false; O.on=false; duelHintsLeft()')==1
+ assert ev('D.on=true; O.on=false; load(0); duelHintsLeft()')==1
+ page.locator('#hint').click()
+ assert ev('duelHintsLeft()')==0
+ assert page.locator('#hint').is_disabled()
+ ev('D.on=false; load(0)')
  page.locator('#pass-shop').click();page.locator('[data-demo="endpass"]').click()
  assert ev('MON.dailyLimit()')==3
  assert ev('!specialAccessible(CASES.find(c=>c.id===1400))')
