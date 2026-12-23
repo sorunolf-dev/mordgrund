@@ -1,4 +1,4 @@
-name: Mordgrund RC13 Android private test build
+name: Mordgrund RC14 Android private test build
 on:
   push:
     branches: [android-webview-test-rc11]
@@ -39,6 +39,7 @@ jobs:
           python rc11_1/apply.py
           python rc12/apply.py
           python rc13/apply.py
+          python rc14/apply.py
       - name: Validate source, logic, and local entitlements
         working-directory: MordgrundAndroid
         run: |
@@ -49,6 +50,7 @@ jobs:
           node tests/unit-rc10.mjs
           node tests/verify-rc12-locales.mjs
           node tests/verify-rc13-deduction.mjs
+          node tests/verify-rc14.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -68,6 +70,7 @@ jobs:
           python MordgrundAndroid/tests/smoke-rc10.py
           python MordgrundAndroid/tests/smoke-rc12-locales.py
           python MordgrundAndroid/tests/smoke-rc13.py
+          python MordgrundAndroid/tests/smoke-rc14.py
           python MordgrundAndroid/tests/smoke-gold.py
       - name: Build private debug APK only (no publication or payment API)
         working-directory: MordgrundAndroid
@@ -75,16 +78,16 @@ jobs:
       - name: Verify APK and collect
         run: |
           mkdir -p artifacts
-          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC13_Test.apk
+          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC14_Test.apk
           cp rc9-home.png rc9-board.png rc10-shop.png rc10-specials.png rc10-gifts.png artifacts/
-          cp rc11_1/classic-*.png rc11_1/gold-*.png rc12/board-*.png rc13/board-hint.png rc13/atlas.png artifacts/
-          unzip -tq artifacts/Mordgrund_RC13_Test.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC13_Test.apk
+          cp rc11_1/classic-*.png rc11_1/gold-*.png rc12/board-*.png rc13/board-hint.png rc13/atlas.png rc14/seasons.png artifacts/
+          unzip -tq artifacts/Mordgrund_RC14_Test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC14_Test.apk
           cd artifacts
           sha256sum *.apk *.png > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Mordgrund-RC13-Android
+          name: Mordgrund-RC14-Android
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
