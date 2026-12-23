@@ -1,4 +1,4 @@
-name: Mordgrund RC16 Android private test build
+name: Mordgrund RC17 Android private test build
 on:
   push:
     branches: [android-webview-test-rc11]
@@ -42,6 +42,7 @@ jobs:
           python rc14/apply.py
           python rc15/apply.py
           python rc16/apply.py
+          python rc17/apply.py
       - name: Validate source, logic, and local entitlements
         working-directory: MordgrundAndroid
         run: |
@@ -55,6 +56,8 @@ jobs:
           node tests/verify-rc14.mjs
           node tests/verify-rc15-career.mjs
           node tests/verify-rc16-team.mjs
+          python -m pip install Pillow==11.3.0
+          python tests/verify-rc17-art.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -77,14 +80,16 @@ jobs:
           python MordgrundAndroid/tests/smoke-rc14.py
           python MordgrundAndroid/tests/smoke-rc15.py
           python MordgrundAndroid/tests/smoke-rc16.py
+          python MordgrundAndroid/tests/smoke-rc17.py
           python MordgrundAndroid/tests/smoke-gold.py
       - name: Preserve mobile checks independently of APK build
         uses: actions/upload-artifact@v4
         with:
-          name: Mordgrund-RC16-Mobile-Career
+          name: Mordgrund-RC17-Mobile-Career
           path: |
             rc15/office-*.png
             rc16/team-*.png
+            rc17/*.png
           if-no-files-found: error
           retention-days: 7
       - name: Build private debug APK only (no publication or payment API)
@@ -94,16 +99,16 @@ jobs:
       - name: Verify APK and collect
         run: |
           mkdir -p artifacts
-          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC16_Test.apk
+          cp MordgrundAndroid/app/build/outputs/apk/debug/app-debug.apk artifacts/Mordgrund_RC17_Test.apk
           cp rc9-home.png rc9-board.png rc10-shop.png rc10-specials.png rc10-gifts.png artifacts/
-          cp rc11_1/classic-*.png rc11_1/gold-*.png rc12/board-*.png rc13/board-hint.png rc13/atlas.png rc14/seasons.png rc15/office-*.png rc16/team-*.png artifacts/
-          unzip -tq artifacts/Mordgrund_RC16_Test.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC16_Test.apk
+          cp rc11_1/classic-*.png rc11_1/gold-*.png rc12/board-*.png rc13/board-hint.png rc13/atlas.png rc14/seasons.png rc15/office-*.png rc16/team-*.png rc17/*.png artifacts/
+          unzip -tq artifacts/Mordgrund_RC17_Test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/Mordgrund_RC17_Test.apk
           cd artifacts
           sha256sum *.apk *.png > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Mordgrund-RC16-Android
+          name: Mordgrund-RC17-Android
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
