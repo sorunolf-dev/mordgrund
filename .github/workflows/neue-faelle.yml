@@ -1,0 +1,58 @@
+name: Neue Faelle
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  faelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 50 neue Faelle erzeugen und pruefen
+        run: |
+          pip install numpy
+          mkdir -p /tmp/wz && unzip -o -q werkzeug.zip -d /tmp/wz
+          cp cases.json /tmp/alt.json
+          python3 /tmp/wz/addcases.py "$PWD/cases.json" 50
+          python3 /tmp/wz/verify.py "$PWD/cases.json" | tee /tmp/verify.txt
+          grep -q "bad 0" /tmp/verify.txt
+          python3 - <<'PY'
+          import json, sys
+          alt = json.load(open("/tmp/alt.json"))
+          neu = json.load(open("cases.json"))
+          a, n = alt["cases"], neu["cases"]
+          fehler = []
+          if n[:len(a)] != a: fehler.append("alte Faelle veraendert")
+          if len(n) != len(a) + 50: fehler.append("nicht genau 50 neu")
+          neue = n[len(a):]
+          if [c["id"] for c in neue] != list(range(a[-1]["id"] + 1, a[-1]["id"] + 51)): fehler.append("ids falsch")
+          for c in neue:
+              if not c.get("s") or not c.get("h"): fehler.append("s/h fehlt bei %s" % c["id"])
+          for l in "en es fr pt it nl pl tr zh".split():
+              d = json.load(open("lang-%s.json" % l))
+              for c in neue:
+                  for p in c["people"]:
+                      r = p.rsplit(" ", 1)[0]
+                      if r not in d["roles"]: fehler.append("%s: Rolle %s fehlt" % (l, r))
+                  for r in c["roomNames"].values():
+                      if r not in d["rooms"]: fehler.append("%s: Raum %s fehlt" % (l, r))
+          if fehler:
+              print("ABBRUCH:", sorted(set(fehler))); sys.exit(1)
+          print("OK", len(n), "Faelle")
+          PY
+      - name: Hochladen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add cases.json
+          git commit -m "50 neue Faelle (automatisch)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
